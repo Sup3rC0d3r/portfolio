@@ -11,8 +11,15 @@
     <style>
       .stats, .feature { clear: both; margin: 1.6%; box-sizing: border-box; }
       .stats { display: flex; flex-wrap: wrap; gap: 16px; }
-      .stat { flex: 1 1 200px; background: #fff; border-top: 6px solid #396890; padding: 1em 1.2em; }
-      .stat b { display: block; font-size: 2.4em; line-height: 1.1; color: #396890; }
+      .stat { flex: 1 1 200px; position: relative; overflow: hidden; background: #fff; border-top: 6px solid #396890; padding: 1.1em 1.3em 1.5em; box-shadow: 0 4px 14px rgba(31,58,82,.10); transition: transform .25s ease, box-shadow .25s ease; }
+      .stat:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(31,58,82,.18); }
+      .stat b { display: block; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 3.6em; line-height: 1; letter-spacing: -.01em; color: #396890; margin-bottom: .15em; font-variant-numeric: tabular-nums; }
+      .stat b .sfx { font: inherit !important; line-height: inherit !important; color: #ffa800; }
+      .stat::after { content: ""; position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: linear-gradient(90deg, #396890, #65b7a7 60%, #ffa800); transform: scaleX(0); transform-origin: left; transition: transform 1.8s cubic-bezier(.2,.7,.2,1); }
+      .stat.counted::after { transform: scaleX(1); }
+      .stat.counted b { animation: statPop .45s ease-out 1.75s; }
+      @keyframes statPop { 50% { transform: scale(1.08); } }
+      @media (prefers-reduced-motion: reduce) { .stat, .stat::after { transition: none; } .stat.counted b { animation: none; } }
       .feature { background: #fff; padding: 1.5em 2em 2em; }
 
       /* Script on paper */
@@ -65,6 +72,7 @@
       dialog.script-box .paper { max-width:none; margin:0; max-height:88vh; overflow:auto; padding:3em 3.2em; }
       dialog.script-box .x { position:absolute; top:-14px; right:-14px; z-index:2; width:44px; height:44px; border-radius:50%; border:0; background:#fff; color:#1f3a52; font-size:26px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; box-shadow:0 2px 8px rgba(0,0,0,.3); }
       .title-block { text-align:center; margin:0 0 2em; }
+      .clipping .np-kicker, .clipping .np-head, .clipping .np-deck { text-align:center; }
       .title-block .t { font-weight:700; font-size:1.35em; letter-spacing:.06em; text-transform:uppercase; margin:0; }
       .title-block p { margin:.2em 0; }
       table.av { width:100%; border-collapse:collapse; font-family:inherit; font-size:.95em; }
@@ -94,7 +102,7 @@
       .merch-compare { display:flex; flex-direction:column; align-items:center; gap:22px; margin:0 0 18px; }
       .merch-compare .cmp-row { display:flex; align-items:center; justify-content:center; gap:28px; }
       .merch-grid[data-g="logos"] ul { display:none; }
-      .merch-grid[data-g="logos"] .merch-compare img { height:min(30vh,280px); }
+      .merch-grid[data-g="logos"] .merch-compare img { height:min(19vh,190px); } .merch-grid[data-g="logos"] .merch-compare { gap:14px; } .merch-grid[data-g="logos"] .merch-compare figcaption { margin-top:.3em; }
       .merch-compare figure { margin:0; text-align:center; }
       .merch-compare img { display:block; height:min(24vh,220px); width:auto; max-width:40vw; border:0; background:none; box-shadow:none; padding:0; }
       .merch-compare .old img { border-radius:6px; }
@@ -140,6 +148,17 @@
       figure.single { position:relative; display:inline-block; }
       .figure-close { position:absolute; top:10px; right:10px; width:40px; height:40px; border:0; border-radius:50%; background:rgba(18,27,38,.75); color:#fff; font-size:26px; line-height:38px; cursor:pointer; padding:0; z-index:2; }
       .figure-close:hover, .figure-close:focus-visible { background:#65b7a7; }
+      .merch-grid h2.grid-title { text-align:center; }
+      .merch-grid button img { transition:transform .25s ease, box-shadow .25s ease, outline-color .25s; box-shadow:0 10px 24px rgba(0,0,0,.45); transform:translateY(0); }
+      .merch-grid button { transition:transform .25s ease; }
+      .merch-grid button:hover, .merch-grid button:focus-visible { transform:translateY(-6px) scale(1.04); z-index:2; }
+      .merch-grid button:hover img, .merch-grid button:focus-visible img { transform:none; box-shadow:0 18px 36px rgba(0,0,0,.55); }
+      .merch-compare figure { transition:transform .25s ease; }
+      .merch-compare .old img, .merch-compare .new img:not(.new-logo) { box-shadow:0 10px 24px rgba(0,0,0,.45); }
+      .merch-compare figure:hover { transform:translateY(-6px) scale(1.04); }
+      .merch-compare .arrow { animation:arrowNudge 1.6s ease-in-out infinite; }
+      @keyframes arrowNudge { 50% { transform:translateX(6px); } }
+      @media (prefers-reduced-motion: reduce) { .merch-compare .arrow { animation:none; } .merch-grid button img, .merch-compare figure { transition:none; } }
       @media (max-width:800px){ .merch-grid ul { grid-template-columns:repeat(2,1fr); } .merch-grid li.wide { grid-row:span 1; } .merch-grid[data-g="bcat"] li:nth-child(6), .merch-grid[data-g="bcat"] li:nth-child(7) { grid-column:auto; } }
       .lightbox-close { position: absolute; top: 12px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #1d2430; font-size: 26px; line-height: 44px; cursor: pointer; padding: 0; }
     </style>
@@ -170,6 +189,12 @@
         <p>My tools: Articulate Storyline 360, Camtasia, and Adobe Creative Cloud. I also bring AI-enhanced learning, modern learning management systems (LMS), multimedia production, and front-end web development.</p>
         <p>The result: interactive, story-driven learning people remember. Explore a few highlights below.</p>
       </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b data-count="15" data-suffix="+">15+</b>years designing and building interactive learning</div>
+      <div class="stat"><b data-count="100" data-suffix="+">100+</b>in-person and online learning solutions for healthcare, manufacturing, nonprofits, and government</div>
+      <div class="stat"><b data-count="4178">4,178</b>caregivers reached by a statewide Supported Decision Making orientation</div>
     </div>
 
 <div class="section group">
@@ -261,9 +286,9 @@
 
     <!-- Results -->
     <div class="stats">
-      <div class="stat"><b>150</b>people attended the Sunday Assembly Twin Cities launch</div>
-      <div class="stat"><b>+20%</b>growth in BCAT station membership, with member participation up 35%</div>
-      <div class="stat"><b>4,178</b>caregivers reached by a statewide orientation I designed</div>
+      <div class="stat"><b data-count="150">150</b>people attended the Sunday Assembly Twin Cities launch</div>
+      <div class="stat"><b data-count="20" data-prefix="+" data-suffix="%">+20%</b>growth in BCAT station membership, with member participation up 35%</div>
+      <div class="stat"><b data-count="4178">4,178</b>caregivers reached by a statewide orientation I designed</div>
     </div>
 
     <!-- Type picker -->
@@ -291,10 +316,10 @@
       </div>
 
       <div class="col span_1_of_3" data-type="web">
-        <a href="images/comms/kristel-website.jpg"><img src="images/comms/card-kristel-website.jpg" alt="The Kristel Porter campaign website home page: Unapologetically Northside" class="poster"></a>
+        <a href="https://kristel077.wixsite.com/mysite" target="_blank" rel="noopener"><img src="images/comms/card-kristel-website.jpg" alt="The Kristel Porter campaign website home page: Unapologetically Northside" class="poster"></a>
         <h2>Campaign Website | Northsiders for Kristel</h2>
                 <p class="demo">I led the campaign website's Wix redesign into a modern, mobile-friendly site. The home page leads with "Unapologetically Northside" and three clear asks: Join Us, Donate, and Get a Lawn Sign. Every QR code on a sticker or post landed somewhere that worked on a phone. I also advised the campaign on messaging and on Facebook and Instagram strategy.</p>
-                <a class="button demo" href="images/comms/kristel-website.jpg"> View the site </a>
+                <a class="button demo" href="https://kristel077.wixsite.com/mysite" target="_blank" rel="noopener"> Visit the site </a>
       </div>
 
       <div class="col span_1_of_3" data-type="graphics">
@@ -334,9 +359,9 @@
       </div>
 
       <div class="col span_1_of_3" data-type="graphics">
-        <a href="images/comms/card-logos.jpg" data-gallery="logos"><img src="images/comms/card-logos.jpg" alt="Logo redesigns, before and after: Kristel Porter and BCAT 16" class="poster"></a>
+        <a href="images/comms/card-logos.jpg" data-gallery="logos"><img src="images/comms/card-logos.jpg" alt="Logo redesigns, before and after: Kristel Porter, BCAT 16, and the Minnesota Department of Corrections" class="poster"></a>
         <h2>Logo Design | Before &amp; After</h2>
-                <p class="demo">Two rebrands, side by side. Kristel Porter's crowded crest became a clean wordmark with a leaf, bold enough to read from a passing car. BCAT's old cat became a single-line cat whose body spells BCAT 16. Each new logo is simpler and holds up small on a sticker or big on a sign.</p>
+                <p class="demo">Three rebrands, side by side. Kristel Porter's crowded crest became a clean wordmark with a leaf, bold enough to read from a passing car. BCAT's old cat became a single-line cat whose body spells BCAT 16. The Minnesota Department of Corrections' thin script and curved letters became a bold DOC mark beside a gold Minnesota. Each new logo is simpler and holds up small on a sticker or big on a sign.</p>
                 <a class="button demo" href="images/comms/card-logos.jpg" data-gallery="logos"> See before and after </a>
       </div>
 
@@ -485,7 +510,7 @@
       var titles = { bcat: 'BCAT 16: logo and merch', instagram: 'Northsiders for Kristel: Instagram posts', kristel: 'Kristel Porter: campaign branding', logos: 'Logo design: before and after' };
       var compares = {
         bcat: [{ old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/comms/bcat16-logo.png', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: BCAT 16', light: true }],
-        logos: [{ old: 'images/comms/kristel-old-logo.png', oldAlt: 'The old Kristel Porter logo: a crest with Ward 5, Kristel Porter on a banner, and Minneapolis', src: 'images/comms/kristel-lawn-sign.png', alt: 'The new Kristel Porter logo on the Ward 5 City Council lawn sign', cap: 'After: Kristel Porter' }, { old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/comms/bcat16-logo.png', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: BCAT 16', light: true }]
+        logos: [{ old: 'images/comms/kristel-old-logo.png', oldAlt: 'The old Kristel Porter logo: a crest with Ward 5, Kristel Porter on a banner, and Minneapolis', src: 'images/comms/kristel-lawn-sign.png', alt: 'The new Kristel Porter logo on the Ward 5 City Council lawn sign', cap: 'After: Kristel Porter' }, { old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/comms/bcat16-logo.png', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: BCAT 16', light: true }, { old: 'images/comms/doc-old-logo.png', oldAlt: 'The old Minnesota Department of Corrections logo: blue script text beside curved D O C letters', src: 'images/comms/doc-new-logo.png', alt: 'The new Minnesota Department of Corrections logo: bold DOC letters beside a gold Minnesota shape', cap: 'After: Minnesota DOC' }]
       };
       var cmp = grid.querySelector('.merch-compare'), gridTitle = grid.querySelector('.grid-title');
       var lastFocus = null, gridFocus = null, items = null, idx = 0, buttons = [];
@@ -654,6 +679,30 @@
         b.replaceWith(f); f.focus();
       });
     });
+    </script>
+    <script>
+    (function () {
+      var stats = document.querySelectorAll('.stat b[data-count]');
+      if (!stats.length) return;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function render(el, n) {
+        var pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '';
+        el.innerHTML = (pre ? '<span class="sfx">' + pre + '</span>' : '') + Math.round(n).toLocaleString('en-US') + (suf ? '<span class="sfx">' + suf + '</span>' : '');
+      }
+      function run(el) {
+        var end = +el.getAttribute('data-count'), dur = 1800, t0 = null;
+        el.parentNode.classList.add('counted');
+        if (reduce) { render(el, end); return; }
+        function tick(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / dur, 1); render(el, end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); }
+        requestAnimationFrame(tick);
+      }
+      stats.forEach(function (el) { render(el, +el.getAttribute('data-count')); });
+      if (!('IntersectionObserver' in window)) { stats.forEach(function (el) { el.parentNode.classList.add('counted'); }); return; }
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); var i = [].indexOf.call(stats, e.target); setTimeout(function () { run(e.target); }, i * 150); } });
+      }, { threshold: .5 });
+      stats.forEach(function (el) { render(el, 0); io.observe(el); });
+    })();
     </script>
 </body>
 </html>
