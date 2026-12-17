@@ -335,3 +335,19 @@ form input, textarea {
 .comms-feature { border-top: 6px solid #396890; }
 .comms-feature video { display:block; width:100%; height:auto; box-sizing:border-box; border:solid 8px #396890; background:#000; }
 .kicker { font-weight:bold; color:#396890; text-transform:uppercase; letter-spacing:.06em; font-size:.85em; margin-bottom:0; }
+
+
+/* FOOTER */
+.footer { background-color:#24425c; color:#e8eef3; padding:2em 2.4em 1.2em; }
+.footer a { color:#fff; }
+.footer h3 { color:#fff; font-size:1.6em; margin:0; }
+.footer-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5em; padding-bottom:1.4em; border-bottom:1px solid rgba(255,255,255,.2); }
+.footer-brand p { margin:.2em 0 0; color:#c9d6e2; }
+.footer-links { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.4em 1.4em; }
+.footer-links a { text-decoration:none; }
+.footer-links a:hover, .footer-bottom a:hover { color:#65b7a7; }
+.footer .footer-cta { background-color:#65b7a7; margin:0; }
+.footer .footer-cta:hover { background-color:#4f9e8f; }
+.footer-bottom { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5em 2em; padding-top:1em; font-size:.85em; color:#c9d6e2; }
+.footer-bottom p { margin:0; max-width:46em; }
+.footer-bottom a { color:#c9d6e2; }
