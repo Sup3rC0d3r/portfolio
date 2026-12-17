@@ -41,12 +41,14 @@
       .merch-grid ul { list-style:none; margin:0; padding:10px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
       .merch-grid li.wide { grid-column:span 2; grid-row:span 2; }
       .merch-grid[data-g="bcat"] li:nth-child(6) { grid-column:2; } .merch-grid[data-g="bcat"] li:nth-child(7) { grid-column:3; }
-      .merch-grid[data-g="instagram"] .merch-compare { display:none; }
+      .merch-compare[hidden] { display:none; }
+      .merch-grid[data-g="kristel"] button img { object-fit:contain; box-shadow:none; }
+      .merch-compare .new img:not(.new-logo) { border-radius:6px; }
       .lightbox figcaption .cap-link { display:inline-block; margin-left:.6em; color:#ffa800; font-weight:700; text-decoration:underline; }
-      .merch-grid[data-g="instagram"] ul { display:flex; flex-wrap:wrap; justify-content:center; }
-      .merch-grid[data-g="instagram"] li { flex:0 0 calc(25% - 11px); }
+      .merch-grid[data-g="instagram"] ul, .merch-grid[data-g="kristel"] ul { display:flex; flex-wrap:wrap; justify-content:center; }
+      .merch-grid[data-g="instagram"] li { flex:0 0 calc(25% - 11px); } .merch-grid[data-g="kristel"] li { flex:0 0 calc(33% - 11px); }
       .merch-grid[data-g="instagram"] button img { aspect-ratio:1/1; }
-      @media (max-width:800px){ .merch-grid[data-g="instagram"] li { flex-basis:calc(50% - 7px); } }
+      @media (max-width:800px){ .merch-grid[data-g="instagram"] li, .merch-grid[data-g="kristel"] li { flex-basis:calc(50% - 7px); } }
 
       .merch-grid button { display:block; width:100%; height:100%; padding:0; border:0; background:none; cursor:zoom-in; text-align:left; font:inherit; color:#fff; position:relative; }
       .merch-grid button img { display:block; width:100%; height:100%; aspect-ratio:4/3; object-fit:cover; border:0; background:none; box-sizing:border-box; max-height:none; box-shadow:0 6px 18px rgba(0,0,0,.4); transition:transform .15s; }
@@ -225,10 +227,10 @@
 
     <div class="comms-grid" aria-live="polite">
       <div class="col span_1_of_3" data-type="graphics">
-        <a href="images/comms/kristel-lawn-sign.png"><img src="images/comms/card-lawn-sign.jpg" alt="Kristel Porter for Ward 5 City Council lawn sign" class="poster"></a>
+        <a href="images/comms/kristel-lawn-sign.png" data-gallery="kristel"><img src="images/comms/card-lawn-sign.jpg" alt="Kristel Porter for Ward 5 City Council lawn sign" class="poster"></a>
         <h2>Campaign Brand &amp; Lawn Signs | Kristel Porter for City Council</h2>
                 <p class="demo">I was Senior Digital Communications Consultant for Kristel Porter's 2021 Ward 5 City Council campaign. I designed the logo and lawn signs in Adobe Illustrator. Bold red lettering and a leaf mark became the campaign's look. It carried across the signs, sticker, website, and video. Voters saw one brand everywhere. The signs pair Kristel's name with a clear Ward 5 City Council line and the website.</p>
-                <a class="button demo" href="images/comms/kristel-lawn-sign.png"> View design </a>
+                <a class="button demo" href="images/comms/kristel-lawn-sign.png" data-gallery="kristel"> See the before and after </a>
       </div>
 
       <div class="col span_1_of_3" data-type="graphics">
@@ -327,10 +329,10 @@
       <figure class="single"><button type="button" class="figure-close" aria-label="Close image">&times;</button><img src="" alt=""><figcaption></figcaption></figure>
       <button type="button" class="lightbox-nav next" aria-label="Next image">&#8250;</button>
       <div class="merch-grid"><h2 class="grid-title">BCAT 16: logo and merch</h2>
-        <div class="merch-compare no-old">
-          <figure class="old"><img src="images/comms/bcat-old-logo.png" alt="The old BCAT logo, before the rebrand" onload="this.closest('.merch-compare').classList.remove('no-old')"><figcaption>Before</figcaption></figure>
+        <div class="merch-compare">
+          <figure class="old"><img src="" alt=""><figcaption>Before</figcaption></figure>
           <span class="arrow" aria-hidden="true">&#8594;</span>
-          <figure><img class="new-logo" src="images/comms/bcat16-logo.png" alt="The new BCAT 16 logo: a cat whose body forms the letters BCAT 16"><figcaption>After: the new logo</figcaption></figure>
+          <figure class="new"><img src="" alt=""><figcaption></figcaption></figure>
         </div>
         <ul></ul></div>
     </div>
@@ -350,6 +352,10 @@
           { src: 'images/comms/bcat-sticker.jpg', alt: 'Orange die-cut sticker with the BCAT 16 logo', title: 'Sticker' }
         ]
      ,
+        kristel: [
+          { src: 'images/comms/kristel-lawn-sign.png', alt: 'Kristel Porter for Ward 5 City Council lawn sign', title: 'Lawn sign' },
+          { src: 'images/comms/kristel-sticker.png', alt: 'Round Kristel Porter campaign sticker reading Unapologetically Northside, with a QR code', title: 'Sticker' }
+        ],
         instagram: [
           { src: 'images/comms/ig-1.jpg', alt: 'Northsiders for Kristel post: Kick in $5, with a QR code to donate', title: 'Kick in $5' },
           { src: 'images/comms/ig-2.jpg', alt: 'Volunteers with a Vote Kristel Porter Ward 5 City Council sign', title: 'Volunteers' },
@@ -360,7 +366,12 @@
           { src: 'images/comms/ig-7.jpg', alt: 'Thank-you post for doorknockers, with a QR code to request a yard sign', title: 'Doorknocker thank-you' }
         ]
       };
-      var titles = { bcat: 'BCAT 16: logo and merch', instagram: 'Northsiders for Kristel: Instagram posts' }, gridTitle = grid.querySelector('.grid-title');
+      var titles = { bcat: 'BCAT 16: logo and merch', instagram: 'Northsiders for Kristel: Instagram posts', kristel: 'Kristel Porter: campaign brand' };
+      var compares = {
+        bcat: { old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/comms/bcat16-logo.png', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: the new logo', light: true },
+        kristel: { old: 'images/comms/kristel-old-logo.png', oldAlt: 'The old Kristel Porter logo: a crest with Ward 5, Kristel Porter on a banner, and Minneapolis', src: 'images/comms/kristel-lawn-sign.png', alt: 'The new Kristel Porter logo on the Ward 5 City Council lawn sign', cap: 'After: the new logo and lawn sign' }
+      };
+      var cmp = grid.querySelector('.merch-compare'), gridTitle = grid.querySelector('.grid-title');
       var lastFocus = null, gridFocus = null, items = null, idx = 0, buttons = [];
       var prevBtn = box.querySelector('.lightbox-nav.prev'), nextBtn = box.querySelector('.lightbox-nav.next');
       function openBox() { lastFocus = document.activeElement; box.classList.add('open'); document.body.style.overflow = 'hidden'; }
@@ -375,6 +386,8 @@
       function inSingleFromGrid() { return box.classList.contains('has-grid') && !box.classList.contains('grid'); }
       function openGrid(set, key) {
         grid.setAttribute('data-g', key || ''); if (titles[key]) gridTitle.textContent = titles[key];
+        var c = compares[key]; cmp.hidden = !c;
+        if (c) { var oi = cmp.querySelector('.old img'), ni = cmp.querySelector('.new img'); oi.src = c.old; oi.alt = c.oldAlt; ni.src = c.src; ni.alt = c.alt; ni.className = c.light ? 'new-logo' : ''; cmp.querySelector('.new figcaption').textContent = c.cap; }
         items = set; buttons = []; list.innerHTML = '';
         set.forEach(function (it, i) {
           var li = document.createElement('li'); if (it.wide) li.className = 'wide'; var b = document.createElement('button'), im = document.createElement('img'), sp = document.createElement('span');
