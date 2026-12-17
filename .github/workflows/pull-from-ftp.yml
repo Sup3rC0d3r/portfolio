@@ -1,0 +1,78 @@
+name: Pull live site from FTP
+
+# Run this by hand: Actions tab > "Pull live site from FTP" > Run workflow.
+# It downloads the live wemakelearning.com files over FTPS and commits them
+# to main, replacing what was there. Needs a repository secret FTP_PASSWORD.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ftp-sync
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    env:
+      FTP_HOST: ftps12.us.cloudlogin.co
+      FTP_USER: sup3rc0d3r
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp rsync
+
+      - name: Download site over FTPS
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_PASSWORD" ]; then
+            echo "::error::Add a repository secret named FTP_PASSWORD first (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/site"
+          lftp -c "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set net:max-retries 3;
+            set net:timeout 30;
+            open -u \"$FTP_USER\",\"$FTP_PASSWORD\" \"$FTP_HOST\";
+            mirror --parallel=4 --verbose=1 / \"$RUNNER_TEMP/site\"
+          "
+          # If the login lands above the site folder, use the site folder.
+          if [ ! -f "$RUNNER_TEMP/site/index.html" ] && [ -f "$RUNNER_TEMP/site/www/wemakelearning.com/index.html" ]; then
+            echo "SITE_DIR=$RUNNER_TEMP/site/www/wemakelearning.com" >> "$GITHUB_ENV"
+          else
+            echo "SITE_DIR=$RUNNER_TEMP/site" >> "$GITHUB_ENV"
+          fi
+
+      - name: Replace repo contents with the live files
+        run: |
+          rsync -a --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.gitignore' \
+            --exclude='README.md' \
+            "$SITE_DIR"/ ./
+          # GitHub refuses files over 100 MB: list and skip them.
+          find . -path ./.git -prune -o -type f -size +95M -print | sed 's|^\./||' > "$RUNNER_TEMP/too_big.txt"
+          if [ -s "$RUNNER_TEMP/too_big.txt" ]; then
+            echo "::warning::Skipped files over 95 MB: $(tr '\n' ' ' < "$RUNNER_TEMP/too_big.txt")"
+            while IFS= read -r f; do rm -f -- "$f"; done < "$RUNNER_TEMP/too_big.txt"
+          fi
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Repo already matches the live site."
+            exit 0
+          fi
+          git commit -q -m "Sync with live site from FTP"
+          git push

@@ -1,0 +1,9 @@
+# Holds the database password. It stays on the server only.
+form_tools/global/config.php
+.env
+
+# Editor and OS leftovers
+_notes/
+.DS_Store
+~$*
+*.sublime-workspace
