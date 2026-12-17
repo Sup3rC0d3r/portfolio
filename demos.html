@@ -91,7 +91,10 @@
       .merch-grid { display:none; width:min(1600px,96vw); max-height:94vh; overflow-x:hidden; overflow-y:auto; background:none; padding:8px 4px; box-sizing:border-box; cursor:default; color:#fff; }
       .lightbox.grid { padding:2vh 2vw; background:#121b26; } .lightbox.grid .merch-grid { display:block; } .lightbox.grid figure.single { display:none; }
       .merch-grid h2 { margin:0 0 12px; font-size:1.7em; color:#fff; }
-      .merch-compare { display:flex; align-items:center; justify-content:center; gap:28px; margin:0 0 18px; }
+      .merch-compare { display:flex; flex-direction:column; align-items:center; gap:22px; margin:0 0 18px; }
+      .merch-compare .cmp-row { display:flex; align-items:center; justify-content:center; gap:28px; }
+      .merch-grid[data-g="logos"] ul { display:none; }
+      .merch-grid[data-g="logos"] .merch-compare img { height:min(30vh,280px); }
       .merch-compare figure { margin:0; text-align:center; }
       .merch-compare img { display:block; height:min(24vh,220px); width:auto; max-width:40vw; border:0; background:none; box-shadow:none; padding:0; }
       .merch-compare .old img { border-radius:6px; }
@@ -281,17 +284,17 @@
 
     <div class="comms-grid" aria-live="polite">
       <div class="col span_1_of_3" data-type="graphics">
-        <a href="images/comms/kristel-lawn-sign.png" data-gallery="kristel"><img src="images/comms/card-lawn-sign.jpg" alt="Kristel Porter for Ward 5 City Council lawn sign" class="poster"></a>
-        <h2>Campaign Brand &amp; Lawn Signs | Kristel Porter for City Council</h2>
-                <p class="demo">I was Senior Digital Communications Consultant for Kristel Porter's 2021 Ward 5 City Council campaign. I designed the logo and lawn signs in Adobe Illustrator. Bold red lettering and a leaf mark became the campaign's look. It carried across the signs, sticker, website, and video. Voters saw one brand everywhere. The signs pair Kristel's name with a clear Ward 5 City Council line and the website.</p>
-                <a class="button demo" href="images/comms/kristel-lawn-sign.png" data-gallery="kristel"> See the before and after </a>
+        <a href="images/comms/kristel-lawn-sign.png" data-gallery="kristel"><img src="images/comms/card-kristel-brand.jpg" alt="Kristel Porter campaign branding: website, lawn sign, and sticker" class="poster"></a>
+        <h2>Campaign Branding | Kristel Porter for City Council</h2>
+                <p class="demo">I was Senior Digital Communications Consultant for Kristel Porter's 2021 Ward 5 City Council campaign. I designed the logo, lawn signs, and sticker in Adobe Illustrator. Bold red lettering and a leaf mark became the campaign's look. The sticker carried the "Unapologetically Northside" message and a QR code to the website. Signs, sticker, website, and video all wore one brand.</p>
+                <a class="button demo" href="images/comms/kristel-lawn-sign.png" data-gallery="kristel"> See the brand </a>
       </div>
 
-      <div class="col span_1_of_3" data-type="graphics">
-        <a href="images/comms/kristel-sticker.png"><img src="images/comms/card-sticker.jpg" alt="Round Kristel Porter campaign sticker reading Unapologetically Northside, with a QR code" class="poster"></a>
-        <h2>Campaign Sticker &amp; Website | Unapologetically Northside</h2>
-                <p class="demo">The round sticker carried the "Unapologetically Northside" message, a reminder to vote on November 2nd, and a QR code to the campaign website. I led the site's Wix redesign into a modern, mobile-friendly page. Every scan landed somewhere that worked on a phone. I also advised the campaign on messaging and on Facebook and Instagram strategy.</p>
-                <a class="button demo" href="images/comms/kristel-sticker.png"> View design </a>
+      <div class="col span_1_of_3" data-type="web">
+        <a href="images/comms/kristel-website.jpg"><img src="images/comms/card-kristel-website.jpg" alt="The Kristel Porter campaign website home page: Unapologetically Northside" class="poster"></a>
+        <h2>Campaign Website | Northsiders for Kristel</h2>
+                <p class="demo">I led the campaign website's Wix redesign into a modern, mobile-friendly site. The home page leads with "Unapologetically Northside" and three clear asks: Join Us, Donate, and Get a Lawn Sign. Every QR code on a sticker or post landed somewhere that worked on a phone. I also advised the campaign on messaging and on Facebook and Instagram strategy.</p>
+                <a class="button demo" href="images/comms/kristel-website.jpg"> View the site </a>
       </div>
 
       <div class="col span_1_of_3" data-type="graphics">
@@ -328,6 +331,13 @@
         <h2>Community TV Rebrand | BCAT 16</h2>
                 <p class="demo">At BCAT 16, Bloomington's community access TV station, I refreshed the brand. New logo. New motto: "Made Locally. Watched Globally." The logo is a cat whose body spells BCAT 16. Friendly and memorable. I also ran promotional events that brought people into the station. Membership grew 20%. Member participation grew 35%. A clear brand and good events build real community.</p>
                 <a class="button demo" href="images/comms/bcat16-logo.png" data-gallery="bcat"> See the logo and merch </a>
+      </div>
+
+      <div class="col span_1_of_3" data-type="graphics">
+        <a href="images/comms/card-logos.jpg" data-gallery="logos"><img src="images/comms/card-logos.jpg" alt="Logo redesigns, before and after: Kristel Porter and BCAT 16" class="poster"></a>
+        <h2>Logo Design | Before &amp; After</h2>
+                <p class="demo">Two rebrands, side by side. Kristel Porter's crowded crest became a clean wordmark with a leaf, bold enough to read from a passing car. BCAT's old cat became a single-line cat whose body spells BCAT 16. Each new logo is simpler and holds up small on a sticker or big on a sign.</p>
+                <a class="button demo" href="images/comms/card-logos.jpg" data-gallery="logos"> See before and after </a>
       </div>
 
       <div class="col span_1_of_3 span-all" data-type="web">
@@ -437,11 +447,7 @@
       <figure class="single"><button type="button" class="figure-close" aria-label="Close image">&times;</button><img src="" alt=""><figcaption></figcaption></figure>
       <button type="button" class="lightbox-nav next" aria-label="Next image">&#8250;</button>
       <div class="merch-grid"><h2 class="grid-title">BCAT 16: logo and merch</h2>
-        <div class="merch-compare">
-          <figure class="old"><img src="" alt=""><figcaption>Before</figcaption></figure>
-          <span class="arrow" aria-hidden="true">&#8594;</span>
-          <figure class="new"><img src="" alt=""><figcaption></figcaption></figure>
-        </div>
+        <div class="merch-compare"></div>
         <ul></ul></div>
     </div>
     <script>
@@ -460,7 +466,9 @@
           { src: 'images/comms/bcat-sticker.jpg', alt: 'Orange die-cut sticker with the BCAT 16 logo', title: 'Sticker' }
         ]
      ,
+        logos: [],
         kristel: [
+          { src: 'images/comms/kristel-website.jpg', alt: 'The Kristel Porter campaign website home page', title: 'Website' },
           { src: 'images/comms/kristel-lawn-sign.png', alt: 'Kristel Porter for Ward 5 City Council lawn sign', title: 'Lawn sign' },
           { src: 'images/comms/kristel-sticker.png', alt: 'Round Kristel Porter campaign sticker reading Unapologetically Northside, with a QR code', title: 'Sticker' }
         ],
@@ -474,10 +482,10 @@
           { src: 'images/comms/ig-7.jpg', alt: 'Thank-you post for doorknockers, with a QR code to request a yard sign', title: 'Doorknocker thank-you' }
         ]
       };
-      var titles = { bcat: 'BCAT 16: logo and merch', instagram: 'Northsiders for Kristel: Instagram posts', kristel: 'Kristel Porter: campaign brand' };
+      var titles = { bcat: 'BCAT 16: logo and merch', instagram: 'Northsiders for Kristel: Instagram posts', kristel: 'Kristel Porter: campaign branding', logos: 'Logo design: before and after' };
       var compares = {
-        bcat: { old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/comms/bcat16-logo.png', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: the new logo', light: true },
-        kristel: { old: 'images/comms/kristel-old-logo.png', oldAlt: 'The old Kristel Porter logo: a crest with Ward 5, Kristel Porter on a banner, and Minneapolis', src: 'images/comms/kristel-lawn-sign.png', alt: 'The new Kristel Porter logo on the Ward 5 City Council lawn sign', cap: 'After: the new logo and lawn sign' }
+        bcat: [{ old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/comms/bcat16-logo.png', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: BCAT 16', light: true }],
+        logos: [{ old: 'images/comms/kristel-old-logo.png', oldAlt: 'The old Kristel Porter logo: a crest with Ward 5, Kristel Porter on a banner, and Minneapolis', src: 'images/comms/kristel-lawn-sign.png', alt: 'The new Kristel Porter logo on the Ward 5 City Council lawn sign', cap: 'After: Kristel Porter' }, { old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/comms/bcat16-logo.png', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: BCAT 16', light: true }]
       };
       var cmp = grid.querySelector('.merch-compare'), gridTitle = grid.querySelector('.grid-title');
       var lastFocus = null, gridFocus = null, items = null, idx = 0, buttons = [];
@@ -494,8 +502,13 @@
       function inSingleFromGrid() { return box.classList.contains('has-grid') && !box.classList.contains('grid'); }
       function openGrid(set, key) {
         grid.setAttribute('data-g', key || ''); if (titles[key]) gridTitle.textContent = titles[key];
-        var c = compares[key]; cmp.hidden = !c;
-        if (c) { var oi = cmp.querySelector('.old img'), ni = cmp.querySelector('.new img'); oi.src = c.old; oi.alt = c.oldAlt; ni.src = c.src; ni.alt = c.alt; ni.className = c.light ? 'new-logo' : ''; cmp.querySelector('.new figcaption').textContent = c.cap; }
+        var c = compares[key]; cmp.hidden = !c; cmp.innerHTML = '';
+        (c || []).forEach(function (r) {
+          var row = document.createElement('div'); row.className = 'cmp-row';
+          row.innerHTML = '<figure class="old"><img alt=""><figcaption>Before</figcaption></figure><span class="arrow" aria-hidden="true">&#8594;</span><figure class="new"><img alt=""><figcaption></figcaption></figure>';
+          var oi = row.querySelector('.old img'), ni = row.querySelector('.new img'); oi.src = r.old; oi.alt = r.oldAlt; ni.src = r.src; ni.alt = r.alt; if (r.light) ni.className = 'new-logo';
+          row.querySelector('.new figcaption').textContent = r.cap; cmp.appendChild(row);
+        });
         items = set; buttons = []; list.innerHTML = '';
         set.forEach(function (it, i) {
           var li = document.createElement('li'); if (it.wide) li.className = 'wide'; var b = document.createElement('button'), im = document.createElement('img'), sp = document.createElement('span');
