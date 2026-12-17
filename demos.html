@@ -60,6 +60,8 @@
       .comms-grid > .col.span-all { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); grid-template-rows:auto 1fr auto; column-gap:32px; align-items:start; }
       .comms-grid > .col.span-all > a:first-child { grid-column:1; grid-row:1 / span 3; }
       .comms-grid > .col.span-all > :not(:first-child) { grid-column:2; }
+      @media (min-width:801px){ .comms-grid > .col.span-all > h2 { margin-top:0; margin-bottom:0; } }
+      .comms-grid > .col.span-all > a:first-child img { display:block; margin:0; }
       .comms-grid > .col.span-all > .button { align-self:end; }
       @media (max-width:800px){ .comms-grid > .col.span-all { display:block; } }
       dialog.press-box { width:min(900px,94vw); overflow:auto; padding:14px 18px; }
@@ -130,12 +132,12 @@
       .merch-grid button:focus-visible img { outline:4px solid #65b7a7; }
       .merch-grid button span { position:absolute; left:0; bottom:0; padding:.35em .7em; background:rgba(31,58,82,.85); font-weight:700; }
       .comms-grid { grid-auto-flow:dense; }
-      .comms-grid .video-card { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:28px; align-items:center; }
+      .comms-grid .video-card { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); column-gap:32px; row-gap:0; align-items:start; }
       .video-card .video-frame { position:relative; aspect-ratio:16/9; background:#000; border:6px solid #396890; box-sizing:border-box; }
       .video-card .video-frame video, .video-card .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#000; }
       .video-card .video-text h2 { margin-top:0; }
       @media (max-width:800px){ .comms-grid .video-card { grid-template-columns:1fr; gap:14px; } }
-      .yt-lite { position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; background:#000; cursor:pointer; }
+      .yt-lite { position:absolute; inset:0; margin:0; transform:none; box-shadow:none; overflow:hidden; width:100%; height:100%; padding:0; border:0; background:#000; cursor:pointer; }
       .yt-lite img { width:100%; height:100%; object-fit:cover; object-position:50% 25%; display:block; border:0; box-shadow:none; padding:0; margin:0; }
       .yt-play { position:absolute; left:50%; top:50%; width:84px; height:84px; margin:-42px 0 0 -42px; border-radius:50%; background:rgba(31,58,82,.85); }
       .yt-play:after { content:""; position:absolute; left:33px; top:24px; border-style:solid; border-width:18px 0 18px 30px; border-color:transparent transparent transparent #fff; }
