@@ -504,3 +504,7 @@ h1 .hl, h1 span.hl { color:#ffa800; font-family:inherit !important; font-weight:
 #pageHeader { margin-bottom:0; }
 #pageHeader + .section { margin-top:0; }
 #pageHeader + .section > .col { border-top:5px solid #396890; }
+
+/* LinkedIn buttons use the card hover green; navy text keeps contrast at 4.98:1 */
+.footer .linkedin-btn, .side-panel .side-linkedin { background:#65b7a7; color:#1f3a52; }
+.footer .linkedin-btn:hover, .footer .linkedin-btn:focus-visible, .side-panel .side-linkedin:hover, .side-panel .side-linkedin:focus-visible { background:#fff; color:#1f3a52; }
