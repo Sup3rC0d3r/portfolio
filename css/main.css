@@ -682,3 +682,9 @@ header img#logo { width:4.6em; }
   .comms-grid > .col.span-all.span-two > h2 { margin:.9em 0 .4em !important; }
   .comms-grid > .col.span-all.span-two > .button { margin-top:auto; align-self:stretch; }
 }
+
+/* Connect With Me menu button: golden yellow, green on hover (all widths) */
+#menu li.connect, nav #menu li.connect { background:#ffa800 !important; }
+#menu li.connect a, #menu li.connect a:visited { color:#121b26 !important; background:transparent !important; box-shadow:none !important; }
+#menu li.connect:hover, #menu li.connect:focus-within { background:#65b7a7 !important; }
+#menu li.connect:hover a, #menu li.connect a:focus-visible { color:#fff !important; }

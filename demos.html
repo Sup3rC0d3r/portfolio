@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <link rel="stylesheet" href="css/load.css?v=20261217d" type="text/css">
-    <link href="css/main.css?v=20261217d" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="css/load.css?v=20261217e" type="text/css">
+    <link href="css/main.css?v=20261217e" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
 <title>Learning Experiences &amp; Communication | McCrorey Media</title>
     <style>
@@ -216,6 +216,9 @@
         .merch-grid[data-g="bcat"] li.wide { grid-column:1 / -1; grid-row:auto; }
         .merch-grid[data-g="bcat"] li.wide button img { aspect-ratio:16/9; }
         .merch-grid[data-g="bcat"] li:nth-child(6), .merch-grid[data-g="bcat"] li:nth-child(7) { grid-column:auto; }
+        .merch-grid[data-g="bcat"] > .merch-compare { position:static; align-self:stretch; display:flex; flex-direction:column; }
+        .merch-grid[data-g="bcat"] > .merch-compare .inline-story { flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:26px 28px; }
+        .merch-grid[data-g="bcat"] > .merch-compare .inline-story > div { margin-bottom:0; }
       }
       .merch-grid[data-g="bcat"] .merch-compare img { height:min(22vh,200px); }
       .merch-compare .inline-story { display:block; width:auto; margin:14px 0 0; padding:16px 20px; background:#1d2a3a; border-top:5px solid #ffa800; text-align:left; -webkit-user-select:text; user-select:text; }
@@ -679,7 +682,7 @@
           { src: 'images/comms/ig-7.jpg', alt: 'Thank-you post for doorknockers, with a QR code to request a yard sign', title: 'Doorknocker thank-you' }
         ]
       };
-      var titles = { bcat: 'BCAT 16: Logo and Merch', instagram: 'Northsiders for Kristel: Instagram posts', kristel: 'Kristel Porter: campaign branding', logos: 'Logo Design' };
+      var titles = { bcat: 'BCAT 16: Logo and Merch', instagram: 'Northsiders for Kristel: |Instagram posts', kristel: 'Kristel Porter: campaign branding', logos: 'Logo Design' };
       var subs = { logos: 'Before &amp; After<small>Hover over a logo pair to see its story</small>' };
       var compares = {
         bcat: [{ old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/comms/bcat16-logo.png', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: BCAT 16', light: true, inlineStory: true }],
@@ -699,7 +702,7 @@
       function toGrid() { box.classList.add('grid'); img.src = ''; if (gridFocus) gridFocus.focus(); }
       function inSingleFromGrid() { return box.classList.contains('has-grid') && !box.classList.contains('grid'); }
       function openGrid(set, key) {
-        grid.setAttribute('data-g', key || ''); if (titles[key]) { var tw = titles[key].split(' '), tl = tw.pop(); gridTitle.textContent = tw.join(' ') + ' '; if (true) { var th = document.createElement('span'); th.className = 'hl'; th.textContent = tl; gridTitle.appendChild(th); } else gridTitle.textContent = titles[key]; }
+        grid.setAttribute('data-g', key || ''); if (titles[key]) { var tw, tl; if (titles[key].indexOf('|') > -1) { tw = [titles[key].split('|')[0].trim()]; tl = titles[key].split('|')[1]; } else { tw = titles[key].split(' '); tl = tw.pop(); } gridTitle.textContent = tw.join(' ') + ' '; if (true) { var th = document.createElement('span'); th.className = 'hl'; th.textContent = tl; gridTitle.appendChild(th); } else gridTitle.textContent = titles[key]; }
         var sub = grid.querySelector('.grid-sub'); if (!sub) { sub = document.createElement('p'); sub.className = 'grid-sub'; gridTitle.insertAdjacentElement('afterend', sub); }
         sub.innerHTML = subs[key] || ''; sub.hidden = !subs[key];
         var c = compares[key]; cmp.hidden = !c; cmp.innerHTML = ''; cmp.classList.toggle('no-old', key === 'bcat');
@@ -878,14 +881,28 @@
     document.querySelectorAll('.play-video').forEach(function (pb) {
       pb.addEventListener('click', function () { var card = pb.closest('.video-card'), yt = card.querySelector('.yt-lite'); if (yt) yt.click(); else { var fr = card.querySelector('iframe'); if (fr) fr.focus(); } });
     });
+    document.querySelectorAll('video').forEach(function (v) {
+      v.addEventListener('play', function () {
+        if (!window.matchMedia('(max-width:800px)').matches || document.fullscreenElement) return;
+        try { if (v.requestFullscreen) v.requestFullscreen(); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); } catch (e) {}
+      });
+    });
     document.querySelectorAll('.yt-lite').forEach(function (b) {
       b.addEventListener('click', function () {
         var f = document.createElement('iframe');
         f.src = b.getAttribute('data-list') ? 'https://www.youtube-nocookie.com/embed/videoseries?list=' + b.getAttribute('data-list') + '&autoplay=1' : 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1';
         f.title = b.getAttribute('data-title');
         f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-        f.allowFullscreen = true;
+        f.allowFullscreen = true; f.allow += '; fullscreen';
+        var phone = window.matchMedia('(max-width:800px)').matches;
+        if (phone && !(f.requestFullscreen || f.webkitRequestFullscreen)) {
+          // iPhone can't put an embedded player in full screen, so open YouTube's own full-screen player
+          var id = b.getAttribute('data-yt'), l = b.getAttribute('data-list');
+          window.open(l ? 'https://www.youtube.com/playlist?list=' + l : 'https://www.youtube.com/watch?v=' + id, '_blank', 'noopener');
+          return;
+        }
         b.replaceWith(f); f.focus();
+        if (phone) { try { (f.requestFullscreen || f.webkitRequestFullscreen).call(f); } catch (e) {} }
       });
     });
     </script>
