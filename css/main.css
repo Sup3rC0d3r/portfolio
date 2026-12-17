@@ -725,3 +725,5 @@ header img#logo { width:4.6em; }
 /* Start Here: no current-page highlight (other items keep theirs) */
 #menu > li.home.current > a { color:#fff !important; box-shadow:none !important; }
 .side-panel .side-name.side-sub { margin-top:1.4em; }
+.work-group .intro-center p.intro-def { font-size:18px; line-height:1.6; color:#3c4a57; max-width:46em !important; margin:.3em auto 1em; }
+@media only screen and (max-width:650px) { .work-group .intro-center p.intro-def { font-size:16px; } }
