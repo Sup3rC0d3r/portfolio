@@ -27,6 +27,10 @@
       .lightbox img { max-width: 100%; max-height: 88vh; width: auto; height: auto; border: 8px solid #fff; background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.5); cursor: default; }
       .lightbox figure { margin: 0; text-align: center; }
       .lightbox figcaption { color: #fff; margin-top: .6em; font-size: 1em; }
+      .lightbox-nav { position:absolute; top:50%; transform:translateY(-50%); width:52px; height:52px; border:0; border-radius:50%; background:#fff; color:#1f3a52; font-size:38px; line-height:48px; cursor:pointer; padding:0; box-shadow:0 4px 14px rgba(0,0,0,.35); }
+      .lightbox-nav:hover, .lightbox-nav:focus-visible { background:#65b7a7; color:#fff; }
+      .lightbox-nav.prev { left:16px; } .lightbox-nav.next { right:16px; }
+      .lightbox-nav[hidden] { display:none; }
       .lightbox-close { position: absolute; top: 12px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #1d2430; font-size: 26px; line-height: 44px; cursor: pointer; padding: 0; }
     </style>
   </head>
@@ -205,10 +209,10 @@
       </div>
 
       <div class="col span_1_of_3" data-type="graphics">
-        <a href="images/comms/bcat16-logo.png"><img src="images/comms/card-bcat.jpg" alt="BCAT 16 logo: a cat whose body forms the letters BCAT 16" class="poster"></a>
+        <a href="images/comms/bcat16-logo.png" data-gallery="bcat"><img src="images/comms/card-bcat.jpg" alt="BCAT 16 logo: a cat whose body forms the letters BCAT 16" class="poster"></a>
         <h2>Community TV Rebrand | BCAT 16</h2>
                 <p class="demo">At BCAT 16, Bloomington's community access TV station, I refreshed the brand. New logo. New motto: "Made Locally. Watched Globally." The logo is a cat whose body spells BCAT 16. Friendly and memorable. I also ran promotional events that brought people into the station. Membership grew 20%. Member participation grew 35%. A clear brand and good events build real community.</p>
-                <a class="button demo" href="images/comms/bcat16-logo.png"> View logo </a>
+                <a class="button demo" href="images/comms/bcat16-logo.png" data-gallery="bcat"> See the logo and merch </a>
       </div>
 
 			 <div class="col span_1_of_3" data-type="video">
@@ -270,32 +274,60 @@
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
       <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
       <figure><img src="" alt=""><figcaption></figcaption></figure>
+      <button type="button" class="lightbox-nav prev" aria-label="Previous image" hidden>&#8249;</button>
+      <button type="button" class="lightbox-nav next" aria-label="Next image" hidden>&#8250;</button>
     </div>
     <script>
     (function () {
       var box = document.getElementById('lightbox');
       var img = box.querySelector('img'), cap = box.querySelector('figcaption'), closeBtn = box.querySelector('.lightbox-close');
-      var lastFocus = null;
-      function open(href, alt, title) {
-        lastFocus = document.activeElement;
-        img.src = href; img.alt = alt || ''; cap.textContent = title || '';
+      var prevBtn = box.querySelector('.prev'), nextBtn = box.querySelector('.next');
+      var galleries = {
+        bcat: [
+          { src: 'images/comms/bcat16-logo.png', alt: 'BCAT 16 logo: a cat whose body forms the letters BCAT 16', title: 'BCAT 16 logo' },
+          { src: 'images/comms/bcat-tv.jpg', alt: 'TV screen showing the BCAT 16 logo with the motto Made Locally. Watched Globally.', title: 'On air: station ID' },
+          { src: 'images/comms/bcat-shirt.jpg', alt: 'Navy T-shirt with the BCAT 16 logo and motto', title: 'T-shirt' },
+          { src: 'images/comms/bcat-mug.jpg', alt: 'White mug with the BCAT 16 logo and motto', title: 'Mug' },
+          { src: 'images/comms/bcat-tote.jpg', alt: 'Canvas tote bag with the BCAT 16 logo and motto', title: 'Tote bag' },
+          { src: 'images/comms/bcat-pins.jpg', alt: 'Blue button pin and orange die-cut sticker with the BCAT 16 logo', title: 'Button pin and sticker' }
+        ]
+      };
+      var set = null, idx = 0, lastFocus = null;
+      function show() {
+        var it = set[idx];
+        img.src = it.src; img.alt = it.alt;
+        cap.textContent = it.title + (set.length > 1 ? '  (' + (idx + 1) + ' of ' + set.length + ')' : '');
+        prevBtn.hidden = nextBtn.hidden = set.length < 2;
+      }
+      function open(items) {
+        lastFocus = document.activeElement; set = items; idx = 0; show();
         box.classList.add('open'); document.body.style.overflow = 'hidden'; closeBtn.focus();
       }
+      function step(d) { if (set && set.length > 1) { idx = (idx + d + set.length) % set.length; show(); } }
       function close() {
-        box.classList.remove('open'); img.src = ''; document.body.style.overflow = '';
+        box.classList.remove('open'); img.src = ''; document.body.style.overflow = ''; set = null;
         if (lastFocus) lastFocus.focus();
       }
       document.querySelectorAll('#communications a[href$=".png"], #communications a[href$=".jpg"]').forEach(function (a) {
         a.addEventListener('click', function (e) {
           e.preventDefault();
+          var g = a.getAttribute('data-gallery');
+          if (g && galleries[g]) { open(galleries[g]); return; }
           var card = a.closest('.col');
           var h = card ? card.querySelector('h2') : null;
           var thumb = card ? card.querySelector('img') : null;
-          open(a.getAttribute('href'), thumb ? thumb.alt : '', h ? h.textContent : '');
+          open([{ src: a.getAttribute('href'), alt: thumb ? thumb.alt : '', title: h ? h.textContent : '' }]);
         });
       });
+      prevBtn.addEventListener('click', function (e) { e.stopPropagation(); step(-1); });
+      nextBtn.addEventListener('click', function (e) { e.stopPropagation(); step(1); });
       box.addEventListener('click', function (e) { if (e.target === box || e.target === closeBtn) close(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
+      document.addEventListener('keydown', function (e) {
+        if (!box.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowRight') step(1);
+        else if (e.key === 'ArrowLeft') step(-1);
+      });
     })();
     </script>
 
