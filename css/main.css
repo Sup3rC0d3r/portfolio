@@ -411,9 +411,6 @@ p { margin:0 0 1em; }
 @media only screen and (max-width:650px) { .work-group > h1.group-title { font-size:1.75em; } }
 .checklist { margin:0 0 1em; padding-left:1.2em; max-width:70ch; }
 .checklist li { margin:0 0 .6em; line-height:1.6; }
-.col.feature-card { grid-template-rows:auto auto auto 1fr; }
-.col.feature-card > a:first-child { grid-row:1 / span 4; }
-.col.feature-card .kicker { margin-top:.6em; }
 /* popup lightbox (shared) */
 .lightbox { position:fixed; inset:0; background:rgba(20,24,30,.88); display:none; align-items:center; justify-content:center; z-index:1000; padding:4vh 4vw; cursor:zoom-out; }
 .lightbox.open { display:flex; }
