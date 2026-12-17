@@ -518,3 +518,9 @@ h1 .hl, h1 span.hl { color:#ffa800; font-family:inherit !important; font-weight:
 /* LinkedIn buttons: white text and icon; orange on hover (Matthew's call) */
 .footer .linkedin-btn, .side-panel .side-linkedin { color:#fff; }
 .footer .linkedin-btn:hover, .footer .linkedin-btn:focus-visible, .side-panel .side-linkedin:hover, .side-panel .side-linkedin:focus-visible { background:#ffa800; color:#fff; box-shadow:none; }
+
+/* Hover: darker orange button, no underline bar; darker green LinkedIn buttons. White text passes AA (4.72 and 4.91). */
+.button:hover, .button:focus-visible { background:#b35c00; box-shadow:none; }
+.picker-btn:hover { background:#b35c00; box-shadow:0 4px 0 #24425c; }
+.footer .linkedin-btn, .side-panel .side-linkedin { background:#2e7d6f; color:#fff; }
+.footer .linkedin-btn:hover, .footer .linkedin-btn:focus-visible, .side-panel .side-linkedin:hover, .side-panel .side-linkedin:focus-visible { background:#b35c00; color:#fff; box-shadow:none; }
