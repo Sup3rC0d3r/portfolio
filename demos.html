@@ -50,11 +50,10 @@
     <div class="picker-wrap">
       <div class="picker-line"><span>I want to see</span>
         <div class="picker">
-          <button type="button" id="pickerBtn" class="picker-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="pickerList"><span id="pickerLabel">everything</span><span class="picker-caret" aria-hidden="true"></span></button>
+          <button type="button" id="pickerBtn" class="picker-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="pickerList"><span id="pickerLabel">learning experiences</span><span class="picker-caret" aria-hidden="true"></span></button>
           <ul id="pickerList" class="picker-list" role="listbox" tabindex="-1" aria-label="Choose which work to show" hidden>
-            <li role="option" data-show="all" aria-selected="true"><b>everything</b><small>All of my learning and communications work</small><span class="picker-count" data-for="all"></span></li>
-            <li role="option" data-show="learning" aria-selected="false"><b>learning experiences</b><small>eLearning, simulations, and training video</small><span class="picker-count" data-for="learning"></span></li>
-            <li role="option" data-show="communications" aria-selected="false"><b>communications &amp; design</b><small>Campaigns, branding, video, and press</small><span class="picker-count" data-for="communications"></span></li>
+            <li role="option" data-show="learning" aria-selected="true"><b>learning experiences</b><small>eLearning, simulations, and training video</small><span class="picker-count" data-for="learning"></span></li>
+            <li role="option" data-show="communications" aria-selected="false"><b>communication &amp; design</b><small>Campaigns, branding, video, and press</small><span class="picker-count" data-for="communications"></span></li>
           </ul>
         </div>
       </div>
@@ -123,23 +122,6 @@
 
             </div>     
 	   </div>
-<!-- Group 3 -->
-		
-        <div class="section group">
-		
-			     <div class="col span_1_of_2">
-
-                <a href="https://www.youtube.com/playlist?list=PLKdIRbjdmxgeDSVBZhEFyrzIIi9zjO3Mc"><img src="images/Intro.jpg" alt="Introduction to Supported Decision Making" class="poster"></a>
-                <h2>Instructional Video Series | Supported Decision Making</h2>
-                <p class="demo">People rarely learn from hour-long online PowerPoint presentations. They're too long, too dry, and easy to tune out while checking email. I reimagined Jonathan Martinis's 1-hour presentation as a short, digestible video series. I split the content into chunks, planned the production, recorded it with professional cameras and microphones, and edited it in Adobe Premiere and Photoshop. After viewing, learners discussed the content and how they would apply it to their work.</p>
-                <a class="button demo" href="https://www.youtube.com/playlist?list=PLKdIRbjdmxgeDSVBZhEFyrzIIi9zjO3Mc"> view demo </a>
-				
-		  </div>
-			
-			    </div>
-        
-       
-      
 <!-- Group 4 -->
 <div class="section group">
 	
@@ -161,10 +143,25 @@
             </div>     
 	   </div>
 
+<!-- Group 3 -->
+		
+        <div class="section group">
+		
+			     <div class="col span_2_of_2 wide-card">
+
+                <a href="https://www.youtube.com/playlist?list=PLKdIRbjdmxgeDSVBZhEFyrzIIi9zjO3Mc"><img src="images/Intro.jpg" alt="Introduction to Supported Decision Making" class="poster"></a>
+                <h2>Instructional Video Series | Supported Decision Making</h2>
+                <p class="demo">People rarely learn from hour-long online PowerPoint presentations. They're too long, too dry, and easy to tune out while checking email. I reimagined Jonathan Martinis's 1-hour presentation as a short, digestible video series. I split the content into chunks, planned the production, recorded it with professional cameras and microphones, and edited it in Adobe Premiere and Photoshop. After viewing, learners discussed the content and how they would apply it to their work.</p>
+                <a class="button demo" href="https://www.youtube.com/playlist?list=PLKdIRbjdmxgeDSVBZhEFyrzIIi9zjO3Mc"> view demo </a>
+				
+		  </div>
+			
+			    </div>
+
     </div>
 
     <div class="work-group" id="communications">
-    <h2 class="group-title">Communications &amp; design</h2>
+    <h2 class="group-title">Communication &amp; design</h2>
     <div class="section group">
       <p>I help community groups and public organizations get the word out and get people to show up. Here's a sample of the campaigns, promotion, and design work I've done, from a City Council race on the Northside to a community TV station and a new Twin Cities gathering.</p>
     </div>
@@ -336,19 +333,18 @@
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       function count(g) { return g.querySelectorAll('.col .button').length; }
       var n = { learning: count(groups.learning), communications: count(groups.communications) };
-      n.all = n.learning + n.communications;
-      [].forEach.call(document.querySelectorAll('.picker-count'), function (s) { s.textContent = n[s.dataset.for] + ' projects'; });
-      var current = 'all', active = 0;
+            [].forEach.call(document.querySelectorAll('.picker-count'), function (s) { s.textContent = n[s.dataset.for] + ' projects'; });
+      var current = 'learning', active = 0;
       function show(which, fromHash) {
         current = which;
         opts.forEach(function (o, i) { var on = o.dataset.show === which; o.setAttribute('aria-selected', on); if (on) { active = i; label.textContent = o.querySelector('b').textContent; } });
         Object.keys(groups).forEach(function (k) {
-          var g = groups[k], on = which === 'all' || which === k;
+          var g = groups[k], on = which === k;
           g.hidden = !on;
           if (on && !reduce) { g.classList.remove('pop'); void g.offsetWidth; g.classList.add('pop'); }
         });
         if (window.jQuery && $.fn.equalize) { $('.section').equalize('outerHeight'); }
-        if (!fromHash) { history.replaceState(null, '', which === 'all' ? location.pathname : '#' + which); }
+        if (!fromHash) { history.replaceState(null, '', which === 'learning' ? location.pathname : '#' + which); }
       }
       function open() { list.hidden = false; btn.setAttribute('aria-expanded', 'true'); focusOpt(active); }
       function close(back) { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (back) btn.focus(); }
@@ -362,7 +358,7 @@
         else if (e.key === 'Escape' || e.key === 'Tab') { close(e.key === 'Escape'); }
       });
       document.addEventListener('click', function (e) { if (!e.target.closest('.picker')) close(); });
-      function fromHash() { var h = location.hash.slice(1); show(groups[h] ? h : 'all', true); }
+      function fromHash() { var h = location.hash.slice(1); show(groups[h] ? h : 'learning', true); }
       window.addEventListener('hashchange', fromHash);
       window.addEventListener('load', fromHash);
       fromHash();
