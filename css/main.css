@@ -443,7 +443,7 @@ p { margin:0 0 1em; }
 /* TYPE POLISH */
 body { color:#2b3440; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
 .col h1, .col h2, .col h3, #pageHeader, .side-name { color:#1f3a52; letter-spacing:.01em; }
-.col h1, #pageHeader { display:inline-block; width:fit-content; max-width:100%; justify-self:start; align-self:start; border-bottom:3px solid #ffa800; padding-bottom:.1em; }
+.col h1, #pageHeader { display:inline-block; width:fit-content; max-width:100%; justify-self:start; align-self:start; }
 .footer h3 { border-bottom:0; }
 p.lead { font-size:1.3em; line-height:1.45; color:#1f3a52; font-weight:600; margin-bottom:.9em; }
 .col p a:not(.button), .col li a:not(.button) { color:#396890; text-decoration-color:#65b7a7; text-decoration-thickness:2px; text-underline-offset:3px; }
@@ -478,3 +478,5 @@ header img#logo { display:block; align-self:center; margin-top:0; margin-bottom:
 }
 .col.feature-card { grid-template-rows:auto auto 1fr auto; } .col.feature-card > a:first-child { grid-row:1 / span 4; }
 .col > h2:first-child { margin-top:0; }
+
+.group-title, .work-group > h1.group-title { border-bottom:0; padding-bottom:0; }
