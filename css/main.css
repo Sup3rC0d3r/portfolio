@@ -421,7 +421,7 @@ p { margin:0 0 1em; }
 
 /* HEADER LINKEDIN BUTTON */
 .header-text { display:flex; flex-direction:column; align-items:flex-start; }
-.header-text #siteHeader { margin:0 0 .25em; }
+.header-text #siteHeader { margin:0; line-height:1.1; }
 .linkedin-btn { display:inline-flex; align-items:center; gap:.45em; background:#0a66c2; color:#fff; font-family:'Nunito Sans', sans-serif; font-weight:700; font-size:.9rem; line-height:1; padding:.55em 1em; border-radius:4px; text-decoration:none; min-height:36px; box-sizing:border-box; }
 .linkedin-btn:hover, .linkedin-btn:focus-visible { background:#004182; color:#fff; }
 .linkedin-btn:focus-visible { outline:3px solid #ffa800; outline-offset:2px; }
@@ -458,3 +458,15 @@ main { display:block; }
 /* contrast: white text on green needs a darker green (4.5:1+) */
 .footer .linkedin-btn, .side-panel .side-linkedin { background:#2e7d6f; }
 .footer .linkedin-btn:hover, .footer .linkedin-btn:focus-visible, .side-panel .side-linkedin:hover, .side-panel .side-linkedin:focus-visible { background:#225e53; }
+
+/* Communication & Design type filter: cards reflow with no gaps */
+.comms-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1.6%; row-gap:20px; margin:1.6%; align-items:stretch; }
+.comms-grid > .col { float:none; width:auto !important; margin:0 !important; height:auto !important; display:flex; flex-direction:column; }
+.comms-grid > .col > .button { margin-top:auto; }
+.comms-grid > .col[hidden], #communications .feature[hidden] { display:none; }
+#communications .picker-wrap { margin:1.6%; }
+@media only screen and (max-width:800px) { .comms-grid { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media only screen and (max-width:650px) { .comms-grid { grid-template-columns:1fr; } }
+.comms-grid > .col.pop, #communications .feature.pop { animation:rise .35s ease-out; }
+@media (prefers-reduced-motion: reduce) { .comms-grid > .col.pop, #communications .feature.pop { animation:none; } }
+header img#logo { display:block; align-self:center; margin-top:0; margin-bottom:0; }
