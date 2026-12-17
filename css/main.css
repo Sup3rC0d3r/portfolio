@@ -524,3 +524,8 @@ h1 .hl, h1 span.hl { color:#ffa800; font-family:inherit !important; font-weight:
 .picker-btn:hover { background:#b35c00; box-shadow:0 4px 0 #24425c; }
 .footer .linkedin-btn, .side-panel .side-linkedin { background:#2e7d6f; color:#fff; }
 .footer .linkedin-btn:hover, .footer .linkedin-btn:focus-visible, .side-panel .side-linkedin:hover, .side-panel .side-linkedin:focus-visible { background:#b35c00; color:#fff; box-shadow:none; }
+
+/* Hover: back to the brand orange; navy text keeps contrast at 6.08:1 */
+.button:hover, .button:focus-visible { background:#ffa800; color:#1f3a52; }
+.picker-btn:hover { background:#ffa800; color:#1f3a52; }
+.footer .linkedin-btn:hover, .footer .linkedin-btn:focus-visible, .side-panel .side-linkedin:hover, .side-panel .side-linkedin:focus-visible { background:#ffa800; color:#1f3a52; }
