@@ -471,3 +471,9 @@ main { display:block; }
 .comms-grid > .col.pop, #communications .feature.pop { animation:rise .35s ease-out; }
 @media (prefers-reduced-motion: reduce) { .comms-grid > .col.pop, #communications .feature.pop { animation:none; } }
 header img#logo { display:block; align-self:center; margin-top:0; margin-bottom:0; }
+/* wide cards: image fills the full card height */
+@media only screen and (min-width:651px) {
+  .col.wide-card > a:first-child { align-self:stretch; display:block; height:100%; }
+  .col.wide-card > a:first-child > img { width:100%; height:100%; object-fit:cover; object-position:center 30%; box-sizing:border-box; display:block; margin:0; }
+}
+.col.feature-card { grid-template-rows:auto auto 1fr auto; } .col.feature-card > a:first-child { grid-row:1 / span 4; }
