@@ -33,6 +33,7 @@
       .merch-compare { display:flex; align-items:center; justify-content:center; gap:28px; margin:0 0 18px; }
       .merch-compare figure { margin:0; text-align:center; }
       .merch-compare img { display:block; height:min(24vh,220px); width:auto; max-width:40vw; border:0; background:none; box-shadow:none; padding:0; }
+      .merch-compare .old img { border-radius:6px; }
       .merch-compare img.new-logo { filter:drop-shadow(0 0 1px rgba(255,255,255,.6)); }
       .merch-compare figcaption { margin-top:.5em; font-weight:700; color:#fff; font-size:1em; }
       .merch-compare .arrow { font-size:3em; color:#ffa800; line-height:1; }
@@ -327,7 +328,7 @@
       <button type="button" class="lightbox-nav next" aria-label="Next image">&#8250;</button>
       <div class="merch-grid"><h2 class="grid-title">BCAT 16: logo and merch</h2>
         <div class="merch-compare no-old">
-          <figure class="old"><img data-src="images/comms/bcat-old-logo.png" alt="The old BCAT logo, before the rebrand" onload="this.closest('.merch-compare').classList.remove('no-old')"><figcaption>Before</figcaption></figure>
+          <figure class="old"><img src="images/comms/bcat-old-logo.png" alt="The old BCAT logo, before the rebrand" onload="this.closest('.merch-compare').classList.remove('no-old')"><figcaption>Before</figcaption></figure>
           <span class="arrow" aria-hidden="true">&#8594;</span>
           <figure><img class="new-logo" src="images/comms/bcat16-logo.png" alt="The new BCAT 16 logo: a cat whose body forms the letters BCAT 16"><figcaption>After: the new logo</figcaption></figure>
         </div>
