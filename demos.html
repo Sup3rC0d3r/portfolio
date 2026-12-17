@@ -15,7 +15,7 @@
       .stat:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(31,58,82,.18); }
       .stat b { display: block; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 3.6em; line-height: 1; letter-spacing: -.01em; color: #396890; margin-bottom: .15em; font-variant-numeric: tabular-nums; }
       .stat b .sfx { font: inherit !important; line-height: inherit !important; color: #ffa800; }
-      .stat::after { content: ""; position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: linear-gradient(90deg, #396890, #65b7a7 60%, #ffa800); transform: scaleX(0); transform-origin: left; transition: transform 1.8s cubic-bezier(.2,.7,.2,1); }
+      .stat::after { content: ""; position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: linear-gradient(90deg, #396890, #ffa800); transform: scaleX(0); transform-origin: left; transition: transform 1.8s cubic-bezier(.2,.7,.2,1); }
       .stat.counted::after { transform: scaleX(1); }
       .stat.counted b { animation: statPop .45s ease-out 1.75s; }
       @keyframes statPop { 50% { transform: scale(1.08); } }
