@@ -58,7 +58,8 @@
       .clipping .np-foot { margin:.8em 0 0; font-size:.8em; color:#5d574a; text-align:right; font-style:italic; }
       @media (max-width:700px){ .clipping { padding:1.6em 1.3em; } .clipping .np-cols { column-count:1; text-align:left; } .clipping .np-head { font-size:1.6em; } }
       .comms-grid > .col.span-all { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); grid-template-rows:auto 1fr auto; column-gap:32px; align-items:start; }
-      .comms-grid > .col.span-all > a:first-child { grid-column:1; grid-row:1 / span 3; }
+      .comms-grid > .col.span-all > a:first-child { grid-column:1; grid-row:1 / span 3; align-self:stretch; display:block; background:#396991; }
+      @media (min-width:801px){ .comms-grid > .col.span-all > a:first-child img.poster { width:100%; height:100%; object-fit:contain; } }
       .comms-grid > .col.span-all > :not(:first-child) { grid-column:2; }
       @media (min-width:801px){ .comms-grid > .col.span-all > h2 { margin-top:0; margin-bottom:0; } }
       .comms-grid > .col.span-all > a:first-child img { display:block; margin:0; }
@@ -136,6 +137,10 @@
       .video-card .video-frame { position:relative; aspect-ratio:16/9; background:#000; border:6px solid #396890; box-sizing:border-box; }
       .video-card .video-frame video, .video-card .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#000; }
       .video-card .video-text h2 { margin-top:0; }
+      .video-card .video-text { align-self:stretch; display:flex; flex-direction:column; }
+      @media (min-width:801px){ .comms-grid .video-card .video-frame { align-self:stretch; } }
+      .video-card .video-text .play-video { margin:auto 0 0; width:100%; font:inherit; cursor:pointer; }
+      .comms-grid > .col.span-all > .button { margin-bottom:0; }
       @media (max-width:800px){ .comms-grid .video-card { grid-template-columns:1fr; gap:14px; } }
       .yt-lite { position:absolute; inset:0; margin:0; transform:none; box-shadow:none; overflow:hidden; width:100%; height:100%; padding:0; border:0; background:#000; cursor:pointer; }
       .yt-lite img { width:100%; height:100%; object-fit:cover; object-position:50% 25%; display:block; border:0; box-shadow:none; padding:0; margin:0; }
@@ -195,11 +200,45 @@
       .merch-compare .cmp-item:last-child .cmp-story { top:auto; bottom:calc(100% + 4px); }
       .merch-compare .cmp-item:hover .cmp-story, .merch-compare .cmp-item:focus .cmp-story, .merch-compare .cmp-item:focus-within .cmp-story { opacity:1; visibility:visible; transform:translate(-50%,0); }
       .merch-grid .grid-sub small { display:block; margin-top:.35em; font-family:'Nunito Sans',sans-serif; font-size:.45em; font-style:italic; color:#c9d6e2; letter-spacing:.02em; }
-      @media (hover:none), (max-width:760px) { .merch-compare .cmp-item .cmp-story { position:static; opacity:1; visibility:visible; transform:none; pointer-events:auto; margin-top:10px; } .merch-grid .grid-sub small { display:none; } }
+      @media (hover:none), (max-width:760px) { .merch-compare .cmp-item .cmp-story { position:static; opacity:1; visibility:visible; transform:none; pointer-events:auto; margin-top:10px; } }
       .merch-compare .cmp-vibe { width:min(900px,90vw); margin:10px auto 4px; text-align:left; color:#e9eef3; }
       .merch-compare .cmp-vibe h3 { display:inline-block; margin:0 0 .35em; padding:.05em .45em .1em; background:#396890; color:#fff; font-family:'Oswald',sans-serif; font-weight:500; font-size:1.05em; }
       .merch-compare .cmp-vibe p { margin:0; line-height:1.5; max-width:none; color:#e9eef3; }
       .merch-compare .cmp-item { margin-bottom:10px; }
+      /* logo story focus box */
+      .merch-compare .cmp-item { cursor:pointer; padding:10px 18px 8px; transition:background .2s, opacity .3s, filter .3s, transform .2s; }
+      .merch-compare .cmp-item:hover, .merch-compare .cmp-item:focus-visible { background:rgba(255,255,255,.07); transform:translateY(-3px); }
+      .merch-compare .cmp-item:focus-visible { outline:3px solid #65b7a7; }
+      .merch-compare .cmp-more { display:table; margin:6px auto 0; padding:.15em .7em; background:#ffa800; color:#121b26; font-family:'Oswald',sans-serif; font-size:.95em; letter-spacing:.03em; opacity:.85; transition:opacity .2s, transform .2s; }
+      .merch-compare .cmp-item:hover .cmp-more, .merch-compare .cmp-item:focus-visible .cmp-more { opacity:1; transform:scale(1.06); }
+      .merch-compare.focusing .cmp-item:not(.active) { opacity:.25; filter:grayscale(.7) blur(1px); }
+      .merch-compare .cmp-item.active { visibility:hidden; }
+      .story-box { position:fixed; inset:0; z-index:30; display:flex; align-items:center; justify-content:center; padding:3vh 3vw; box-sizing:border-box; background:rgba(8,12,18,0); transition:background .3s; cursor:zoom-out; }
+      .story-box[hidden] { display:none; }
+      .story-box.in { background:rgba(8,12,18,.72); }
+      .story-panel { position:relative; width:min(1040px,94vw); max-height:94vh; overflow-y:auto; box-sizing:border-box; padding:26px 34px 30px; background:#1d2a3a; border-top:6px solid #ffa800; box-shadow:0 30px 80px rgba(0,0,0,.6); color:#e9eef3; cursor:default; text-align:left; -webkit-user-select:text; user-select:text; opacity:0; transform:translateY(-14px); transition:opacity .3s, transform .35s cubic-bezier(.2,.9,.3,1.1); }
+      .story-box.in .story-panel { opacity:1; transform:none; }
+      .story-panel * { -webkit-user-select:text; user-select:text; }
+      .story-close { position:absolute; top:8px; right:10px; width:44px; height:44px; padding:0; margin:0; border:0; background:none; color:#fff; font-size:2em; line-height:1; cursor:pointer; }
+      .story-close:hover, .story-close:focus-visible { background:#65b7a7; }
+      .story-name { display:table; margin:0 auto 22px; padding:.08em .5em .12em; background:#396890; color:#fff; font-family:'Oswald',sans-serif; font-weight:500; font-size:1.7em; transform:rotate(-2deg); box-shadow:6px 6px 0 #ffa800; }
+      .story-logos { margin:0 0 18px; }
+      .story-logos .cmp-row { opacity:0; }
+      .story-box.in .story-logos .cmp-row { animation:logosDrop .7s cubic-bezier(.3,1.35,.5,1) both .08s; }
+      @keyframes logosDrop { 0% { opacity:0; transform:translateY(-140px) scale(.8); } 60% { opacity:1; } 100% { opacity:1; transform:none; } }
+      .story-logos img { height:min(22vh,200px) !important; max-width:30vw; }
+      .story-logos .cmp-row.stack .old img { height:min(16vh,150px) !important; max-width:22vw; }
+      .story-logos .arrow { display:none; }
+      .story-text { display:grid; grid-template-columns:1fr 1fr; gap:16px 30px; }
+      .story-text > div { opacity:0; transform:translateY(12px); transition:opacity .35s, transform .35s; }
+      .story-box.in .story-text > div { opacity:1; transform:none; }
+      .story-box.in .story-text > div:nth-child(1) { transition-delay:.3s; } .story-box.in .story-text > div:nth-child(2) { transition-delay:.42s; } .story-box.in .story-text > div:nth-child(3) { transition-delay:.54s; }
+      .story-text .st-vibe { grid-column:1 / -1; padding-bottom:14px; border-bottom:1px solid rgba(255,255,255,.12); }
+      .story-text h4 { display:inline-block; margin:0 0 .4em; padding:.05em .45em .1em; background:#396890; color:#fff; font-family:'Oswald',sans-serif; font-weight:500; font-size:1.15em; }
+      .story-text .st-sol h4 { color:#ffa800; }
+      .story-text p { margin:0; line-height:1.55; color:#e9eef3; max-width:none; }
+      @media (max-width:760px){ .story-text { grid-template-columns:1fr; } .story-panel { padding:20px 18px 22px; } .story-logos .cmp-row { gap:16px !important; } }
+      @media (prefers-reduced-motion: reduce){ .story-panel, .story-text > div, .merch-compare .cmp-item { transition:none !important; } .story-box.in .story-logos .cmp-row { animation:none; opacity:1; } }
       @media (max-width:800px){ .merch-grid ul { grid-template-columns:repeat(2,1fr); } .merch-grid li.wide { grid-row:span 1; } .merch-grid[data-g="bcat"] li:nth-child(6), .merch-grid[data-g="bcat"] li:nth-child(7) { grid-column:auto; } }
       .lightbox-close { position: absolute; top: 12px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #1d2430; font-size: 26px; line-height: 44px; cursor: pointer; padding: 0; }
     </style>
@@ -375,6 +414,7 @@
         <div class="video-text">
           <h2>Campaign Video | "Unapologetically Northside"</h2>
           <p class="demo">I wrote and produced "Unapologetically Northside," the video that introduced Kristel Porter to Ward 5 voters. I also oversaw the campaign's other videos and web and social content. Video gave voters a story to watch and share. It carried the same message as the signs, sticker, and website.</p>
+          <button type="button" class="button demo play-video"> Play video </button>
         </div>
       </div>
 
@@ -418,6 +458,7 @@
         <div class="video-text">
           <h2>Story-Driven Video | Meet Jesse Oftsie</h2>
           <p class="demo">As producer and creative director, I had final say on the script and edit of this mini-doc, A Person-Centered Life. It introduces Jesse Oftsie. It shows how person-centered services help him live fully with friends and family and build the life he wants. Caseworkers needed a reason to embrace a demanding new way of working. After watching, they were excited to start a learning journey that would take real time and commitment.</p>
+          <button type="button" class="button demo play-video"> Play video </button>
         </div>
       </div>
     </div>
@@ -549,7 +590,7 @@
         ]
       };
       var titles = { bcat: 'BCAT 16: Logo and Merch', instagram: 'Northsiders for Kristel: Instagram posts', kristel: 'Kristel Porter: campaign branding', logos: 'Logo Design' };
-      var subs = { logos: 'Before &amp; After<small>Hover over a logo for the challenge and solution</small>' };
+      var subs = { logos: 'Before &amp; After<small>Click a logo pair to see its story</small>' };
       var compares = {
         bcat: [{ old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/comms/bcat16-logo.png', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: BCAT 16', light: true }],
         logos: [{ old: 'images/comms/kristel-old-logo.png', oldAlt: 'The old Kristel Porter logo: a crest with Ward 5, Kristel Porter on a banner, and Minneapolis', src: 'images/comms/kristel-lawn-sign.png', alt: 'The new Kristel Porter logo on the Ward 5 City Council lawn sign', cap: 'After: Kristel Porter', story: {"vibe": "The old crest gave off cop-badge vibes: a shield shape, a stiff banner, and an official, guarded feel. The new mark is open, warm, and green at heart, with a leaf that speaks to the environment and the community she wanted to serve.", "challenge": "Kristel ran on community and the environment, but the crest said “law and order.” Voters met it on lawn signs and stickers, so the logo was often the first and only impression. A badge look sent the wrong message before anyone heard hers, and its small type blurred from a moving car.", "solution": "I rebuilt the brand around her name in a strong, friendly serif and a deep campaign red, topped with a simple leaf. The leaf carries the environmental and community message in one glance. The mark scales from a lawn sign to an Instagram post, so the website, stickers, and social posts all look like one campaign. That clear, consistent look helped her come across as ready to lead, and the campaign earned the Star Tribune’s endorsement."} }, { old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/comms/bcat16-logo.png', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: BCAT 16', light: true, story: {"vibe": "The old logo was a spooky black cat with glowing eyes, more Halloween than hometown TV. The new cat is a friendly neighborhood cat: a clean white outline with a relaxed pose whose body forms the letters, and the 16 ties it to the channel.", "challenge": "Bloomington Community Access TV wanted neighbors to walk in, volunteer, and make shows. A spooky cat kept people at arm’s length and made the station feel odd instead of open. The heavy black shape was also hard to reproduce in one color, and the logo never named the channel.", "solution": "I redrew the cat as one clean, friendly line that becomes “BCAT 16,” built to work in a single color on air, on mic flags, and on merch. I paired it with a new motto: “Made Locally. Watched Globally.” The station now felt welcoming and as professional as its programming. Membership grew 20%, and member participation rose 35%."} }, { old: 'images/comms/doc-old-logo.png', oldAlt: 'The old Minnesota Department of Corrections logo: blue script text beside curved D O C letters', src: 'images/comms/doc-seal-logo.png', alt: 'The new Minnesota Department of Corrections logo: a round blue and gold seal with the state shape and the word Corrections across the middle', cap: 'After: Minnesota DOC', light: true, story: {"vibe": "The original logo looked like a pair of handcuffs: curved letters linked around the O like cuffs locked shut. The bold DOC block that followed was strong but cold, like a generic badge. The new seal feels official, steady, and rooted in Minnesota.", "challenge": "The department’s mission is rehabilitation: helping people return to their communities and not to crime and prison. A logo that looked like handcuffs said the opposite. It framed the agency as punishment only, and that undercut trust with staff, partners, families, and the people in its care.", "solution": "I built the new logo on the Great Seal of the State of Minnesota, with the state shape in gold and CORRECTIONS on a bold band. It shows a public agency that serves all Minnesotans, not a pair of cuffs. It reads as official right away, supports the message of rehabilitation and reducing recidivism, and holds up on uniforms, documents, and signage."}, mid: 'images/comms/doc-mid-logo.png', midAlt: 'The second Minnesota Department of Corrections logo: bold DOC letters beside a gold Minnesota shape' }]
@@ -577,11 +618,10 @@
           row.innerHTML = '<figure class="old"><img alt=""><figcaption>Before</figcaption></figure><span class="arrow" aria-hidden="true"></span><figure class="new"><img alt=""><figcaption></figcaption></figure>';
           if (r.mid) { var mi = document.createElement('img'); mi.src = r.mid; mi.alt = r.midAlt; var of = row.querySelector('.old'); of.insertBefore(mi, of.querySelector('figcaption')); row.classList.add('stack'); }
           var oi = row.querySelector('.old img'), ni = row.querySelector('.new img'); oi.src = r.old; oi.alt = r.oldAlt; ni.src = r.src; ni.alt = r.alt; if (r.light) ni.className = 'new-logo';
-          var nc = row.querySelector('.new figcaption'); nc.innerHTML = '<span class="hl">After</span>'; var item = row; if (r.story) { item = document.createElement('div'); item.className = 'cmp-item'; item.tabIndex = 0; item.appendChild(row); }
+          var nc = row.querySelector('.new figcaption'); nc.innerHTML = '<span class="hl">After</span>'; var item = row; if (r.story) { item = document.createElement('div'); item.className = 'cmp-item'; item.tabIndex = 0; item.setAttribute('role', 'button'); item.setAttribute('aria-label', 'Open the story behind ' + r.cap.replace(/^After: /, '') + "'s logo"); item.appendChild(row); var more = document.createElement('span'); more.className = 'cmp-more'; more.textContent = 'See the story'; item.appendChild(more);
+            item.addEventListener('click', function (e) { e.stopPropagation(); openStory(item, r); });
+            item.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openStory(item, r); } }); }
           cmp.appendChild(item);
-          if (r.story) { var st = document.createElement('div'); st.className = 'cmp-story'; var pv = document.createElement('div'); pv.className = 'cmp-vibe'; pv.innerHTML = '<h3>Design Considerations</h3><p></p>'; pv.querySelector('p').textContent = r.story.vibe; item.appendChild(pv);
-            [['Challenge', r.story.challenge], ['Solution', r.story.solution]].forEach(function (cs) { var d = document.createElement('div'), h = document.createElement('h3'), pp = document.createElement('p'); h.textContent = cs[0]; pp.textContent = cs[1]; d.appendChild(h); d.appendChild(pp); st.appendChild(d); });
-            item.appendChild(st); }
         });
         items = set; buttons = []; list.innerHTML = '';
         set.forEach(function (it, i) {
@@ -593,7 +633,31 @@
         });
         box.classList.add('grid', 'has-grid'); openBox(); closeBtn.focus();
       }
+      var storyBox = document.createElement('div'); storyBox.className = 'story-box'; storyBox.hidden = true;
+      storyBox.innerHTML = '<div class="story-panel" role="dialog" aria-modal="true" aria-label="Logo story"><button type="button" class="story-close" aria-label="Close story">&times;</button><h3 class="story-name"></h3><div class="story-logos merch-compare"></div><div class="story-text"></div></div>';
+      box.appendChild(storyBox);
+      var storyPanel = storyBox.querySelector('.story-panel'), storyLogos = storyBox.querySelector('.story-logos'), storyText = storyBox.querySelector('.story-text'), storyName = storyBox.querySelector('.story-name'), storyFrom = null;
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function openStory(item, r) {
+        storyFrom = item; storyName.textContent = r.cap.replace(/^After: /, '');
+        var src = item.querySelector('.cmp-row'), clone = src.cloneNode(true); storyLogos.innerHTML = ''; storyLogos.appendChild(clone);
+        storyText.innerHTML = '';
+        [['Design Considerations', r.story.vibe, 'vibe'], ['Challenge', r.story.challenge, 'ch'], ['Solution', r.story.solution, 'sol']].forEach(function (cs) { var d = document.createElement('div'), h = document.createElement('h4'), pp = document.createElement('p'); d.className = 'st-' + cs[2]; h.textContent = cs[0]; pp.textContent = cs[1]; d.appendChild(h); d.appendChild(pp); storyText.appendChild(d); });
+        cmp.classList.add('focusing'); item.classList.add('active');
+        storyBox.hidden = false; storyBox.classList.remove('in'); storyPanel.scrollTop = 0;
+        requestAnimationFrame(function () { storyBox.classList.add('in'); });
+        storyPanel.querySelector('.story-close').focus({ preventScroll: true });
+      }
+      function storyOpen() { return !storyBox.hidden; }
+      function closeStory() {
+        if (!storyOpen()) return; storyBox.classList.remove('in'); cmp.classList.remove('focusing');
+        var it = storyFrom; if (it) it.classList.remove('active');
+        setTimeout(function () { if (!storyBox.classList.contains('in')) storyBox.hidden = true; }, reduceMotion ? 0 : 280);
+        if (it) it.focus({ preventScroll: true });
+      }
+      storyBox.addEventListener('click', function (e) { e.stopPropagation(); if (e.target === storyBox || e.target.closest('.story-close')) closeStory(); });
       function close() {
+        storyBox.hidden = true; storyBox.classList.remove('in'); cmp.classList.remove('focusing');
         box.classList.remove('open', 'grid', 'has-grid'); img.src = ''; document.body.style.overflow = ''; items = null;
         if (lastFocus) lastFocus.focus();
       }
@@ -618,7 +682,7 @@
       });
       document.addEventListener('keydown', function (e) {
         if (!box.classList.contains('open')) return;
-        if (e.key === 'Escape') { if (inSingleFromGrid()) toGrid(); else close(); }
+        if (e.key === 'Escape') { if (storyOpen()) closeStory(); else if (inSingleFromGrid()) toGrid(); else close(); }
         else if (inSingleFromGrid() && e.key === 'ArrowRight') step(1);
         else if (inSingleFromGrid() && e.key === 'ArrowLeft') step(-1);
       });
@@ -718,6 +782,9 @@
     })();
     </script>
     <script>
+    document.querySelectorAll('.play-video').forEach(function (pb) {
+      pb.addEventListener('click', function () { var card = pb.closest('.video-card'), yt = card.querySelector('.yt-lite'); if (yt) yt.click(); else { var fr = card.querySelector('iframe'); if (fr) fr.focus(); } });
+    });
     document.querySelectorAll('.yt-lite').forEach(function (b) {
       b.addEventListener('click', function () {
         var f = document.createElement('iframe');
