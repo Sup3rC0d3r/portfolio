@@ -504,6 +504,8 @@ h1 .hl, h1 span.hl { color:#ffa800; font-family:inherit !important; font-weight:
 #pageHeader { margin-bottom:0; }
 #pageHeader + .section { margin-top:0; }
 #pageHeader + .section > .col { border-top:5px solid #396890; }
+/* Keep the page header label sitting on its card at every width (grid cols add a 1% top margin). */
+#pageHeader + .section > .col, .work-group > h1.group-title + .section > .col { margin-top:0; }
 
 /* Hover: light green with white text, as before. LinkedIn buttons match that green. */
 .button:hover, .button:focus-visible { background:#65b7a7; color:#fff; box-shadow:none; }
