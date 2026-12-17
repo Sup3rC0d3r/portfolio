@@ -558,3 +558,8 @@ h1 .hl, h1 span.hl { color:#ffa800; font-family:inherit !important; font-weight:
 @media only screen and (max-width:650px) { #learning .intro-center p.intro-big { font-size:28px !important; } #learning .intro-center p.intro-tools { font-size:15px !important; } }
 #learning .intro-center p { max-width:none !important; }
 @media only screen and (min-width:1100px) { #menu li.button { padding-left:.85em; padding-right:.85em; } }
+/* Who I Am: roomier copy */
+.about-copy h2 { margin:1.8em 0 .7em; }
+.about-copy h2:first-child { margin-top:.3em; }
+.about-copy p { margin:0 0 1.1em; line-height:1.75; max-width:66ch; }
+.about-copy .checklist li { margin-bottom:.75em; line-height:1.65; }
