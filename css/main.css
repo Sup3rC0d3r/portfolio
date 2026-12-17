@@ -608,6 +608,8 @@ header img#logo { width:4.6em; }
   .menu-toggle:focus-visible { outline:3px solid #ffa800; outline-offset:-3px; }
   nav ul#menu { display:block; max-height:0; overflow:hidden; transition:max-height .35s ease; background:#1f3a52; }
   nav.open ul#menu { max-height:720px; }
+  nav, nav ul#menu, nav .menu-toggle { height:auto !important; }
+  nav, nav ul#menu { min-height:0 !important; }
   #menu li, #menu li.button { float:none !important; display:block; width:100%; padding:0 !important; border-top:1px solid rgba(255,255,255,.08); font-size:1em !important; }
   #menu li a { display:block; padding:14px 22px !important; font-size:1.08em; color:#fff; }
   #menu li.current a { color:#ffa800; box-shadow:inset 5px 0 0 #ffa800; }

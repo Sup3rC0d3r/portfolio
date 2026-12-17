@@ -1,21 +1,27 @@
 $("nav").load("nav.html", function () {
   var $nav = $(this), $menu = $nav.find('#menu');
-  // mark the current page
-  var here = location.pathname.split('/').pop() || 'index.html', hash = location.hash;
-  $menu.find('a').each(function () {
-    var h = $(this).attr('href'), page = h.split('#')[0], hh = h.indexOf('#') > -1 ? '#' + h.split('#')[1] : '';
-    if (page === here && (!hh || hh === hash || (here === 'demos.html' && !hash && hh === '#learning'))) $(this).attr('aria-current', 'page').parent().addClass('current');
-  });
-  // phone menu toggle
-  var label = ($menu.find('.current a').text() || 'Menu');
   var $btn = $('<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu"><span class="mt-label">Menu</span><span class="mt-here"></span><span class="mt-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>');
-  if ($menu.find('.current').length) $btn.find('.mt-here').text(label);
   $nav.prepend($btn);
-  function setOpen(open) { $nav.toggleClass('open', open); $btn.attr('aria-expanded', open ? 'true' : 'false'); }
+  // mark the current page (re-run when the hash changes on the same page)
+  function mark() {
+    var here = location.pathname.split('/').pop() || 'index.html', hash = location.hash;
+    $menu.find('a').removeAttr('aria-current').parent().removeClass('current');
+    $menu.find('a').each(function () {
+      var h = $(this).attr('href'), page = h.split('#')[0], hh = h.indexOf('#') > -1 ? '#' + h.split('#')[1] : '';
+      if (page === here && (!hh || hh === hash || (here === 'demos.html' && !hash && hh === '#learning'))) $(this).attr('aria-current', 'page').parent().addClass('current');
+    });
+    $btn.find('.mt-here').text($menu.find('.current a').first().text() || 'Start Here');
+  }
+  mark();
+  // equalize sets inline heights on the nav; clear them so the phone menu can open fully
+  function unheight() { $nav.add($nav.children()).css('height', ''); }
+  unheight();
+  function setOpen(open) { unheight(); $nav.toggleClass('open', open); $btn.attr('aria-expanded', open ? 'true' : 'false'); }
   $btn.on('click', function () { setOpen(!$nav.hasClass('open')); });
   $menu.on('click', 'a', function () { setOpen(false); });
   $(document).on('keydown', function (e) { if (e.key === 'Escape' && $nav.hasClass('open')) { setOpen(false); $btn.focus(); } });
-  $(window).on('hashchange', function () { setOpen(false); });
+  $(window).on('hashchange pageshow', function () { setOpen(false); mark(); });
+  $(window).on('load resize', unheight);
 });
 
 // "See more" dropdown above the footer (every page except Connect With Me)
