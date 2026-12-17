@@ -15,10 +15,8 @@
     .connect-pitch p { font-size:1.1em; line-height:1.7; margin:0 0 1em; max-width:46ch; }
     .big-li { display:inline-flex; align-items:center; gap:.6em; margin-top:.6em; background:#0a66c2; color:#fff !important; text-decoration:none; font-family:'Nunito Sans',sans-serif; font-weight:800; font-size:1.35em; padding:.85em 1.5em; border-radius:6px; box-shadow:0 8px 22px rgba(10,102,194,.35); position:relative; transition:transform .2s ease, box-shadow .2s ease, background .2s ease; }
     .big-li svg { width:1.4em; height:1.4em; }
-    .big-li::after { content:""; position:absolute; inset:-6px; border-radius:10px; border:3px solid #0a66c2; opacity:0; animation:liPulse 2.4s ease-out 1s infinite; pointer-events:none; }
     .big-li:hover, .big-li:focus-visible { background:#004182; transform:translateY(-3px); box-shadow:0 14px 30px rgba(10,102,194,.45); }
     .big-li:focus-visible { outline:3px solid #ffa800; outline-offset:4px; }
-    @keyframes liPulse { 0% { opacity:.7; transform:scale(1); } 70%,100% { opacity:0; transform:scale(1.12); } }
     .li-note { display:block; margin-top:1em; font-size:.95em; color:#4a5866; }
     /* profile preview card */
     .li-card { display:block; color:inherit !important; text-decoration:none; border:1px solid #d9dee4; border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 10px 30px rgba(31,58,82,.14); transition:transform .25s ease, box-shadow .25s ease; max-width:520px; justify-self:center; width:100%; }
@@ -54,7 +52,7 @@
     .connect-end p .hl { color:#ffa800; font:inherit; }
     @media only screen and (max-width:900px) { .connect-wrap { grid-template-columns:1fr; padding:28px 22px; } .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media only screen and (max-width:650px) { .connect-pitch h2 { font-size:2em; } .stats { grid-template-columns:1fr; } .big-li { font-size:1.15em; } }
-    @media (prefers-reduced-motion: reduce) { .big-li::after { animation:none; } .stat, .stat::after, .li-card { transition:none; } .stat.counted b { animation:none; } }
+    @media (prefers-reduced-motion: reduce) { .stat, .stat::after, .li-card { transition:none; } .stat.counted b { animation:none; } }
   </style>
 </head>
 
