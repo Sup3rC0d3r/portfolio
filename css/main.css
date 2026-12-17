@@ -454,3 +454,7 @@ p.lead { font-size:1.3em; line-height:1.45; color:#1f3a52; font-weight:600; marg
 .footer h3::after { content:none; }
 .footer .footer-bottom p a { color:#c9d6e2; text-decoration-color:#65b7a7; }
 .footer .footer-bottom p a:hover { color:#fff; }
+main { display:block; }
+/* contrast: white text on green needs a darker green (4.5:1+) */
+.footer .linkedin-btn, .side-panel .side-linkedin { background:#2e7d6f; }
+.footer .linkedin-btn:hover, .footer .linkedin-btn:focus-visible, .side-panel .side-linkedin:hover, .side-panel .side-linkedin:focus-visible { background:#225e53; }
