@@ -44,6 +44,17 @@
       .merch-grid button img { display:block; width:100%; height:100%; aspect-ratio:4/3; object-fit:cover; border:0; background:none; box-sizing:border-box; max-height:none; box-shadow:0 6px 18px rgba(0,0,0,.4); transition:transform .15s; }
       .merch-grid button:hover img, .merch-grid button:focus-visible img { transform:scale(1.02); outline:4px solid #65b7a7; }
       .merch-grid button span { position:absolute; left:0; bottom:0; padding:.35em .7em; background:rgba(31,58,82,.85); font-weight:700; }
+      .comms-grid { grid-auto-flow:dense; }
+      .comms-grid .video-card { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:28px; align-items:center; }
+      .video-card .video-frame { position:relative; aspect-ratio:16/9; background:#000; border:6px solid #396890; box-sizing:border-box; }
+      .video-card .video-frame video, .video-card .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#000; }
+      .video-card .video-text h2 { margin-top:0; }
+      @media (max-width:800px){ .comms-grid .video-card { grid-template-columns:1fr; gap:14px; } }
+      .yt-lite { position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; background:#000; cursor:pointer; }
+      .yt-lite img { width:100%; height:100%; object-fit:cover; object-position:50% 25%; display:block; border:0; box-shadow:none; padding:0; margin:0; }
+      .yt-play { position:absolute; left:50%; top:50%; width:84px; height:84px; margin:-42px 0 0 -42px; border-radius:50%; background:rgba(31,58,82,.85); }
+      .yt-play:after { content:""; position:absolute; left:33px; top:24px; border-style:solid; border-width:18px 0 18px 30px; border-color:transparent transparent transparent #fff; }
+      .yt-lite:hover .yt-play, .yt-lite:focus-visible .yt-play { background:#65b7a7; }
       .lightbox-back { display:none; position:absolute; top:12px; left:16px; height:44px; padding:0 16px; border:0; border-radius:22px; background:#fff; color:#1f3a52; font:inherit; font-weight:700; cursor:pointer; }
       .lightbox.has-grid:not(.grid) .lightbox-back { display:block; }
       @media (max-width:800px){ .merch-grid ul { grid-template-columns:repeat(2,1fr); } .merch-grid li.wide { grid-row:span 1; } .merch-grid li:nth-child(6), .merch-grid li:nth-child(7) { grid-column:auto; } }
@@ -210,11 +221,12 @@
                 <a class="button demo" href="images/comms/kristel-sticker.png"> View design </a>
       </div>
 
-      <div class="col span_1_of_3" data-type="video">
-        <a href="video/unapologetically-northside.mp4" data-video><img src="images/comms/card-video.jpg" alt="Still from the Unapologetically Northside campaign video" class="poster"></a>
-        <h2>Campaign Video | "Unapologetically Northside"</h2>
-                <p class="demo">I wrote and produced "Unapologetically Northside," the video that introduced Kristel Porter to Ward 5 voters. I also oversaw the campaign's other videos and web and social content. Video gave voters a story to watch and share. It carried the same message as the signs, sticker, and website. Click Watch video to play it here.</p>
-                <a class="button demo" href="video/unapologetically-northside.mp4" data-video> Watch video </a>
+      <div class="col span_1_of_3 video-card" data-type="video">
+        <div class="video-frame"><video controls preload="none" playsinline poster="images/comms/card-video.jpg" aria-label="Unapologetically Northside campaign video"><source src="video/unapologetically-northside.mp4" type="video/mp4">Your browser can't play this video.</video></div>
+        <div class="video-text">
+          <h2>Campaign Video | "Unapologetically Northside"</h2>
+          <p class="demo">I wrote and produced "Unapologetically Northside," the video that introduced Kristel Porter to Ward 5 voters. I also oversaw the campaign's other videos and web and social content. Video gave voters a story to watch and share. It carried the same message as the signs, sticker, and website.</p>
+        </div>
       </div>
 
       <div class="col span_1_of_3" data-type="copy">
@@ -231,16 +243,13 @@
                 <a class="button demo" href="images/comms/bcat16-logo.png" data-gallery="bcat"> See the logo and merch </a>
       </div>
 
-			 <div class="col span_1_of_3" data-type="video">
-				
-                <a href="https://youtu.be/FLBY9gufegw">
-      <img src="images/Jesse3.jpg" width="600" height="800" alt="Jesse Oftsie - A Person-Centered Life" class="poster">
-      </a>
-            
-			   <h2>Story-Driven Video | Meet Jesse Oftsie</h2>
-                <p class="demo">As producer and creative director, I had final say on the script and edit of this mini-doc, A Person-Centered Life. It introduces Jesse Oftsie. It shows how person-centered services help him live fully with friends and family and build the life he wants. Caseworkers needed a reason to embrace a demanding new way of working. After watching, they were excited to start a learning journey that would take real time and commitment.</p>
-                <a class="button demo" href="https://youtu.be/FLBY9gufegw"> View demo </a>	   
-          </div>
+      <div class="col span_1_of_3 video-card" data-type="video">
+        <div class="video-frame"><button type="button" class="yt-lite" data-yt="FLBY9gufegw" data-title="Jesse Oftsie: A Person-Centered Life" aria-label="Play video: Jesse Oftsie, A Person-Centered Life"><img src="images/Jesse3.jpg" alt=""><span class="yt-play" aria-hidden="true"></span></button></div>
+        <div class="video-text">
+          <h2>Story-Driven Video | Meet Jesse Oftsie</h2>
+          <p class="demo">As producer and creative director, I had final say on the script and edit of this mini-doc, A Person-Centered Life. It introduces Jesse Oftsie. It shows how person-centered services help him live fully with friends and family and build the life he wants. Caseworkers needed a reason to embrace a demanding new way of working. After watching, they were excited to start a learning journey that would take real time and commitment.</p>
+        </div>
+      </div>
     </div>
 
     <!-- Feature: press release -->
@@ -442,6 +451,18 @@
       document.addEventListener('click', function (e) { if (!e.target.closest('.picker')) close(); });
       show('all');
     })();
+    </script>
+    <script>
+    document.querySelectorAll('.yt-lite').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1';
+        f.title = b.getAttribute('data-title');
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        b.replaceWith(f); f.focus();
+      });
+    });
     </script>
 </body>
 </html>
