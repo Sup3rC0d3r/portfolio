@@ -15,7 +15,7 @@
       .stat:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(31,58,82,.18); }
       .stat b { display: block; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 3.6em; line-height: 1; letter-spacing: -.01em; color: #396890; margin-bottom: .15em; font-variant-numeric: tabular-nums; }
       .stat b .sfx { font: inherit !important; line-height: inherit !important; color: #ffa800; }
-      .stat::after { content: ""; position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: linear-gradient(90deg, #396890, #ffa800); transform: scaleX(0); transform-origin: left; transition: transform 1.8s cubic-bezier(.2,.7,.2,1); }
+      .stat::after { content: ""; position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: #ffa800; transform: scaleX(0); transform-origin: left; transition: transform 1.8s cubic-bezier(.2,.7,.2,1); }
       .stat.counted::after { transform: scaleX(1); }
       .stat.counted b { animation: statPop .45s ease-out 1.75s; }
       @keyframes statPop { 50% { transform: scale(1.08); } }
@@ -359,10 +359,10 @@
       </div>
 
       <div class="col span_1_of_3" data-type="graphics">
-        <a href="images/comms/card-logos.jpg" data-gallery="logos"><img src="images/comms/card-logos.jpg" alt="Logo redesigns, before and after: Kristel Porter, BCAT 16, and the Minnesota Department of Corrections" class="poster"></a>
+        <a href="images/comms/card-logos-v2.jpg" data-gallery="logos"><img src="images/comms/card-logos-v2.jpg" alt="Logo redesigns, before and after: Kristel Porter, BCAT 16, and the Minnesota Department of Corrections" class="poster"></a>
         <h2>Logo Design | Before &amp; After</h2>
                 <p class="demo">Three rebrands, side by side. Kristel Porter's crowded crest became a clean wordmark with a leaf, bold enough to read from a passing car. BCAT's old cat became a single-line cat whose body spells BCAT 16. The Minnesota Department of Corrections' thin script and curved letters became a bold DOC mark beside a gold Minnesota. Each new logo is simpler and holds up small on a sticker or big on a sign.</p>
-                <a class="button demo" href="images/comms/card-logos.jpg" data-gallery="logos"> See before and after </a>
+                <a class="button demo" href="images/comms/card-logos-v2.jpg" data-gallery="logos"> See before and after </a>
       </div>
 
       <div class="col span_1_of_3 span-all" data-type="web">
@@ -510,7 +510,7 @@
       var titles = { bcat: 'BCAT 16: logo and merch', instagram: 'Northsiders for Kristel: Instagram posts', kristel: 'Kristel Porter: campaign branding', logos: 'Logo design: before and after' };
       var compares = {
         bcat: [{ old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/comms/bcat16-logo.png', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: BCAT 16', light: true }],
-        logos: [{ old: 'images/comms/kristel-old-logo.png', oldAlt: 'The old Kristel Porter logo: a crest with Ward 5, Kristel Porter on a banner, and Minneapolis', src: 'images/comms/kristel-lawn-sign.png', alt: 'The new Kristel Porter logo on the Ward 5 City Council lawn sign', cap: 'After: Kristel Porter' }, { old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/comms/bcat16-logo.png', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: BCAT 16', light: true }, { old: 'images/comms/doc-old-logo.png', oldAlt: 'The old Minnesota Department of Corrections logo: blue script text beside curved D O C letters', src: 'images/comms/doc-new-logo.png', alt: 'The new Minnesota Department of Corrections logo: bold DOC letters beside a gold Minnesota shape', cap: 'After: Minnesota DOC' }]
+        logos: [{ old: 'images/comms/kristel-old-logo.png', oldAlt: 'The old Kristel Porter logo: a crest with Ward 5, Kristel Porter on a banner, and Minneapolis', src: 'images/comms/kristel-lawn-sign.png', alt: 'The new Kristel Porter logo on the Ward 5 City Council lawn sign', cap: 'After: Kristel Porter' }, { old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/comms/bcat16-logo.png', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: BCAT 16', light: true }, { old: 'images/comms/doc-old-logo.png', oldAlt: 'The old Minnesota Department of Corrections logo: blue script text beside curved D O C letters', src: 'images/comms/doc-seal-logo.png', alt: 'The new Minnesota Department of Corrections logo: a round blue and gold seal with the state shape and the word Corrections across the middle', cap: 'After: Minnesota DOC', light: true }]
       };
       var cmp = grid.querySelector('.merch-compare'), gridTitle = grid.querySelector('.grid-title');
       var lastFocus = null, gridFocus = null, items = null, idx = 0, buttons = [];
