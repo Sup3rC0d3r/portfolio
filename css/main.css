@@ -511,3 +511,7 @@ h1 .hl, h1 span.hl { color:#ffa800; font-family:inherit !important; font-weight:
 .button:hover, .button:focus-visible { background:#65b7a7; color:#fff; box-shadow:none; }
 .footer .linkedin-btn, .side-panel .side-linkedin { background:#65b7a7; color:#fff; }
 .footer .linkedin-btn:hover, .footer .linkedin-btn:focus-visible, .side-panel .side-linkedin:hover, .side-panel .side-linkedin:focus-visible { background:#4f9e8f; color:#fff; box-shadow:none; }
+
+/* Section banner: the label fills the whole banner */
+.col.sectionBG { padding:0 !important; background:#396890; border-bottom:6px solid #ffa800; }
+.col.sectionBG > h1.sectionHeader { display:block; width:100%; max-width:none; margin:0; padding:.55em .8em .6em; box-sizing:border-box; background:#396890; }

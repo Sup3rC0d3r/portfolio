@@ -138,8 +138,8 @@
       .video-card .video-frame video, .video-card .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#000; }
       .video-card .video-text h2 { margin-top:0; }
       .video-card .video-text { align-self:stretch; display:flex; flex-direction:column; }
-      @media (min-width:801px){ .comms-grid .video-card .video-frame { align-self:stretch; } }
-      .video-card .video-text .play-video { margin:auto 0 0; width:100%; font:inherit; cursor:pointer; }
+      @media (min-width:801px){ .comms-grid .video-card .video-frame { align-self:stretch; aspect-ratio:auto; width:100%; } .comms-grid .video-card .video-frame::before { content:''; display:block; padding-top:56.25%; } }
+      .video-card .video-text .play-video { margin:auto 0 0; width:100%; box-sizing:border-box; font:inherit; cursor:pointer; }
       .comms-grid > .col.span-all > .button { margin-bottom:0; }
       @media (max-width:800px){ .comms-grid .video-card { grid-template-columns:1fr; gap:14px; } }
       .yt-lite { position:absolute; inset:0; margin:0; transform:none; box-shadow:none; overflow:hidden; width:100%; height:100%; padding:0; border:0; background:#000; cursor:pointer; }
@@ -205,6 +205,24 @@
       .merch-compare .cmp-vibe h3 { display:inline-block; margin:0 0 .35em; padding:.05em .45em .1em; background:#396890; color:#fff; font-family:'Oswald',sans-serif; font-weight:500; font-size:1.05em; }
       .merch-compare .cmp-vibe p { margin:0; line-height:1.5; max-width:none; color:#e9eef3; }
       .merch-compare .cmp-item { margin-bottom:10px; }
+      /* BCAT popup: logo + story on the left, merch on the right */
+      @media (min-width:901px){
+        .merch-grid[data-g="bcat"] { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr); column-gap:34px; align-items:start; }
+        .lightbox.grid .merch-grid[data-g="bcat"] { display:grid; }
+        .merch-grid[data-g="bcat"] > h2, .merch-grid[data-g="bcat"] > .grid-sub { grid-column:1 / -1; }
+        .merch-grid[data-g="bcat"] > .merch-compare { grid-column:1; position:sticky; top:0; }
+        .merch-grid[data-g="bcat"] > ul { grid-column:2; grid-template-columns:repeat(3,1fr); padding-top:0; }
+        .merch-grid[data-g="bcat"] li.wide { grid-column:1 / -1; grid-row:auto; }
+        .merch-grid[data-g="bcat"] li.wide button img { aspect-ratio:16/8; }
+        .merch-grid[data-g="bcat"] li:nth-child(6), .merch-grid[data-g="bcat"] li:nth-child(7) { grid-column:auto; }
+      }
+      .merch-grid[data-g="bcat"] .merch-compare img { height:min(22vh,200px); }
+      .merch-compare .inline-story { display:block; width:auto; margin:14px 0 0; padding:16px 20px; background:#1d2a3a; border-top:5px solid #ffa800; text-align:left; -webkit-user-select:text; user-select:text; }
+      .merch-compare .inline-story * { -webkit-user-select:text; user-select:text; }
+      .merch-compare .inline-story > div { opacity:1; transform:none; margin-bottom:12px; }
+      .merch-compare .inline-story > div:last-child { margin-bottom:0; }
+      .merch-compare .inline-story .st-vibe { padding-bottom:12px; }
+      .merch-compare .inline-story p { font-size:.95em; line-height:1.5; }
       /* logo story focus box */
       .merch-compare .cmp-item { cursor:pointer; padding:10px 18px 8px; transition:background .2s, opacity .3s, filter .3s, transform .2s; }
       .merch-compare .cmp-item:hover, .merch-compare .cmp-item:focus-visible { background:rgba(255,255,255,.07); transform:translateY(-3px); }
@@ -454,7 +472,7 @@
       </div>
 
       <div class="col span_1_of_3 video-card" data-type="video">
-        <div class="video-frame"><button type="button" class="yt-lite" data-yt="FLBY9gufegw" data-title="Jesse Oftsie: A Person-Centered Life" aria-label="Play video: Jesse Oftsie, A Person-Centered Life"><img src="images/Jesse3.jpg" alt=""><span class="yt-play" aria-hidden="true"></span></button></div>
+        <div class="video-frame"><button type="button" class="yt-lite" data-yt="FLBY9gufegw" data-title="Jesse Oftsie: A Person-Centered Life" aria-label="Play video: Jesse Oftsie, A Person-Centered Life"><img src="images/comms/jesse-poster.jpg" alt=""><span class="yt-play" aria-hidden="true"></span></button></div>
         <div class="video-text">
           <h2>Story-Driven Video | Meet Jesse Oftsie</h2>
           <p class="demo">As producer and creative director, I had final say on the script and edit of this mini-doc, A Person-Centered Life. It introduces Jesse Oftsie. It shows how person-centered services help him live fully with friends and family and build the life he wants. Caseworkers needed a reason to embrace a demanding new way of working. After watching, they were excited to start a learning journey that would take real time and commitment.</p>
@@ -592,7 +610,7 @@
       var titles = { bcat: 'BCAT 16: Logo and Merch', instagram: 'Northsiders for Kristel: Instagram posts', kristel: 'Kristel Porter: campaign branding', logos: 'Logo Design' };
       var subs = { logos: 'Before &amp; After<small>Click a logo pair to see its story</small>' };
       var compares = {
-        bcat: [{ old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/comms/bcat16-logo.png', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: BCAT 16', light: true }],
+        bcat: [{ old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/comms/bcat16-logo.png', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: BCAT 16', light: true, inlineStory: true }],
         logos: [{ old: 'images/comms/kristel-old-logo.png', oldAlt: 'The old Kristel Porter logo: a crest with Ward 5, Kristel Porter on a banner, and Minneapolis', src: 'images/comms/kristel-lawn-sign.png', alt: 'The new Kristel Porter logo on the Ward 5 City Council lawn sign', cap: 'After: Kristel Porter', story: {"vibe": "The old crest gave off cop-badge vibes: a shield shape, a stiff banner, and an official, guarded feel. The new mark is open, warm, and green at heart, with a leaf that speaks to the environment and the community she wanted to serve.", "challenge": "Kristel ran on community and the environment, but the crest said “law and order.” Voters met it on lawn signs and stickers, so the logo was often the first and only impression. A badge look sent the wrong message before anyone heard hers, and its small type blurred from a moving car.", "solution": "I rebuilt the brand around her name in a strong, friendly serif and a deep campaign red, topped with a simple leaf. The leaf carries the environmental and community message in one glance. The mark scales from a lawn sign to an Instagram post, so the website, stickers, and social posts all look like one campaign. That clear, consistent look helped her come across as ready to lead, and the campaign earned the Star Tribune’s endorsement."} }, { old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/comms/bcat16-logo.png', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: BCAT 16', light: true, story: {"vibe": "The old logo was a spooky black cat with glowing eyes, more Halloween than hometown TV. The new cat is a friendly neighborhood cat: a clean white outline with a relaxed pose whose body forms the letters, and the 16 ties it to the channel.", "challenge": "Bloomington Community Access TV wanted neighbors to walk in, volunteer, and make shows. A spooky cat kept people at arm’s length and made the station feel odd instead of open. The heavy black shape was also hard to reproduce in one color, and the logo never named the channel.", "solution": "I redrew the cat as one clean, friendly line that becomes “BCAT 16,” built to work in a single color on air, on mic flags, and on merch. I paired it with a new motto: “Made Locally. Watched Globally.” The station now felt welcoming and as professional as its programming. Membership grew 20%, and member participation rose 35%."} }, { old: 'images/comms/doc-old-logo.png', oldAlt: 'The old Minnesota Department of Corrections logo: blue script text beside curved D O C letters', src: 'images/comms/doc-seal-logo.png', alt: 'The new Minnesota Department of Corrections logo: a round blue and gold seal with the state shape and the word Corrections across the middle', cap: 'After: Minnesota DOC', light: true, story: {"vibe": "The original logo looked like a pair of handcuffs: curved letters linked around the O like cuffs locked shut. The bold DOC block that followed was strong but cold, like a generic badge. The new seal feels official, steady, and rooted in Minnesota.", "challenge": "The department’s mission is rehabilitation: helping people return to their communities and not to crime and prison. A logo that looked like handcuffs said the opposite. It framed the agency as punishment only, and that undercut trust with staff, partners, families, and the people in its care.", "solution": "I built the new logo on the Great Seal of the State of Minnesota, with the state shape in gold and CORRECTIONS on a bold band. It shows a public agency that serves all Minnesotans, not a pair of cuffs. It reads as official right away, supports the message of rehabilitation and reducing recidivism, and holds up on uniforms, documents, and signage."}, mid: 'images/comms/doc-mid-logo.png', midAlt: 'The second Minnesota Department of Corrections logo: bold DOC letters beside a gold Minnesota shape' }]
       };
       var cmp = grid.querySelector('.merch-compare'), gridTitle = grid.querySelector('.grid-title');
@@ -622,6 +640,9 @@
             item.addEventListener('click', function (e) { e.stopPropagation(); openStory(item, r); });
             item.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openStory(item, r); } }); }
           cmp.appendChild(item);
+          if (r.inlineStory) { var bs = (compares.logos[1] || {}).story; if (bs) { var sd = document.createElement('div'); sd.className = 'story-text inline-story';
+            [['Design Considerations', bs.vibe, 'vibe'], ['Challenge', bs.challenge, 'ch'], ['Solution', bs.solution, 'sol']].forEach(function (cs) { var d = document.createElement('div'), h = document.createElement('h4'), pp = document.createElement('p'); d.className = 'st-' + cs[2]; h.textContent = cs[0]; pp.textContent = cs[1]; d.appendChild(h); d.appendChild(pp); sd.appendChild(d); });
+            cmp.appendChild(sd); } }
         });
         items = set; buttons = []; list.innerHTML = '';
         set.forEach(function (it, i) {
