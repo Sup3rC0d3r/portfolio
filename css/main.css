@@ -682,13 +682,42 @@ header img#logo { width:4.6em; }
   .comms-grid > .col.span-all.span-two > .button { margin-top:auto; align-self:stretch; }
 }
 
-/* Menu icons: inline before each label */
-#menu .mi { display:inline-block; vertical-align:-3px; width:17px; height:17px; margin:0 6px 0 0; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-@media only screen and (max-width:800px) { #menu .mi { display:inline-block; vertical-align:-5px; margin:0 14px 0 0; } }
-@media only screen and (min-width:1100px) {
-  #menu li.button { font-size:.86em; }
-  #menu li.button a { padding-left:.3em !important; padding-right:.3em !important; white-space:nowrap; }
-  #menu .mi { width:15px; height:15px; margin-right:5px; vertical-align:-2px; }
+/* ===== Main menu: five items, with a "My Work" picture menu ===== */
+#menu .mi { display:inline-block; vertical-align:-3px; width:16px; height:16px; margin:0 6px 0 0; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.work-btn { font:inherit; color:#fff; background:none; border:0; cursor:pointer; display:flex; align-items:center; gap:8px; }
+.work-btn .caret { width:7px; height:7px; border-right:2px solid #ffa800; border-bottom:2px solid #ffa800; transform:rotate(45deg) translateY(-3px); transition:transform .2s ease; }
+@media only screen and (min-width:801px) {
+  nav { position:relative; z-index:40; overflow:visible !important; }
+  nav ul#menu { display:flex !important; flex-wrap:nowrap; width:100%; overflow:visible !important; box-sizing:border-box; }
+  #menu li.button { float:none !important; flex:0 0 auto; padding:0 !important; font-size:1em !important; white-space:nowrap; text-align:left; }
+  #menu > li.button > a, .work-btn { display:flex; align-items:center; height:100%; padding:12px 18px !important; box-sizing:border-box; }
+  #menu > li > a .mi { display:none; }
+  #menu > li.current > a, #menu > li.work.current > .work-btn { color:#ffa800; box-shadow:inset 0 -4px 0 #ffa800; }
+  #menu li.work { position:static; }
+  #menu li.work:hover > .work-btn, #menu li.work.open > .work-btn, #menu li.work:focus-within > .work-btn { background:#2c5677; }
+  #menu li.work:hover .caret, #menu li.work.open .caret { transform:rotate(225deg) translate(-2px,-2px); }
+  .work-panel { position:absolute; left:0; right:0; top:100%; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; padding:16px; background:#1f3a52; box-shadow:0 14px 30px rgba(0,0,0,.3); opacity:0; visibility:hidden; transform:translateY(-6px); transition:opacity .2s ease, transform .2s ease, visibility .2s; }
+  #menu li.work:hover .work-panel, #menu li.work:focus-within .work-panel, #menu li.work.open .work-panel { opacity:1; visibility:visible; transform:none; }
+  #menu li.work.hush:not(.open) .work-panel { opacity:0; visibility:hidden; }
+  .work-panel .wt { display:block; padding:0 !important; color:#fff; text-decoration:none; font-size:.9em; white-space:normal; }
+  .work-panel .wt img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border:3px solid #fff; box-sizing:border-box; margin:0 0 8px; transition:border-color .2s ease, transform .2s ease; }
+  .work-panel .wt:hover img, .work-panel .wt:focus-visible img { border-color:#ffa800; transform:translateY(-2px); }
+  .work-panel .wt:hover span, .work-panel .wt[aria-current] span { color:#ffa800; }
+  .work-panel .wt:focus-visible { outline:3px solid #ffa800; outline-offset:3px; }
+  #menu li.connect { margin-left:auto !important; display:flex; align-items:center; padding:0 6px !important; background:none !important; }
+  #menu li.connect > a { background:#fff; color:#396890 !important; box-shadow:inset 0 0 0 3px #396890; padding:7px 16px !important; height:auto; }
+  #menu li.connect > a:hover, #menu li.connect > a:focus-visible { background:#65b7a7; color:#fff !important; box-shadow:none; }
+  #menu li.connect.current > a { color:#396890 !important; box-shadow:inset 0 0 0 3px #ffa800; }
 }
-@media only screen and (min-width:1100px) and (max-width:1399px) { #menu li.button { font-size:.8em; } }
-@media only screen and (min-width:1100px) and (max-width:1199px) { #menu li.button { font-size:.76em; } }
+@media only screen and (min-width:801px) and (max-width:1000px) { #menu > li.button > a, .work-btn { padding:12px 11px !important; } #menu li.button { font-size:.92em !important; } .work-panel .wt { font-size:.82em; } }
+@media only screen and (max-width:800px) {
+  #menu .mi { vertical-align:-5px; margin:0 14px 0 0; }
+  .work-btn { width:100%; padding:12px 22px 6px; font-size:.8em; letter-spacing:.08em; text-transform:uppercase; color:#9fc0d8; cursor:default; }
+  .work-btn .caret { display:none; }
+  .work-panel .wt { display:flex !important; align-items:center; padding:12px 22px !important; color:#fff; text-decoration:none; font-size:1.08em; border-top:1px solid rgba(255,255,255,.08); }
+  .work-panel .wt img { display:none; }
+  #menu li.work.current .wt { color:#fff; box-shadow:none; }
+  #menu li.work .wt[aria-current] { color:#ffa800; box-shadow:inset 5px 0 0 #ffa800; }
+  nav.open ul#menu { max-height:900px; }
+}
+@media only screen and (min-width:801px) { #menu li.work, #menu li.work:hover { background:transparent !important; box-shadow:none !important; } }

@@ -12,7 +12,15 @@ $("nav").load("nav.html", function () {
     'demos.html#writing': '<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/>',
     'connect.html': '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6"/><path d="M8 7.5v.01"/><path d="M12 17v-6"/><path d="M12 13.5c0-1.5 1-2.5 2.5-2.5S17 12 17 13.5V17"/>'
   };
-  $menu.find('a').each(function () { var d = ICONS[$(this).attr('href')]; if (d && !$(this).find('.mi').length) $(this).prepend('<svg class="mi" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'); });
+  $menu.find('a').each(function () { var d = ICONS[$(this).attr('href')]; if (!d || $(this).find('.mi').length) return; var svg = '<svg class="mi" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; var $s = $(this).children('span'); ($s.length ? $s : $(this)).prepend(svg); });
+  // "My Work" picture menu: click/tap toggles it (hover and keyboard focus open it on desktop through CSS)
+  var $work = $menu.find('li.work'), $wb = $work.find('.work-btn');
+  function setWork(open) { $work.toggleClass('open', open); $wb.attr('aria-expanded', open ? 'true' : 'false'); }
+  $wb.on('click', function (e) { e.stopPropagation(); setWork(!$work.hasClass('open')); });
+  $(document).on('click', function (e) { if (!$(e.target).closest('li.work').length) setWork(false); });
+  $work.on('click', 'a', function () { setWork(false); $work.addClass('hush'); $(this).blur(); });
+  $work.on('mouseleave', function () { $work.removeClass('hush'); });
+  $(document).on('keydown', function (e) { if (e.key === 'Escape' && $work.hasClass('open')) { setWork(false); $wb.focus(); } });
   var $btn = $('<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu"><span class="mt-label">Menu</span><span class="mt-here"></span><span class="mt-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>');
   $nav.prepend($btn);
   // mark the current page (re-run when the hash changes on the same page)
@@ -23,7 +31,8 @@ $("nav").load("nav.html", function () {
       var h = $(this).attr('href'), page = h.split('#')[0], hh = h.indexOf('#') > -1 ? '#' + h.split('#')[1] : '';
       if (page === here && (!hh || hh === hash || (here === 'demos.html' && !hash && hh === '#learning'))) $(this).attr('aria-current', 'page').parent().addClass('current');
     });
-    $btn.find('.mt-here').text($menu.find('.current a').first().text() || 'Start Here');
+    $menu.find('li.work').toggleClass('current', $menu.find('.wt[aria-current]').length > 0);
+    $btn.find('.mt-here').text($.trim($menu.find('a[aria-current]').first().text()) || 'Start Here');
   }
   mark();
   // equalize sets inline heights on the nav; clear them so the phone menu can open fully
