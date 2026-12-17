@@ -480,3 +480,10 @@ header img#logo { display:block; align-self:center; margin-top:0; margin-bottom:
 .col > h2:first-child { margin-top:0; }
 
 .group-title, .work-group > h1.group-title { border-bottom:0; padding-bottom:0; }
+
+/* HEADINGS: navy label block, gold last word */
+.col h1, #pageHeader, .group-title, .work-group > h1.group-title, h1.sectionHeader {
+  display:inline-block; width:fit-content; max-width:100%; justify-self:start; align-self:start;
+  background:#1f3a52; color:#fff; padding:.08em .4em .14em; font-weight:500; line-height:1.15;
+  -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+h1 .hl, h1 span.hl { color:#ffa800; font-family:inherit !important; font-weight:inherit !important; font-size:inherit !important; letter-spacing:inherit; }
