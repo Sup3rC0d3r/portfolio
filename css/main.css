@@ -351,3 +351,4 @@ form input, textarea {
 .footer-bottom { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5em 2em; padding-top:1em; font-size:.85em; color:#c9d6e2; }
 .footer-bottom p { margin:0; max-width:46em; }
 .footer-bottom a { color:#c9d6e2; }
+.footer-box { background-color:#ffa800; color:#fff; padding:.8em 1em; max-width:15em; text-align:center; }
