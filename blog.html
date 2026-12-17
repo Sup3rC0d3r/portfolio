@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="css/load.css" type="text/css">
+    <title> I'm an eLearning Developer and Instructional Designer.</title>
+  </head>
+  <body>
+      <div id="container">
+
+     <!-- Site Header -->
+    <header>
+        <img id="logo" alt="logo" class="floatleft" src="images/LearnForward Logo.png">
+        <h1 id="siteHeader">LearningForward | Learning Experience Design &amp; Technology Solutions</h1>
+    </header>
+    <!-- Nav Bar -->
+    <nav class="section group"></nav>
+
+    <!-- Page Header -->
+    <h1 id="pageHeader">Blog</h1>
+
+    <!-- Main Content -->
+        <div class="section group">
+            <div class="col span_2_of_3">
+
+                <h1>Making Captivate Projects Accessible</h1>
+                    <h2>The real story behind captivate and accessibility</h2>
+                        <p>This is what adobe tells us on the captivate website, “Adobe® Captivate® 9 software offers you enhanced support for HTML5-based eLearning content and also lets you create courses that meet accessibility standards. You can make your simulations accessible by using the accessibility features to provide descriptions and captions and to assign keyboard shortcuts.   Adobe Captivate 9 makes creating accessible simulations a simple task.</p>
+
+                        <p>Unfortunately there is a wide chasm between what Adobes wants you to believe about its tool and accessibility and actually using the tool to produce engaging learning that meats section 508 and WCAG 2.0 standards.  In fact its own “best practices” will be of limited help and may actually make your course less accessible. Reference: Adobe Captivate “Best Practices”</p>
+
+                    <h2>Goal</h2>
+                        <p>Document accessibility issues with captivate and provide solutions for those issues.  This document focuses primarily on screen readers – as that is where the problem lies.</p>
+                    <h2>Screen Readers</h2>
+                        <p> The primary trouble with Captivate 9 is its support of people who are visually impaired and use a screen reader such as JAWS.  May of Captivates “keyboard features” such as tabbing and keyboard shortcuts are not accessible to screen readers.  So while you may see a button “highlighted” in your browser as you tab through your course, it does not guarantee that the screen reader will “see” the button or any alternative text you have added to it.  This is why it is so important to test with a screen reader.</p>
+
+                    <h2>Assumptions</h2>
+                        <ol>
+                            <li>I’m using JAWS for testing.  I have not tested with NVDA.</li>
+                            <li>My understanding is that JAWS has issues with Chrome.  And IE is preferred when using JAWS.  In my experience, Captivate content in Chrome was broken with JAWS.</li>
+                            <li>This is with Captivate 9.0.1 and IE 11</li>
+                        </ol>
+                    <h2>Accessibility issues in Captivate 9</h2>
+                    <p>Below I list ten accessibility issues and their solutions and/or workarounds.  Note that many of these solutions are not ideal, but if you need to develop in Captivate and also make your courses accessible under section 508 and WCAG 2.0 then these are the practices that will get you there.</p>
+                        <h3> 1. HTML5 output is not accessible</h3>
+                            <ul>
+                                <li>All objects are read by a screen reader as “clickable” regardless if it is a button or hyperlink.</li>
+
+                                <li>Mystery objects read by Jaws: JAWS sometimes reads objects that are not visible on the screen and that were never part of your design.  Random “blanks” between elements.</li>
+
+                                <li>Buttons are invisible to JAWS - JAWS reports that there are no buttons on page (“B” key)</li>
+                            </ul>
+                        <h3> Solution </h3>
+                            <p>Include a flash version for screen readers.  You can publish Captivate files to both HTML and Flash.  If the user has flash – it will load flash first. JAWS works with the desktop version of IE.</p>
+
+                        <h3>2. Responsive Projects are not accessible</h3>
+                            <ul>
+                                <li>Because the output is HTML</li>
+                                <li>See above </li>
+                            </ul>
+                        <h3>Solution</h3>
+                            <p>Avoid responsive projects for now<p>
+
+                        <h3> 3. Smart shape buttons are not accessible</h3>
+                            <p> Smart shape buttons create a “hidden” graphic caption on top of the button in the reading order.  When you tab to the button JAWS reports “[button-text] graphic”.  Only by pushing the down arrow do you get to the button.  Very convoluted and confusing.</p>
+                        <h3> Solution </h3>
+                            <p> Do not use smart shapes.  Use graphics and buttons respectively.</p>
+
+                        <h3> 4. Item accessibility issues </h3>
+                           <ul> Only buttons and graphics are in tab order
+                                <li></li>>Text cannot be controlled as part tab order, but are read in random order</li>
+                                <li>Hiding elements from tab order is tricky</li>
+                                <li>Unclear how item and slide accessibility relate and can create duplicative and confusing</li>
+                                <li>Arrow and tab keys do not always work on all items.</li>
+                           </ul>
+
+                       <h3>Solution</h3>
+                            <p> Uncheck “auto label” on item accessibility (and do not enter any info in the “Item Accessibility” dialog.  Instead use Slide accessibility to write a narrative of the slide.  See images below.  Also instruct the user to press the “p” key at the beginning of each slide.  Jaws will the begin by reading “slide accessibility” info.</p>
+
+                        <h3>5. Text and transparent buttons create problems</h3>
+                            <p>When using text and transparent buttons sometimes extra “hidden” elements are placed on the page.  One element might be clickable, and the other is not.  Sometimes you cannot get to the clickable button.</p>
+                        <h3>Solution</h3>
+                            <p>Only use image buttons.  Write semantic text for image buttons.  Use “title” or “description” for alt text not, not both.</p>
+                        <h3>6. Using Tab and arrow keys to navigate buttons sometimes fails.</h3>
+                        <h3>Solution</h3>
+                            <p>Instruct the user of a screen reader to use the “b” key to cycle through buttons.</p>
+                        <h3>7. Text boxes read by JAWS as “graphics”</h3>
+                            <ul>
+                                <li>In flash, every text box is turned into at least one graphic – this includes slide not text.</li>
+                                <li>When JAWs encounters a text box it first says “graphic” then reads the text content.</li>
+                            </ul>
+                        <h3>Solution</h3>
+                            <p>Again, uncheck “auto label” on item accessibility.  Instead use “Slide Accessibility” dialog to write the slide narrative</p>
+                        <h3>8. Values in variables are not read, instead the variable name is read</h3>
+                            <ul>
+                                <li>For example: a variable $PageNum$ with a  value of “5” is read as “page dollar sign, PageNum, dollar sign”</li>
+                                <li>What we would expect is  “page 5”</li>
+                            </ul>
+                        <h3>Solution</h3>
+                            <p>Again, disable the item accessibility and use slide accessibility describe any variable information or avoid using variables.</p>
+                        <h3>9. Issues with Captivate Quiz slides</h3>
+                            <ul>
+                                <li>Only multiple choice and true/false and likert are keyboard accessible.</li>
+                                <li>They are not JAWS accessible.</li>
+                                <li>Example: “A) True” pronounced as “a right parent unchecked radio button” The screen reader user has no idea what they are selecting.</li>
+                                <li>Screen reader does not know that Correct or Incorrect feedback is on screen, nor that there are instructions for how to continue</li>
+                            </ul>
+                        <h3>Solution</h3>
+                            <p>Create your own quizzes using variables and advanced actions.  More research may be needed, but just a reminder – just cause it is keyboard accessible does not mean it is screen reader accessible.</p>
+                        <h3>10. Enable Accessibility”</h3>
+                            <ul>
+                                <li>Enable accessibility allows the notes tab to be read.  It will not read it without enable accessibility</li>
+                                <li>Buttons do not appear to JAWS unless “enable accessibility” is checked</li>
+                                <li>Content is not visible on screen without “enable accessibility” checked.</li>
+                            </ul>
+                        <h3>Solution</h3>
+                        <p>Activate “enable accessibility”</p>
+                        <h2>Conclusion</h2>
+                        <p>Captivate software presents plenty of hurdles to making your courses fully accessible.  And I think by doing so you will need to sacrifice many of the features and development of Captivate that make it a worthy development tool for eLearning.  However, if you need to, following these guidelines will save you plenty of time and headache. </p>
+            </div>
+
+            <!-- SideBar -->
+            <div class="col span_1_of_3">
+                <a href="resume.html"><img src="images/blog.png" alt="Web Design" class=""></a>
+                <h1>Blog</h1>
+
+                <p> Read my my thoughts and ideas about learning and design. I hope you find value in my insights.  </p>
+            </div>
+        </div>
+ <!-- Footer -->
+        <div class="section group">
+            <footer class="col span_3_of_3 footer">
+            <h3>eLearning Solutions</h3>
+            <p>Built using <a href="http://www.responsivegridsystem.com">Responsive Grid System</a> and <a href="https://github.com/tsvensen/equalize.js/">Responsive Grid System</a> and love.
+            </p>
+            </footer>
+              </div>
+        </div>
+    </div>
+
+    </div>
+
+     <!--Load Javascript -->
+      <script src="js/jquery-3.2.1.min.js" type="text/javascript"></script>
+      <script src="js/load.js" type="text/javascript"></script>
+
+
+
+  </body>
+</html>

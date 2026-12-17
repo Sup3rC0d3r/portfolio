@@ -1,0 +1,1410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<bwFrame xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" default_layout="pxnsnfns11111001100" textdirection="ltr" device="false" kbshortcuts="true" outputtype="ap">
+    <layouts>
+        <layout name="pxnsnfns11111001100" font="Articulate" controllayout="pxnsnfns11111001100" colorscheme="pxnsnfns11111001100" string_table="pxnsnfns11111001100" />
+        <layout name="pxnsnfns01001100100" font="Articulate" controllayout="pxnsnfns01001100100" colorscheme="pxnsnfns11111001100" string_table="pxnsnfns11111001100" />
+        <layout name="npnxsnfns01001100100" font="Articulate" controllayout="npnxsnfns01001100100" colorscheme="pxnsnfns11111001100" string_table="pxnsnfns11111001100" />
+        <layout name="npxnsnfns01001100100" font="Articulate" controllayout="npxnsnfns01001100100" colorscheme="pxnsnfns11111001100" string_table="pxnsnfns11111001100" />
+        <layout name="npnxnsnfns01001100100" font="Articulate" controllayout="npnxnsnfns01001100100" colorscheme="pxnsnfns11111001100" string_table="pxnsnfns11111001100" />
+        <layout name="pxnsnfs01001100100" font="Articulate" controllayout="pxnsnfs01001100100" colorscheme="pxnsnfns11111001100" string_table="pxnsnfns11111001100" />
+        <layout name="pxnsnfns01001100101" font="Articulate" controllayout="pxnsnfns01001100101" colorscheme="pxnsnfns11111001100" string_table="pxnsnfns11111001100" />
+        <layout name="pxnsnfs01001100101" font="Articulate" controllayout="pxnsnfs01001100101" colorscheme="pxnsnfns11111001100" string_table="pxnsnfns11111001100" />
+        <layout name="npnxsnfns01001100101" font="Articulate" controllayout="npnxsnfns01001100101" colorscheme="pxnsnfns11111001100" string_table="pxnsnfns11111001100" />
+        <layout name="npxnsnfns01001100101" font="Articulate" controllayout="npxnsnfns01001100101" colorscheme="pxnsnfns11111001100" string_table="pxnsnfns11111001100" />
+        <layout name="npnxnsnfns01001100101" font="Articulate" controllayout="npnxnsnfns01001100101" colorscheme="pxnsnfns11111001100" string_table="pxnsnfns11111001100" />
+        <layout name="npnxnsfns01001100101" font="Articulate" controllayout="npnxnsfns01001100101" colorscheme="pxnsnfns11111001100" string_table="pxnsnfns11111001100" />
+    </layouts>
+    <control_options>
+        <optiongroups>
+            <optiongroup name="sidebaroptions">
+                <options>
+                    <option name="title_enabled" value="true">
+                        <options>
+                            <option name="title_text" value="Code of Conduct" />
+                        </options>
+                    </option>
+                    <option name="logo_enabled" value="true">
+                        <options>
+                            <option name="logo_url" value="presentation_content/logo.swf">
+                                <properties>
+                                    <property name="width" value="219" />
+                                    <property name="height" value="219" />
+                                </properties>
+                            </option>
+                            <option name="html5_logo_url" value="mobile/61tp0ArT65H.png" />
+                        </options>
+                    </option>
+                    <option name="sidebar_enabled" value="true">
+                        <options>
+                            <option name="sidebarpos" value="left" />
+                        </options>
+                    </option>
+                    <optionlist name="tabs">
+                        <listitems>
+                            <listitem name="resources" value="true" group="linkright" />
+                            <listitem name="customlink" value="true" group="linkright">
+                                <properties>
+                                    <property name="title" value="Exit" />
+                                    <property name="data" value="67C3aurKFZO" />
+                                    <property name="ignoreSlideLock" value="true" />
+                                </properties>
+                            </listitem>
+                            <listitem name="transcript" value="true" group="sidebar" />
+                            <listitem name="outline" value="true" group="sidebar" />
+                            <listitem name="glossary" value="false" group="sidebar" />
+                        </listitems>
+                    </optionlist>
+                    <option name="time_enabled" value="false">
+                        <options>
+                            <option name="time_format" value="totalelapsed" />
+                        </options>
+                    </option>
+                    <option name="info_enabled" value="false">
+                        <options>
+                            <option name="default" value="default" />
+                        </options>
+                    </option>
+                    <option name="video_enabled" value="false">
+                        <options>
+                            <option name="height" value="135" />
+                        </options>
+                    </option>
+                </options>
+            </optiongroup>
+            <optiongroup name="menuoptions">
+                <options>
+                    <option name="flow" value="free" />
+                    <option name="wraplistitems" value="false" />
+                    <option name="tooltips" value="true" />
+                    <option name="autocollapse" value="true" />
+                    <option name="autonumber" value="true" />
+                    <option name="levelbehavior" value="reached" />
+                    <option name="levelrestriction" value="unrestricted" />
+                    <option name="enableresultsicons" value="false" />
+                </options>
+            </optiongroup>
+            <optiongroup name="controls">
+                <options>
+                    <option name="volume" value="true" />
+                    <option name="seekbar" value="true">
+                        <options>
+                            <option name="readonly" value="false" />
+                        </options>
+                    </option>
+                    <option name="search" value="false" />
+                    <option name="replay" value="true" />
+                    <option name="pauseplay" value="true" />
+                    <option name="enableKeyboardShortcuts" value="true" />
+                    <option name="elapsedandtotaltime" value="true" />
+                    <option name="use_fixed_output_size" value="true" />
+                    <option name="output_size_scale_percent" value="100" />
+                </options>
+            </optiongroup>
+            <optiongroup name="bottombaroptions">
+                <options>
+                    <option name="bottombar_enabled" value="true" />
+                </options>
+            </optiongroup>
+        </optiongroups>
+    </control_options>
+    <control_layouts>
+        <control_layout name="pxnsnfns11111001100">
+            <control name="volume" enabled="true" />
+            <control name="seekbar" enabled="true" />
+            <control name="replay" enabled="true" />
+            <control name="pauseplay" enabled="true" />
+            <control name="logo" enabled="true" />
+            <control name="previous" enabled="true" />
+            <control name="next" enabled="true" />
+            <control name="submit" enabled="false" />
+            <control name="finish" enabled="false" />
+            <control name="submitall" enabled="false" />
+            <control name="resources" enabled="false" />
+            <control name="glossary" enabled="false" />
+            <control name="transcript" enabled="true" />
+            <control name="outline" enabled="true">
+                <controls>
+                    <control name="search" enabled="false" />
+                </controls>
+            </control>
+            <control name="close_btn" enabled="false" />
+        </control_layout>
+        <control_layout name="pxnsnfns01001100100">
+            <control name="volume" enabled="true" />
+            <control name="seekbar" enabled="false" />
+            <control name="replay" enabled="false" />
+            <control name="pauseplay" enabled="false" />
+            <control name="logo" enabled="true" />
+            <control name="previous" enabled="true" />
+            <control name="next" enabled="true" />
+            <control name="submit" enabled="false" />
+            <control name="finish" enabled="false" />
+            <control name="submitall" enabled="false" />
+            <control name="resources" enabled="true" />
+            <control name="glossary" enabled="false" />
+            <control name="transcript" enabled="false" />
+            <control name="outline" enabled="true">
+                <controls>
+                    <control name="search" enabled="false" />
+                </controls>
+            </control>
+            <control name="close_btn" enabled="false" />
+        </control_layout>
+        <control_layout name="npnxsnfns01001100100">
+            <control name="volume" enabled="true" />
+            <control name="seekbar" enabled="false" />
+            <control name="replay" enabled="false" />
+            <control name="pauseplay" enabled="false" />
+            <control name="logo" enabled="true" />
+            <control name="previous" enabled="false" />
+            <control name="next" enabled="false" />
+            <control name="submit" enabled="true" />
+            <control name="finish" enabled="false" />
+            <control name="submitall" enabled="false" />
+            <control name="resources" enabled="true" />
+            <control name="glossary" enabled="false" />
+            <control name="transcript" enabled="false" />
+            <control name="outline" enabled="true">
+                <controls>
+                    <control name="search" enabled="false" />
+                </controls>
+            </control>
+            <control name="close_btn" enabled="false" />
+        </control_layout>
+        <control_layout name="npxnsnfns01001100100">
+            <control name="volume" enabled="true" />
+            <control name="seekbar" enabled="false" />
+            <control name="replay" enabled="false" />
+            <control name="pauseplay" enabled="false" />
+            <control name="logo" enabled="true" />
+            <control name="previous" enabled="false" />
+            <control name="next" enabled="true" />
+            <control name="submit" enabled="false" />
+            <control name="finish" enabled="false" />
+            <control name="submitall" enabled="false" />
+            <control name="resources" enabled="true" />
+            <control name="glossary" enabled="false" />
+            <control name="transcript" enabled="false" />
+            <control name="outline" enabled="true">
+                <controls>
+                    <control name="search" enabled="false" />
+                </controls>
+            </control>
+            <control name="close_btn" enabled="false" />
+        </control_layout>
+        <control_layout name="npnxnsnfns01001100100">
+            <control name="volume" enabled="true" />
+            <control name="seekbar" enabled="false" />
+            <control name="replay" enabled="false" />
+            <control name="pauseplay" enabled="false" />
+            <control name="logo" enabled="true" />
+            <control name="previous" enabled="false" />
+            <control name="next" enabled="false" />
+            <control name="submit" enabled="false" />
+            <control name="finish" enabled="false" />
+            <control name="submitall" enabled="false" />
+            <control name="resources" enabled="true" />
+            <control name="glossary" enabled="false" />
+            <control name="transcript" enabled="false" />
+            <control name="outline" enabled="true">
+                <controls>
+                    <control name="search" enabled="false" />
+                </controls>
+            </control>
+            <control name="close_btn" enabled="false" />
+        </control_layout>
+        <control_layout name="pxnsnfs01001100100">
+            <control name="volume" enabled="true" />
+            <control name="seekbar" enabled="false" />
+            <control name="replay" enabled="false" />
+            <control name="pauseplay" enabled="false" />
+            <control name="logo" enabled="true" />
+            <control name="previous" enabled="true" />
+            <control name="next" enabled="true" />
+            <control name="submit" enabled="false" />
+            <control name="finish" enabled="false" />
+            <control name="submitall" enabled="true" />
+            <control name="resources" enabled="true" />
+            <control name="glossary" enabled="false" />
+            <control name="transcript" enabled="false" />
+            <control name="outline" enabled="true">
+                <controls>
+                    <control name="search" enabled="false" />
+                </controls>
+            </control>
+            <control name="close_btn" enabled="false" />
+        </control_layout>
+        <control_layout name="pxnsnfns01001100101">
+            <control name="volume" enabled="true" />
+            <control name="seekbar" enabled="false" />
+            <control name="replay" enabled="false" />
+            <control name="pauseplay" enabled="false" />
+            <control name="logo" enabled="true" />
+            <control name="previous" enabled="true" />
+            <control name="next" enabled="true" />
+            <control name="submit" enabled="false" />
+            <control name="finish" enabled="false" />
+            <control name="submitall" enabled="false" />
+            <control name="resources" enabled="true" />
+            <control name="glossary" enabled="false" />
+            <control name="transcript" enabled="false" />
+            <control name="outline" enabled="true">
+                <controls>
+                    <control name="search" enabled="false" />
+                </controls>
+            </control>
+            <control name="close_btn" enabled="true" />
+        </control_layout>
+        <control_layout name="pxnsnfs01001100101">
+            <control name="volume" enabled="true" />
+            <control name="seekbar" enabled="false" />
+            <control name="replay" enabled="false" />
+            <control name="pauseplay" enabled="false" />
+            <control name="logo" enabled="true" />
+            <control name="previous" enabled="true" />
+            <control name="next" enabled="true" />
+            <control name="submit" enabled="false" />
+            <control name="finish" enabled="false" />
+            <control name="submitall" enabled="true" />
+            <control name="resources" enabled="true" />
+            <control name="glossary" enabled="false" />
+            <control name="transcript" enabled="false" />
+            <control name="outline" enabled="true">
+                <controls>
+                    <control name="search" enabled="false" />
+                </controls>
+            </control>
+            <control name="close_btn" enabled="true" />
+        </control_layout>
+        <control_layout name="npnxsnfns01001100101">
+            <control name="volume" enabled="true" />
+            <control name="seekbar" enabled="false" />
+            <control name="replay" enabled="false" />
+            <control name="pauseplay" enabled="false" />
+            <control name="logo" enabled="true" />
+            <control name="previous" enabled="false" />
+            <control name="next" enabled="false" />
+            <control name="submit" enabled="true" />
+            <control name="finish" enabled="false" />
+            <control name="submitall" enabled="false" />
+            <control name="resources" enabled="true" />
+            <control name="glossary" enabled="false" />
+            <control name="transcript" enabled="false" />
+            <control name="outline" enabled="true">
+                <controls>
+                    <control name="search" enabled="false" />
+                </controls>
+            </control>
+            <control name="close_btn" enabled="true" />
+        </control_layout>
+        <control_layout name="npxnsnfns01001100101">
+            <control name="volume" enabled="true" />
+            <control name="seekbar" enabled="false" />
+            <control name="replay" enabled="false" />
+            <control name="pauseplay" enabled="false" />
+            <control name="logo" enabled="true" />
+            <control name="previous" enabled="false" />
+            <control name="next" enabled="true" />
+            <control name="submit" enabled="false" />
+            <control name="finish" enabled="false" />
+            <control name="submitall" enabled="false" />
+            <control name="resources" enabled="true" />
+            <control name="glossary" enabled="false" />
+            <control name="transcript" enabled="false" />
+            <control name="outline" enabled="true">
+                <controls>
+                    <control name="search" enabled="false" />
+                </controls>
+            </control>
+            <control name="close_btn" enabled="true" />
+        </control_layout>
+        <control_layout name="npnxnsnfns01001100101">
+            <control name="volume" enabled="true" />
+            <control name="seekbar" enabled="false" />
+            <control name="replay" enabled="false" />
+            <control name="pauseplay" enabled="false" />
+            <control name="logo" enabled="true" />
+            <control name="previous" enabled="false" />
+            <control name="next" enabled="false" />
+            <control name="submit" enabled="false" />
+            <control name="finish" enabled="false" />
+            <control name="submitall" enabled="false" />
+            <control name="resources" enabled="true" />
+            <control name="glossary" enabled="false" />
+            <control name="transcript" enabled="false" />
+            <control name="outline" enabled="true">
+                <controls>
+                    <control name="search" enabled="false" />
+                </controls>
+            </control>
+            <control name="close_btn" enabled="true" />
+        </control_layout>
+        <control_layout name="npnxnsfns01001100101">
+            <control name="volume" enabled="true" />
+            <control name="seekbar" enabled="false" />
+            <control name="replay" enabled="false" />
+            <control name="pauseplay" enabled="false" />
+            <control name="logo" enabled="true" />
+            <control name="previous" enabled="false" />
+            <control name="next" enabled="false" />
+            <control name="submit" enabled="false" />
+            <control name="finish" enabled="true" />
+            <control name="submitall" enabled="false" />
+            <control name="resources" enabled="true" />
+            <control name="glossary" enabled="false" />
+            <control name="transcript" enabled="false" />
+            <control name="outline" enabled="true">
+                <controls>
+                    <control name="search" enabled="false" />
+                </controls>
+            </control>
+            <control name="close_btn" enabled="true" />
+        </control_layout>
+    </control_layouts>
+    <colorschemes>
+        <colorscheme name="pxnsnfns11111001100">
+            <color_group name="infopanel">
+                <group_colors>
+                    <color name="link_text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x7C2280" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="link_hover">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x0000EE" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="bg">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="shadow">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xB8B8B8" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="name_text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x444444" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="title_text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x999999" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="infopanelpopup">
+                <group_colors>
+                    <color name="link_text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x7C2280" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="link_hover">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x0000EE" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="bg">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xE9E9E9" alpha="100" stop="0" />
+                                <color rgb="0xCFCFCF" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="shadow">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xB8B8B8" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="name_text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x444444" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="bio_text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x999999" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="timer">
+                <group_colors>
+                    <color name="duration">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x00D7FF" alpha="100" stop="0" />
+                                <color rgb="0x00ABFF" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="elapsed">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xFEE347" alpha="100" stop="0" />
+                                <color rgb="0xFCCC2A" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="stroke">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xC7C7C7" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="inner">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x555555" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="window">
+                <group_colors>
+                    <color name="text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x555555" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="inner">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xEAEAEA" alpha="100" stop="0" />
+                                <color rgb="0xCFCFCF" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="bg">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xF3F3F3" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="diva">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xF7F7F7" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="divb">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xD3D3D3" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="shadow">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x000000" alpha="20" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="editor">
+                <group_colors>
+                    <color name="slide_text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x555555" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="html_text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x444444" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="btn_bg">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xF5F5F5" alpha="100" stop="0" />
+                                <color rgb="0xC7C7C7" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="btn_hover">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xF2F2F2" alpha="100" stop="0" />
+                                <color rgb="0xAFAFAF" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="btn_down">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xC7C7C7" alpha="100" stop="0" />
+                                <color rgb="0xF4F4F4" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="btn_border">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xB1B1B1" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="btn_text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x353535" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="btn_text_shadow">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xF0F0F0" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="listitem">
+                <group_colors>
+                    <color name="selected_text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x353535" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="lines">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xDFDFDF" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="hover">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xE6E6E6" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="viewed">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x909090" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x353535" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="selected">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xC0E2F1" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="shadow">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="base">
+                <group_colors>
+                    <color name="text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x555555" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="diva">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xD3D3D3" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="divb">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xF7F7F7" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="bg">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xE9E9E9" alpha="100" stop="0" />
+                                <color rgb="0xCFCFCF" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="border">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xE9E9E9" alpha="100" stop="0" />
+                                <color rgb="0xF3F3F3" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="menu_shade">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xDBDBDB" alpha="100" stop="0" />
+                                <color rgb="0xC3C3C3" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="slide_bg">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xE9E9E9" alpha="100" stop="0" />
+                                <color rgb="0xCFCFCF" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="button">
+                <group_colors>
+                    <color name="btn_bg">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xF5F5F5" alpha="100" stop="0" />
+                                <color rgb="0xC7C7C7" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="btn_hover">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xF2F2F2" alpha="100" stop="0" />
+                                <color rgb="0xAFAFAF" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="btn_down">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xC7C7C7" alpha="100" stop="0" />
+                                <color rgb="0xF4F4F4" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="btn_border">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xB1B1B1" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="btn_text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x353535" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="btn_text_shadow">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xF0F0F0" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="btn_icon_color">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x353535" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="btn_glow">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xCFCFCF" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="checkbox">
+                <group_colors>
+                    <color name="border">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xB8B8B8" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="bg">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="check">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x33CC00" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x444444" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="hover">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x6BF8FF" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="logo">
+                <group_colors>
+                    <color name="bg">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="shadow">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xB8B8B8" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="menu">
+                <group_colors>
+                    <color name="bg">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xF3F3F3" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="shadow">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xB8B8B8" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="scrollarea">
+                <group_colors>
+                    <color name="bg">
+                        <fill type="linear" rotation="0">
+                            <colors>
+                                <color rgb="0xDEDEDE" alpha="100" stop="0" />
+                                <color rgb="0xE8E8E8" alpha="100" stop="128" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="border">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xF6F6F6" alpha="100" stop="0" />
+                                <color rgb="0xF3F3F3" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="button_bg">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xC4C4C4" alpha="100" stop="0" />
+                                <color rgb="0xB2B2B2" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="button_inner">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xCBCBCB" alpha="100" stop="0" />
+                                <color rgb="0xBABABA" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="button_border">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xB8B8B8" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="icons">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x555555" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="shadow">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xD9D9D9" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="detaila">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xA7A7A7" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="detailb">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xCFCFCF" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="searchinput">
+                <group_colors>
+                    <color name="bg">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xDFDFDF" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="border">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xADADAD" alpha="100" stop="0" />
+                                <color rgb="0xFAFAFA" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="icon">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x8A8A8A" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="button_hover">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xF5F5F5" alpha="100" stop="0" />
+                                <color rgb="0xC7C7C7" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="hover_glow">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x6BF8FF" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="search_text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x8A8A8A" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="bg_active">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xFAFAFA" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="text_active">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x333333" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="seekcontrol">
+                <group_colors>
+                    <color name="bg">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xF5F5F5" alpha="100" stop="0" />
+                                <color rgb="0xC7C7C7" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="border">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xB1B1B1" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="seek_border">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xB8B8B8" alpha="100" stop="0" />
+                                <color rgb="0xEEEEEE" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="seek_bg">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xE7E7E7" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="seek_position">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="btn_icon_color">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x2D2D2D" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="btn_icon_hover">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x555555" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="btn_icon_shadow">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xF0F0F0" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="tabs">
+                <group_colors>
+                    <color name="bg">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xF3F3F3" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x555555" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="selected">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x333333" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="hover">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x333333" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="shadow">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xF0F0F0" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="transcript">
+                <group_colors>
+                    <color name="div">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xE1E1E1" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="heading_text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x444444" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="outline">
+                <group_colors>
+                    <color name="diva">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xC6C6C6" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="divb">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xF9F9F9" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="divc">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xE1E1E1" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="search_text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x444444" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="search_hover">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x0000EE" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="resource">
+                <group_colors>
+                    <color name="separator">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xE0E0E0" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="glossary">
+                <group_colors>
+                    <color name="selected_text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x353535" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="selected">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xC0E2F1" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x353535" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="hover">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xE6E6E6" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="diva">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xE2E2E2" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="divb">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xE2E2E2" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="divc">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xFAFAFA" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="bg">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xE7E7E7" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="heading_text">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0x444444" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="volume">
+                <group_colors>
+                    <color name="thumb_border">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xA5A5A5" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="thumb_inner">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xD4D4D4" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="thumb_bg">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xC8C8C8" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="slider_border">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xF2F2F2" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                    <color name="slider_bg">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xBCBCBC" alpha="100" stop="0" />
+                                <color rgb="0xBCBCBC" alpha="100" stop="128" />
+                                <color rgb="0xC3C3C3" alpha="100" stop="255" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+            <color_group name="HTML">
+                <group_colors>
+                    <color name="htmlpage_bg_color">
+                        <fill type="linear" rotation="90">
+                            <colors>
+                                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+                            </colors>
+                        </fill>
+                    </color>
+                </group_colors>
+            </color_group>
+        </colorscheme>
+    </colorschemes>
+    <string_tables>
+        <string_table name="pxnsnfns11111001100">
+            <string id="prev">PREV</string>
+            <string id="next">NEXT</string>
+            <string id="submit">SUBMIT</string>
+            <string id="outline">Menu</string>
+            <string id="resources">Resources</string>
+            <string id="glossary">Glossary</string>
+            <string id="transcript">Notes</string>
+            <string id="clear">Clear and return to Menu</string>
+            <string id="search_results">Search Results</string>
+            <string id="filter">Filter</string>
+            <string id="slide_text_chk">Slide Text</string>
+            <string id="transcript_chk">Notes</string>
+            <string id="search_in">Search in:</string>
+            <string id="check_include">Check to include</string>
+            <string id="search">Search...</string>
+            <string id="terms">Terms</string>
+            <string id="definition">Definition</string>
+            <string id="finish">FINISH</string>
+            <string id="acc_finish">finish</string>
+            <string id="acc_definition">definition</string>
+            <string id="acc_resources">resources</string>
+            <string id="acc_search_input">search</string>
+            <string id="acc_pause">pause</string>
+            <string id="acc_play">play</string>
+            <string id="acc_replay">replay</string>
+            <string id="acc_submit">submit</string>
+            <string id="acc_next">next</string>
+            <string id="acc_previous">previous</string>
+            <string id="acc_volume">volume</string>
+            <string id="submitall">SUBMIT ALL</string>
+            <string id="acc_submitall">submit all</string>
+            <string id="question_list">Question List</string>
+            <string id="more_info">More info</string>
+            <string id="send_an_email">Send an email</string>
+            <string id="close">Close</string>
+            <string id="bio">Bio</string>
+            <string id="exit">Exit</string>
+        </string_table>
+    </string_tables>
+    <sounds enabled="false" />
+    <nav_data>
+        <outline>
+            <links>
+                <slidelink slideid="5m2J01uxehq.5WlDpvpJBmA" displaytext="Code of Conduct" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.5p39N9ysBQ9" displaytext="Ethics in the News…." expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.5YiTAZqakD0" displaytext="Code of Conduct Overview" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.5huO4sG0JbS" displaytext="Ethics (Eth·i·cs):" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.5tDIrCeMQFL" displaytext="Unethical Behavior" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.6iJe0cOrcny" displaytext="National Statistics" expand="false" type="slide">
+
+                </slidelink>
+                <slidelink slideid="5m2J01uxehq.5zLOJ3diUxH" displaytext="Personal Code of Conduct" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.5ZrwWgi31sB" displaytext="Core Values" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.5kdDiltsLwj" displaytext="Minnesota Statutes" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.6j8McjbfnsL" displaytext="What you can do as a state employee" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.6kqCe5hfHMR" displaytext="What you can do as a state employee" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.6OPEtFRjiCk" displaytext="What you can’t do at work as a state employee" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.6l7UDDMILaA" displaytext="What you can’t do at work as a state employee" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.6gGGIbjT94a" displaytext="Conflicts of Interest" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.5veBvt7h29O" displaytext="Personal Conduct of Employees" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.5zJnGJXBLdX" displaytext="Guiding Principles" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.6dZdTcCrJ9A" displaytext="Workplace Violence" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.5dSP8OFOX8e" displaytext="5 Violence Policy Components" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.65nxm3YBlH4" displaytext="Workplace Violence" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.6gQ9UBTXs7W" displaytext="Traits of a Professional" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.5p6qKYPV3om" displaytext="Honesty and Integrity" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.6IhOm0k2XzP" displaytext="Respect and Courtesy" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.6F9vMbkEpTT" displaytext="Professional Conduct" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.6TxwPoVPm8j" displaytext="Professional Relationships" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.6NGN1E4lFgB" displaytext="Professional Relationships" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.67nNl4VQbLD" displaytext="Professional Relationships" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.6jNAoE43kKi" displaytext="Policy 103.210 Electronic Communications" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.6VD5V8ZmttI" displaytext="Electronic Communication Guiding Principles" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.6XHNREXtS5O" displaytext="Inappropriate use of  Electronic Communication:" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.6ERRXFDdH5G" displaytext="Inappropriate use of  Electronic Communication:" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.6MdtSpCW1Si" displaytext="State and Public Monitoring of Electronic Communication" expand="false" type="slide" />
+                <slidelink slideid="5m2J01uxehq.5lZ2Q4FA7jD" displaytext="Knowledge Check expand="false" type="slide" />
+                <slidelink slideid="_player.6LGEXF0Lxij42.6imOZkPOk0H42" displaytext="Receive Credit" expand="false" type="slide">
+                    <links>
+                        <slidedrawref drawid="6LGEXF0Lxij42.6imOZkPOk0H42" />
+                    </links>
+                </slidelink>
+                <slidelink slideid="5m2J01uxehq.6bn0RVZDmKE" displaytext="Thank you" expand="false" type="slide" />
+            </links>
+        </outline>
+    </nav_data>
+    <resource_data description="&lt;p align='left'&gt;&lt;font face='Articulate' size='11' color='#444444'&gt;Here are some useful links and documents:&lt;/font&gt;&lt;/p&gt;" />
+    <transcript_data>
+        <slidetranscripts>
+            <slidetranscript slideid="5m2J01uxehq.5WlDpvpJBmA" slidebank="false" type="slide" noteswf="presentation_content/notes/5WlDpvpJBmA.swf" notespng="mobile/notes/5WlDpvpJBmA.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;As a state employee, your behavior is open to public scrutiny at all times.  It's as if you are working in a fishbowl in regard to your conduct and actions. We do our service in the eyes of the public, our fellow citizens of Minnesota.   This code of conduct course will help you understand this unique and challenging environment and help protect you in the workplace as you perform your job with excellence.  &lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;We're now going to take a glance at some of the ethical and conduct violations that have made the headlines&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.5p39N9ysBQ9" slidebank="false" type="slide" noteswf="presentation_content/notes/5p39N9ysBQ9.swf" notespng="mobile/notes/5p39N9ysBQ9.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;The media is full stories of ethical and conduct violations.  These stories come from all sections of society: politics, business, sports, religion, and education, to name a few.  &lt;br&gt;&lt;br&gt;By understanding and applying the lessons in this course, you can avoid unethical behavior and the consequences that follow.  &lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.5YiTAZqakD0" slidebank="false" type="slide" noteswf="presentation_content/notes/5YiTAZqakD0.swf" notespng="mobile/notes/5YiTAZqakD0.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;Here is a quick overview of the Code of conduct topics we will cover in this course:&lt;br&gt;&lt;br&gt;Key definitions&lt;br&gt;National Studies related to Ethics and Conduct&lt;br&gt;State Statutes&lt;br&gt;DOC policy,&lt;br&gt;Including:&lt;br&gt;Principles of Conduct&lt;br&gt;Violence in the Workplace&lt;br&gt;Traits of a Professional: &lt;br&gt;Honesty, Integrity, Respect, Courtesy, Professional Conduct, and Professional Relationships&lt;br&gt;Electronic Communications and Technology&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.5huO4sG0JbS" slidebank="false" type="slide" noteswf="presentation_content/notes/5huO4sG0JbS.swf" notespng="mobile/notes/5huO4sG0JbS.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;First lets define ethics, for this course, it can be defined as:&lt;br&gt;&lt;br&gt;Set of principles of right conduct&lt;br&gt;&lt;br&gt;Rules or standards governing the conduct of a person or the members of a profession.&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.5tDIrCeMQFL" slidebank="false" type="slide" noteswf="presentation_content/notes/5tDIrCeMQFL.swf" notespng="mobile/notes/5tDIrCeMQFL.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;&lt;br&gt;Unethical Behavior can lead to unintended consequences such as a damaged reputation, workplace disciplinary action, or negative effects on professional and private relationships.  You should think hard before making ethical compromises that put you at risk.&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6iJe0cOrcny" slidebank="false" type="slide" noteswf="presentation_content/notes/6iJe0cOrcny.swf" notespng="mobile/notes/6iJe0cOrcny.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;Now, Let’s step back and take a look at national statistics of ethical misconduct in the workplace:&lt;br&gt;&lt;br&gt;In United States, There are more than 128 million Americans in the workforce.&lt;br&gt;According to a 2012 Survey, 45%, or 62 million workers reported ethical misconduct in their workplaces.&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.64YviVFAE7S" slidebank="false" type="slide" noteswf="presentation_content/notes/64YviVFAE7S.swf" notespng="mobile/notes/64YviVFAE7S.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;In 2011, U.S. employees reported an increase in pressure to compromise their company’s ethics standards or policies, or even break the law. 13% of employees said they felt pressure to break the rules,  The highest since 2000  just before a wave of corporate scandals triggered a new emphasis on corporate ethics.&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6UtAxdohkKv" slidebank="false" type="slide" noteswf="presentation_content/notes/6UtAxdohkKv.swf" notespng="mobile/notes/6UtAxdohkKv.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;40% of those dealing with ethics violations spent a day or more distracted from regular work duties.  Some were distracted for more than a month or longer.&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6k5a9wHtSJp" slidebank="false" type="slide" noteswf="presentation_content/notes/6k5a9wHtSJp.swf" notespng="mobile/notes/6k5a9wHtSJp.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;Compare that to our own workplace, in 2012, &lt;br&gt;DOC reported there were 98 investigations relating to code of conduct violations.  &lt;br&gt;That is slightly less than 2% of our population.&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6ZSPlbiLWol" slidebank="false" type="slide" noteswf="presentation_content/notes/6ZSPlbiLWol.swf" notespng="mobile/notes/6ZSPlbiLWol.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;So what types of misconduct do you think are occurring in the workplace?  Let’s look at this list of Top 5 types of misconduct from a 2012 report.  Have you observed or participated in any of these ethical misbehaviors during your career?  What other forms of ethical misconduct do we face in the workplace?&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6ZoP0nMel34" slidebank="false" type="slide" noteswf="presentation_content/notes/6ZoP0nMel34.swf" notespng="mobile/notes/6ZoP0nMel34.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;You might be asking why do I need to take this course, or what is the benefit of a code of conduct training program?&lt;br&gt;Well if you look at this graphic, you can see that trends show that well implemented programs on ethics and code of conduct reduce the risk of ethics violations, and strengthens overall company programs and cultures.  &lt;br&gt;&lt;br&gt;What this means is that your participation in this training&lt;br&gt;helps to contribute to a strong ethical culture and a more positive work environment.&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.5zLOJ3diUxH" slidebank="false" type="slide" noteswf="presentation_content/notes/5zLOJ3diUxH.swf" notespng="mobile/notes/5zLOJ3diUxH.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;Before we get in to the code of conduct policy at the Department of Corrections, consider this quote on a “personal” code of conduct.&lt;br&gt;&lt;br&gt;“Have the courage to say no. Have the courage to face the truth. &lt;br&gt;Do the right thing because it is right. These are the magic keys to living your life with integrity.”&lt;br&gt;&lt;br&gt;W. Clement Stone&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.5ZrwWgi31sB" slidebank="false" type="slide" noteswf="presentation_content/notes/5ZrwWgi31sB.swf" notespng="mobile/notes/5ZrwWgi31sB.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;Did you know that all branches of the armed services currently have core values at the heart of their character development.  Have you taken the time to examine your own core values and character development?&lt;br&gt;&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6j8McjbfnsL" slidebank="false" type="slide" noteswf="presentation_content/notes/6j8McjbfnsL.swf" notespng="mobile/notes/6j8McjbfnsL.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;Now that you’ve reviewed the statute, lets summarize some key points.  Let’s start with what you can do at work.&lt;br&gt;&lt;br&gt;Did you know as a state employee, you may use state time, property, or equipment to communicate electronically with other persons including, but not limited to, elected officials, the employer, or an exclusive bargaining representative under chapter 179A, provided this use, including the value of the time spent, results in no incremental cost to the state or results in an incremental cost that is so small as to make accounting for it unreasonable or administratively impracticable.&lt;br&gt;Minnesota State Statute.&lt;br&gt;&lt;br&gt;Remember, the use of electronic communication, must remain consistent with existing  DOC code of conduct and electronic communication policies.   We will learn more about these policies in later on in this training.&lt;br&gt;&lt;br&gt;Through the rest of this course when you find a sticky note, you can click that note to review the material that is being referenced.&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6kqCe5hfHMR" slidebank="false" type="slide" noteswf="presentation_content/notes/6kqCe5hfHMR.swf" notespng="mobile/notes/6kqCe5hfHMR.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;&lt;br&gt;You may receive:&lt;br&gt;&lt;br&gt;Plaques or similar mementos recognizing individual services in a field of specialty or to a charitable cause.&lt;br&gt;&lt;br&gt;Payment of reimbursement expenses for travel or meals, not to exceed actual expenses incurred, which are not reimbursed by the state and which have been approved in advance by the appointing authority as part of the work assignment.&lt;br&gt;&lt;br&gt;Honoraria or expenses paid for papers, talks, demonstrations, or appearances made by employees on their own time for which they are not compensated by the state.&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6OPEtFRjiCk" slidebank="false" type="slide" noteswf="presentation_content/notes/6OPEtFRjiCk.swf" notespng="mobile/notes/6OPEtFRjiCk.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;&lt;br&gt;There are some things you are you not allowed to do while working at a state employee.&lt;br&gt;&lt;br&gt;Employees in the executive branch in the course of or in relation to their official duties shall not directly or indirectly receive or agree to receive any payment of expense, compensation, &lt;br&gt;gift, reward, gratuity, favor, service or promise of future employment or other future benefit,&lt;br&gt;from any source, except the state for any activity related to the duties of the employee unless otherwise provided by law. &lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6l7UDDMILaA" slidebank="false" type="slide" noteswf="presentation_content/notes/6l7UDDMILaA.swf" notespng="mobile/notes/6l7UDDMILaA.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;In addition, you cannot&lt;br&gt;&lt;br&gt;Use or allow the use of:&lt;br&gt;State time&lt;br&gt;Supplies or &lt;br&gt;State-owned or leased property and equipment for the employee's private interests&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6gGGIbjT94a" slidebank="false" type="slide" noteswf="presentation_content/notes/6gGGIbjT94a.swf" notespng="mobile/notes/6gGGIbjT94a.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;Conflicts of interest.&lt;br&gt;The following actions by an employee in the executive branch shall be deemed a conflict of interest and subject to procedures regarding resolution of the conflicts, section 43A.39 or disciplinary action as appropriate: &lt;br&gt;&lt;br&gt;use or attempted use of the employee's official position to secure benefits, privileges, exemptions or advantages for the employee or the employee's immediate family or an organization with which the employee is associated.&lt;br&gt;&lt;br&gt;(b) acceptance of other employment or contractual relationships that will affect the employee's independence of judgment in the exercise of official duties;&lt;br&gt;&lt;br&gt;(c) act on a legal matters pending before the agency except in the proper discharge of official duties&lt;br&gt;&lt;br&gt;Or&lt;br&gt;&lt;br&gt;(d) Compete against the state for the provision of services&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.5veBvt7h29O" slidebank="false" type="slide" noteswf="presentation_content/notes/5veBvt7h29O.swf" notespng="mobile/notes/5veBvt7h29O.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;The Policy begins:   All department employees, when on and off duty, will conduct themselves in a manner that will not bring discredit or criticism to the department. Employees are responsible to know department policy and procedure and act in accordance with it.&lt;br&gt;&lt;br&gt;For personal study, click the highlighted policy title and read it in its entirety.&lt;br&gt;When you are done reading we will continue to talk about the specifics of the policy and how it relates to you.&lt;br&gt;&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.5zJnGJXBLdX" slidebank="false" type="slide" noteswf="presentation_content/notes/5zJnGJXBLdX.swf" notespng="mobile/notes/5zJnGJXBLdX.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;To help make the right decisions in regards to your behavior follow these guiding principles: The department’s mission, good judgment, consistency and common sense.  If you are ever in doubt if you are making the right decision, you can always ask your supervisor or speak with an HR representative.&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6dZdTcCrJ9A" slidebank="false" type="slide" noteswf="presentation_content/notes/6dZdTcCrJ9A.swf" notespng="mobile/notes/6dZdTcCrJ9A.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;Let’s now cover policy in regards to workplace violence:&lt;br&gt;&lt;br&gt;Policy States:  The department will not tolerate any form of violence including intimidation, threats of violence (physical or verbal) or violent acts in the workplace. The department will promote, establish and maintain a work environment that is free of violence. All violence will be investigated and corrective action will be promptly administered when warranted.&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.5dSP8OFOX8e" slidebank="false" type="slide" noteswf="presentation_content/notes/5dSP8OFOX8e.swf" notespng="mobile/notes/5dSP8OFOX8e.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;The policy also covers the reporting and investigating of workplace violence,  There are 5 components:&lt;br&gt;&lt;br&gt;&lt;br&gt;Component One:  All violence (intimidation, threats of violence (physical or verbal) or violent acts in the workplace will be &lt;br&gt;immediately reported to the supervisor from the employee.  &lt;br&gt;&lt;br&gt;Component Two:  The supervisor or managers responsibility is to ensure the workplace is violence free by observing and intervening in inappropriate employee behavior and by being available to discuss and act upon employee concerns&lt;br&gt;&lt;br&gt;Component Three.  Employees observing or experiencing work place violence are expected, if possible, to deescalate the situation and to report workplace violence to a supervisor, manager or human resources.&lt;br&gt;&lt;br&gt;Component Four: The work incident review committee (WIRC) will convene immediately when a report of violence or potential violence is received.&lt;br&gt;&lt;br&gt;Component Five:  A review by the appointing authority must ensure incidents of workplace violence are investigated, when appropriate, and determine the appropriate action to be taken or discipline to be administered.&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.65nxm3YBlH4" slidebank="false" type="slide" noteswf="presentation_content/notes/65nxm3YBlH4.swf" notespng="mobile/notes/65nxm3YBlH4.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;Employees found to have engaged in workplace violence may receive &lt;br&gt;disciplinary action up to and including discharge from employment. &lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6gQ9UBTXs7W" slidebank="false" type="slide" noteswf="presentation_content/notes/6gQ9UBTXs7W.swf" notespng="mobile/notes/6gQ9UBTXs7W.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;We’re now going to talk about 4 traits that one could expect in a professional and how they relate the requirements of the DOC Policy.  The 4 traits we will be presenting are:&lt;br&gt;&lt;br&gt;Honesty and Integrity&lt;br&gt;Respect and Courtesy&lt;br&gt;Professional Conduct&lt;br&gt;Professional Relationships&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.5p6qKYPV3om" slidebank="false" type="slide" noteswf="presentation_content/notes/5p6qKYPV3om.swf" notespng="mobile/notes/5p6qKYPV3om.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;Honesty and Integrity:&lt;br&gt;&lt;br&gt;Employees should act with the utmost honesty and integrity, according to policy, Specifically:&lt;br&gt;Employees must not:&lt;br&gt;&lt;br&gt;  Falsify documents, &lt;br&gt;  Engage in theft or misuse of state property, &lt;br&gt;  Misrepresent facts or information relevant &lt;br&gt;     to department/state operations&lt;br&gt;&lt;br&gt;Employees when ordered must cooperate and provide full disclosure in any department investigations involving employee or offender misconduct. &lt;br&gt;&lt;br&gt;When an employee is the subject of an order for protection, misdemeanor, gross misdemeanor, or felony investigation, charge, arrest and/or conviction or is incarcerated for any reason must immediately notify the appointing authority/designee. &lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6IhOm0k2XzP" slidebank="false" type="slide" noteswf="presentation_content/notes/6IhOm0k2XzP.swf" notespng="mobile/notes/6IhOm0k2XzP.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;You are expected to treat fellow employees, offenders and the public with respect and courtesy at all times.  &lt;br&gt;&lt;br&gt;You must not exhibit behavior that demonstrates prejudice or that holds any person, group or organization up to ridicule or contempt.&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6F9vMbkEpTT" slidebank="false" type="slide" noteswf="presentation_content/notes/6F9vMbkEpTT.swf" notespng="mobile/notes/6F9vMbkEpTT.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;Let’s just talk about Professional Conduct:&lt;br&gt;&lt;br&gt;Employees must avoid associations or dealings with persons who are known to be involved in criminal activities. An employee must provide written notification of knowledge of criminal activity that has the potential to threaten:&lt;br&gt;&lt;br&gt;Public Safety&lt;br&gt;Safety of staff or offenders&lt;br&gt;Security of a correctional facility&lt;br&gt;&lt;br&gt;Employees must not gamble on department premises or on state time.&lt;br&gt;Policy 103.200&lt;br&gt;&lt;br&gt;No person will report to work under the influence of alcohol, marijuana, controlled substances, or other drugs that will affect his/her alertness, coordination, reaction, response, judgment, decision-making or safety.  No smoking and/or use of tobacco are allowed in the facility&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6TxwPoVPm8j" slidebank="false" type="slide" noteswf="presentation_content/notes/6TxwPoVPm8j.swf" notespng="mobile/notes/6TxwPoVPm8j.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;In regards to professional relationships:&lt;br&gt;&lt;br&gt;Employees, volunteers, and contractors will maintain a professional association and personal detachment from offenders at all times.  Employees, volunteers, and contractors will not maintain any personal association with current offenders, their family members or with former offenders of any jurisdiction or their family members unless specifically approved.   This policy does not prohibit professional relationships maintained between employees, contractors, or volunteers with released offenders.  &lt;br&gt;&lt;br&gt;The department will investigate allegations of unauthorized personal associations, sexual contact, sexual abuse, and sexual harassment involving an offender and an employee(s), volunteer(s) or a contractor(s).&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6NGN1E4lFgB" slidebank="false" type="slide" noteswf="presentation_content/notes/6NGN1E4lFgB.swf" notespng="mobile/notes/6NGN1E4lFgB.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;&lt;br&gt;General harassment - is not tolerated and will be dealt with in accordance with Policy 103.228.  &lt;br&gt;&lt;br&gt;General Harassment is defined as a repeated and persistent patterns of behavior with the purpose or effect of unreasonably interfering with or jeopardizing an individual's employment or career opportunities, or creating an intimidating, hostile, or offensive work environment.  The behavior may include verbal, psychological, symbolic, social, or physical method(s) of intimidation, ridicule, entrapment, degradation, coercion, or harm.  General harassment may be found in peer-to-peer, supervisor-to-employee, or employee-to-supervisor relationships.&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.67nNl4VQbLD" slidebank="false" type="slide" noteswf="presentation_content/notes/67nNl4VQbLD.swf" notespng="mobile/notes/67nNl4VQbLD.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;Discrimination is not tolerated and will be dealt with in accordance with Policy 103.300, “Anti-Discrimination/Sexual Harassment.&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;In regards to discrimination: you cannot display offensive posters, signs, pictures, cartoons,  or symbols;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;Unwelcoming statements, name-calling, or other derogatory language directed at other individuals or groups is prohibited&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;behaviors: Including gestures and facial expressions that are demeaning, offensive, or belittling to an individual. &lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6jNAoE43kKi" slidebank="false" type="slide" noteswf="presentation_content/notes/6jNAoE43kKi.swf" notespng="mobile/notes/6jNAoE43kKi.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;&lt;br&gt;We’ve now covered code of conduct as it relates to the physical work&lt;br&gt;Environment, now let’s cover code of conduct in the digital world.&lt;br&gt;&lt;br&gt;Please click the highlighted policy title to review the policy on Electronic Communications in its entirety.&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6VD5V8ZmttI" slidebank="false" type="slide" noteswf="presentation_content/notes/6VD5V8ZmttI.swf" notespng="mobile/notes/6VD5V8ZmttI.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;Now that you’ve read the policy, let’s talk about some specifics.&lt;br&gt;&lt;br&gt;When using electronic communication equipment and technology: &lt;br&gt;Employees are expected to exhibit sound judgment&lt;br&gt;and are expected to ensure all communications are &lt;br&gt;appropriate in tone and content with the type of message conveyed.&lt;br&gt;&lt;br&gt;All electronic communications must be &lt;br&gt;be able to withstand public scrutiny, &lt;br&gt;and not be embarrassing to individuals or the department.&lt;br&gt;&lt;br&gt;Remember, policy states:&lt;br&gt;&lt;br&gt;&lt;br&gt;“All department employees, when on and off duty, will conduct themselves in a manner that will not bring discredit or criticism to the department.”&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6XHNREXtS5O" slidebank="false" type="slide" noteswf="presentation_content/notes/6XHNREXtS5O.swf" notespng="mobile/notes/6XHNREXtS5O.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;Remember, inappropriate use of electronic communication may subject an employee to discipline.  Inappropriate use regarding illegal activities such as gambling or sexual harassment, subject the employee to automatic discipline, up-to and including discharge. On the next two slides, you can review 10 inappropriate uses of electronic communication as listed in policy:&lt;br&gt;&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.6MdtSpCW1Si" slidebank="false" type="slide" noteswf="presentation_content/notes/6MdtSpCW1Si.swf" notespng="mobile/notes/6MdtSpCW1Si.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;Remember all electronic communication, equipment, and technology,&lt;br&gt;at the workplace may be monitored by the DOC, the State, and the Minnesota public.&lt;br&gt;&lt;br&gt;The definitions under Policy 103.210, Electronic Communications list the variety of methods and devices of communication that may be monitored.&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+            <slidetranscript slideid="5m2J01uxehq.5lZ2Q4FA7jD" slidebank="false" type="slide" noteswf="presentation_content/notes/5lZ2Q4FA7jD.swf" notespng="mobile/notes/5lZ2Q4FA7jD.png">&lt;html&gt;&lt;p align='left'&gt;&lt;textformat leading='1' tabstops='[48, 96]' leftmargin='0' indent='0'&gt;&lt;font face='Microsoft Sans Serif' size='10.9933pt' color='#000000'&gt;Thanks for participating in this course,  You’ve had the opportunity to consider your own professional code of ethics in the context of state statute and DOC policy.  Applying this information will help strengthen DOC culture and create a more positive and productive work environment.&lt;/font&gt;&lt;/textformat&gt;&lt;/p&gt;&lt;/html&gt;</slidetranscript>
+        </slidetranscripts>
+    </transcript_data>
+    <glossary_data />
+</bwFrame>

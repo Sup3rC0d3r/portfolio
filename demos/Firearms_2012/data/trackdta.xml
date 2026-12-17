@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<tracking-metadata generator="Presenter ver 7.0" version="1.0">
+	<objective id="Quiz10010" max-score="140" passing-score="112" min-score="0">
+		<name>Quiz</name>
+		<interactions>
+			<interaction id="Interaction10026" type="choice" score="10" correct-response="A">
+				<name>Multiple choice</name>
+				<title>The 8th Amendment  in the constitution prohibits:</title>
+				<responses>
+					<response id="A">Cruel and Unusual </response>
+					<response id="B">Swift and Fair </response>
+					<response id="C">Harsh and Fair </response>
+					<response id="D">Capital and Corporal </response>
+				</responses>
+			</interaction>
+			<interaction id="Interaction10059" type="matching" score="10" correct-response="{0.B,1.C,2.A}">
+				<name>Matching</name>
+				<title>Match the US supreme court cases with their legal precedents.</title>
+				<responses>
+					<matching-set type="source">
+						<response id="0">Cooper vs Pate 1964 </response>
+						<response id="1">Whitley vs Albers 1986 </response>
+						<response id="2">Hudson vs McMillan 1992 </response>
+					</matching-set>
+					<matching-set type="target">
+						<response id="A">Decided the five factors in determining if correctional personnel used excessive force </response>
+						<response id="B">Inmates could sue a warden, correctional officer or other prison official for monetary damages under federal statutes </response>
+						<response id="C">Standard included whether the measure taken inflicted unnecessary and wanton pain and suffering ultimately falls if force was applied in good faith in effort to maintain or restore discipline </response>
+					</matching-set>
+				</responses>
+			</interaction>
+			<interaction id="Interaction10038" type="choice" score="10" correct-response="D">
+				<name>Multiple choice</name>
+				<title>What amendment ensures the "reasonable and fair" standard?</title>
+				<responses>
+					<response id="A">8th </response>
+					<response id="B">10th </response>
+					<response id="C">2nd </response>
+					<response id="D">4th </response>
+				</responses>
+			</interaction>
+			<interaction id="Interaction10127" type="true-false" score="10" correct-response="true">
+				<name>True/False</name>
+				<title>According to statute 609.06, a correctional officer working in a facility can lawfully compel compliance with reasonable requirements for the control, conduct or treatment of the committed person?</title>
+				<responses>
+					<response id="true">True </response>
+					<response id="false">False </response>
+				</responses>
+			</interaction>
+			<interaction id="Interaction10135" type="true-false" score="10" correct-response="false">
+				<name>True/ False</name>
+				<title>Does MN statutes authorize lethal force for heated verbal threats to staff or correctional officers?</title>
+				<responses>
+					<response id="true">Yes </response>
+					<response id="false">No </response>
+				</responses>
+			</interaction>
+			<interaction id="Interaction10143" type="true-false" score="10" correct-response="true">
+				<name>True/False</name>
+				<title>Under Statute 243.52 is Use of Force is justified for assaults on any correctional officer, attempts to damage a building, resists the lawful authority of any correctional officer, refuses to obey reasonable demands or attempts an escape? </title>
+				<responses>
+					<response id="true">True </response>
+					<response id="false">False </response>
+				</responses>
+			</interaction>
+			<interaction id="Interaction10163" type="choice" score="10" correct-response="A">
+				<name>Multiple choice</name>
+				<title>Correctional staff will consider the following factors when determining whether to use force:    (1) The need for use of force,  (2) Relationship between need and amount of force used, (3) Potential ___________________ if offenders are not controlled.</title>
+				<responses>
+					<response id="A">Injury or property damage </response>
+					<response id="B">Lawsuits or loss of benefits </response>
+					<response id="C">Negative media coverage or job suspension </response>
+				</responses>
+			</interaction>
+			<interaction id="Interaction10176" type="true-false" score="10" correct-response="true">
+				<name>True/False</name>
+				<title>Under policy the definition of a firearm must include being loaded with standard ammunition.</title>
+				<responses>
+					<response id="true">True </response>
+					<response id="false">False </response>
+				</responses>
+			</interaction>
+			<interaction id="Interaction10187" type="choice" score="10" correct-response="{A,D,G}">
+				<name>Check all that Apply</name>
+				<title>Deadly force may be used only as a last resort to . . . . (Check all that Apply) </title>
+				<responses>
+					<response id="A">Prevent an escape from ( secure facility levels 3-5) </response>
+					<response id="B">Prevent an escape from ( security levels 1-2) </response>
+					<response id="C">Prevent a verbal confrontation between two offenders </response>
+					<response id="D">Stop a fleeing escapee </response>
+					<response id="E">Punish an offender who verbally threatens health services </response>
+					<response id="F">Bring order to an escalating argument </response>
+					<response id="G">Prevent an act which staff reasonably believe could cause death or great bodily harm to oneself or another. </response>
+				</responses>
+			</interaction>
+			<interaction id="Interaction10214" type="choice" score="10" correct-response="C">
+				<name>Multiple choice</name>
+				<title>According to policy, what will determine when we apply force, what kind of force is applied, and finally how much force to use?</title>
+				<responses>
+					<response id="A">Offenders Actions </response>
+					<response id="B">Totality of Circumstances </response>
+					<response id="C">A and B </response>
+					<response id="D">Post Orders </response>
+				</responses>
+			</interaction>
+			<interaction id="Interaction10229" type="choice" score="10" correct-response="D">
+				<name>Multiple choice</name>
+				<title>Who must approve the use of firearms when time permits?</title>
+				<responses>
+					<response id="A">Warden </response>
+					<response id="B">Acting Warden </response>
+					<response id="C">Officer of the Day </response>
+					<response id="D">All are applicable when following the chain of command </response>
+				</responses>
+			</interaction>
+			<interaction id="Interaction10252" type="true-false" score="10" correct-response="true">
+				<name>True/False</name>
+				<title>The watch commander may order the use of firearms when delay would result in death, great bodily harm or loss of control of an area.</title>
+				<responses>
+					<response id="true">True </response>
+					<response id="false">False </response>
+				</responses>
+			</interaction>
+			<interaction id="Interaction10301" type="true-false" score="10" correct-response="true">
+				<name>True/False</name>
+				<title>"Dry Firing" is not allowed in DOC, during, after, or before when conducting weapon condition checks or when handling the firearms/weapons.</title>
+				<responses>
+					<response id="true">True </response>
+					<response id="false">False </response>
+				</responses>
+			</interaction>
+			<interaction id="Interaction10263" type="choice" score="10" correct-response="D">
+				<name>Check all that Apply</name>
+				<title>Indicate what information should be included in documentation when lethal force is used. (Mark all that Apply)</title>
+				<responses>
+					<response id="A">Videotape of the Incident and Photographs of any Injuries </response>
+					<response id="B">List a of all witnesses and participants and an Incident Report </response>
+					<response id="C">Description of equipment and/or firearms used </response>
+					<response id="D">All of the Above </response>
+				</responses>
+			</interaction>
+			<interaction id="Interaction10366" type="choice" score="10" correct-response="D">
+				<name>Knowledge Check</name>
+				<title>Your scheduled to perform duties on an armed post.  You've been arrested for aggravated assault.  The incident must be reported within 24 hours. Under policy, who's responsibility is it to report the incident to the appointing authority or designee.?</title>
+				<responses>
+					<response id="A">Human Resources </response>
+					<response id="B">Police Department </response>
+					<response id="C">Public Affairs </response>
+					<response id="D">You, the employee </response>
+				</responses>
+			</interaction>
+			<interaction id="Interaction10286" type="choice" score="10" correct-response="C">
+				<name>Multiple choice</name>
+				<title>During a classroom discussion of a facility lead instructor picks up a students firearm and openly waves it around the classroom, eventually centering the crosshairs on a student siting in the back row. What firearms safety rule is the instructor violating?</title>
+				<responses>
+					<response id="A">Treat all firearms as if they are loaded. </response>
+					<response id="B">Watch the muzzle, point the firearm only at what you are willing to destroy. </response>
+					<response id="C">Both a and b. </response>
+					<response id="D">None of the above, training environments are OK to deviate from firearms safety practices. </response>
+				</responses>
+			</interaction>
+		</interactions>
+	</objective>
+</tracking-metadata>

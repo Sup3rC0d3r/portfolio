@@ -1,0 +1,1126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<presentation width="720" height="540" defaultSlideDuration="5" start="play" buildNum="7.0.5.7588">
+	<presentationTitle>modV9firearmsprecourseI</presentationTitle>
+	<presentationDescription>This assessment is required prior to being scheduled for the in-class firearms training course, written assessment and live fire weapons qualification. This assessment will gauge your knowledge on when you can/cannot use deadly force pursuant to Minnesota Statutes and DOC Policy. It also covers weapons nomenclature, use of force continuum, and firearms safety.</presentationDescription>
+	<speakers></speakers>
+	<search url="srchdata.xml"/>
+	<presentationBg url="bg.swf"/>
+	<masters><master url="Master0.swf" id="1" totalFrames="1"><backdrop frameNum="0"/></master><master url="Master1.swf" id="2" totalFrames="1"><backdrop frameNum="1"/></master></masters>
+	<layouts><layout url="Layout0.swf" id="1" totalFrames="1"><backdrop displayBgSp="true"/></layout><layout url="Layout1.swf" id="2" totalFrames="1"><backdrop displayBgSp="true"/></layout><layout url="Layout2.swf" id="3" totalFrames="1"><backdrop displayBgSp="true"/></layout><layout url="Layout3.swf" id="4" totalFrames="1"><backdrop displayBgSp="true"/></layout><layout url="Layout4.swf" id="5" totalFrames="1"><backdrop displayBgSp="true"/></layout><layout url="Layout5.swf" id="6" totalFrames="1"><backdrop displayBgSp="true"/></layout></layouts>
+	<slides>
+		<slide id="345" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="4.18" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide0.swf" id="345"/>
+			<backdrop displayBgSp="true"/>
+			<master id="1" frameNum="0"/>
+			<layout id="1" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="1" duration=" 4180">
+				<media url="a24x1x1.mp3" startMsecs="0" duration="3860" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle></slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="1"/>
+		</slide>
+		<slide id="256" showInTOC="" inSequence="" frameRate="30" totalFrames="91" swfConvertorEngine="Nova" slideDuration="24.44" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide1.swf" id="256"/>
+			<backdrop displayBgSp="true"/>
+			<master id="1" frameNum="0"/>
+			<layout id="2" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="7870" isStartRelative="false" duration="534"/>
+				<click startTime="12670" isStartRelative="false" duration="534"/>
+				<click startTime="15670" isStartRelative="false" duration="534"/>
+				<click startTime="18670" isStartRelative="false" duration="534"/>
+				<click startTime="21770" isStartRelative="false" duration="534"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="2" duration=" 23330">
+				<media url="a24x2x5.mp3" startMsecs="670" duration="22660" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Course Overview</slideTitle>
+			<notes isHTML="true">“This course is required for students to complete prior to weapons firing within the department.  This course will cover the following areas:  UOF, US constitution, supreme court decisions, MN statutes involving lethal force, DOC policies and DOC Force continuum.&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="2"/>
+		</slide>
+		<slide id="257" showInTOC="" inSequence="" frameRate="30" totalFrames="108" swfConvertorEngine="Nova" slideDuration="33.99" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide2.swf" id="257"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="4560" isStartRelative="false" duration="534"/>
+				<click startTime="5660" isStartRelative="false" duration="534"/>
+				<click startTime="7860" isStartRelative="false" duration="534"/>
+				<click startTime="15360" isStartRelative="false" duration="534"/>
+				<click startTime="20360" isStartRelative="false" duration="534"/>
+				<click startTime="25560" isStartRelative="false" duration="534"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="3" duration=" 33990">
+				<media url="a24x3x1.mp3" startMsecs="0" duration="33660" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>US Constitution</slideTitle>
+			<notes isHTML="true">4th Amendment that is reasonable and fair &lt;br&gt;8th Amendment prohibits cruel and unusual punishment, the court uses three tests to determine whether punishment is cruel or unusual 1. whether the punishment “shocks the conscience” of a civilized society 2. Whether the punishment goes beyond legitimate penal aims 3. whether the punishment is unnecessarily cruel or unusual or unnecessary and wanton infliction of pain.&lt;br&gt;&lt;br&gt;&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="3"/>
+		</slide>
+		<slide id="280" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="33.39" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide3.swf" id="280"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="4" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="4" duration=" 33390">
+				<media url="a24x4x2.mp3" startMsecs="670" duration="750" startAtMSecs="0"/>
+				<media url="a24x4x3.mp3" startMsecs="1420" duration="29600" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>US Supreme Court</slideTitle>
+			<notes isHTML="true">Cooper vs Pate 1964, The US Supreme Court ruled that inmates in state and local correctional institutions are entitled to protection against violations of their constitutional rights.  The court ruled that inmates could sue a warden, correctional officer, or other prison officials for monetary damages under federal statutes.&lt;br&gt;&lt;br&gt;In Whitley vs Albers the US Supreme Court determined that in cases involving allegations of excessive force by corrections staff, the proper standard is as follows:  whether the measure taken inflicted unnecessary and wanton pain and suffering ultimately turns on whether force was applied in a good faith effort to maintain or restore discipline or maliciously and sadistically for the very purpose of causing harm.  &lt;br&gt;&lt;br&gt;Hudson vs McMillan, the US Supreme Court declined to limit the standard set forth in Whitley to riot situations, and instead extended the standard to cover all use-of-force situations.  The court stated that force must be reasonable and not malicious or sadistic, just because injuries were minor does not mean the use of force was not cruel and unusual punishment.  &lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="4"/>
+		</slide>
+		<slide id="341" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="31.57" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide4.swf" id="341"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="4" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="5" duration=" 31570">
+				<media url="a24x5x4.mp3" startMsecs="2720" duration="28850" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>US Supreme Court</slideTitle>
+			<notes isHTML="true">Cooper vs Pate 1964, The US Supreme Court ruled that inmates in state and local correctional institutions are entitled to protection against violations of their constitutional rights.  The court ruled that inmates could sue a warden, correctional officer, or other prison officials for monetary damages under federal statutes.&lt;br&gt;&lt;br&gt;In Whitley vs Albers the US Supreme Court determined that in cases involving allegations of excessive force by corrections staff, the proper standard is as follows:  whether the measure taken inflicted unnecessary and wanton pain and suffering ultimately turns on whether force was applied in a good faith effort to maintain or restore discipline or maliciously and sadistically for the very purpose of causing harm.  &lt;br&gt;&lt;br&gt;Hudson vs McMillan, the US Supreme Court declined to limit the standard set forth in Whitley to riot situations, and instead extended the standard to cover all use-of-force situations.  The court stated that force must be reasonable and not malicious or sadistic, just because injuries were minor does not mean the use of force was not cruel and unusual punishment.  &lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="5"/>
+		</slide>
+		<slide id="342" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="31.58" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide5.swf" id="342"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="4" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="6" duration=" 31580">
+				<media url="a24x6x1.mp3" startMsecs="0" duration="490" startAtMSecs="0"/>
+				<media url="a24x6x3.mp3" startMsecs="1910" duration="27410" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>US Supreme Court</slideTitle>
+			<notes isHTML="true">Cooper vs Pate 1964, The US Supreme Court ruled that inmates in state and local correctional institutions are entitled to protection against violations of their constitutional rights.  The court ruled that inmates could sue a warden, correctional officer, or other prison officials for monetary damages under federal statutes.&lt;br&gt;&lt;br&gt;In Whitley vs Albers the US Supreme Court determined that in cases involving allegations of excessive force by corrections staff, the proper standard is as follows:  whether the measure taken inflicted unnecessary and wanton pain and suffering ultimately turns on whether force was applied in a good faith effort to maintain or restore discipline or maliciously and sadistically for the very purpose of causing harm.  &lt;br&gt;&lt;br&gt;Hudson vs McMillan, the US Supreme Court declined to limit the standard set forth in Whitley to riot situations, and instead extended the standard to cover all use-of-force situations.  The court stated that force must be reasonable and not malicious or sadistic, just because injuries were minor does not mean the use of force was not cruel and unusual punishment.  &lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="6"/>
+		</slide>
+		<slide id="319" showInTOC="" inSequence="" frameRate="30" totalFrames="91" swfConvertorEngine="Nova" slideDuration="31.04" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide6.swf" id="319"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="9850" isStartRelative="false" duration="534"/>
+				<click startTime="13990" isStartRelative="false" duration="534"/>
+				<click startTime="17750" isStartRelative="false" duration="534"/>
+				<click startTime="21600" isStartRelative="false" duration="534"/>
+				<click startTime="26480" isStartRelative="false" duration="534"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="7" duration=" 31040">
+				<media url="a24x7x3.mp3" startMsecs="2010" duration="29030" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>5 Factors of Excessive Force</slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="7"/>
+		</slide>
+		<slide id="320" showInTOC="false" inSequence="" frameRate="30" totalFrames="69" swfConvertorEngine="Nova" slideDuration="2.388" advance="never" blockMovement="true" type="quiz" quiz="10010" group="10015">
+			<questions>
+				<question index="10026" weight="10" showCorrectFeedback="true" showIncorrectFeedback="true" isMandatory="1" scoreType="scored" shuffleAnswers="false"/>
+			</questions>
+			<audioFeedbacks></audioFeedbacks>
+			<content url="Slide7.swf" id="320"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="5" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="370" isStartRelative="false" duration="666"/>
+				<click startTime="380" isStartRelative="false" duration="666"/>
+				<click startTime="390" isStartRelative="false" duration="666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="8" duration=" 400">
+				<media url="a24x8x1.mp3" startMsecs="0" duration="370" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>The 8th Amendment in the constitution prohibits:</slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="8"/>
+		</slide>
+		<slide id="325" showInTOC="false" inSequence="" frameRate="30" totalFrames="69" swfConvertorEngine="Nova" slideDuration="2.3" advance="never" blockMovement="true" type="quiz" quiz="10010" group="10015">
+			<questions>
+				<question index="10120" weight="10" showCorrectFeedback="true" showIncorrectFeedback="true" isMandatory="0" scoreType="scored" shuffleAnswers="false"/>
+			</questions>
+			<audioFeedbacks></audioFeedbacks>
+			<content url="Slide8.swf" id="325"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="5" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="10" isStartRelative="false" duration="666"/>
+				<click startTime="20" isStartRelative="false" duration="666"/>
+				<click startTime="30" isStartRelative="false" duration="666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios duration="40"/>
+			<playbackActions></playbackActions>
+			<slideTitle>Match the US supreme court cases with their legal precedents.</slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="9"/>
+		</slide>
+		<slide id="321" showInTOC="false" inSequence="" frameRate="30" totalFrames="69" swfConvertorEngine="Nova" slideDuration="4.068" advance="never" blockMovement="true" type="quiz" quiz="10010" group="10015">
+			<questions>
+				<question index="10038" weight="10" showCorrectFeedback="true" showIncorrectFeedback="true" isMandatory="1" scoreType="scored" shuffleAnswers="false"/>
+			</questions>
+			<audioFeedbacks></audioFeedbacks>
+			<content url="Slide9.swf" id="321"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="5" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="2050" isStartRelative="false" duration="666"/>
+				<click startTime="2060" isStartRelative="false" duration="666"/>
+				<click startTime="2070" isStartRelative="false" duration="666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios duration="2090"/>
+			<playbackActions></playbackActions>
+			<slideTitle>What amendment ensures the "reasonable and fair" standard?</slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="10"/>
+		</slide>
+		<slide id="340" showInTOC="" inSequence="" frameRate="30" totalFrames="23" swfConvertorEngine="Nova" slideDuration="0.7666666666666667" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide10.swf" id="340"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="4" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="100" isStartRelative="false" duration="534"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="11" duration=" 570">
+				<media url="a24x11x1.mp3" startMsecs="0" duration="560" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Minnesota Statutes</slideTitle>
+			<notes isHTML="true">&lt;br&gt;243.52  Discipline; Prevention of escape.  “If any inmate or any adult correctional facility either under the control of the commissioner of corrections or licensed by the commissioner of corrections under section 241.021 assaults any correctional officer or any other person or inmate, the assaulted person may use force in defense of the assault.  If any inmate attempts to damage the buildings or appurtenance resists the lawful authority of any correctional officer, refuses to obey the correctional officer’s reasonable demands or attempts to escape, the correctional officer may enforce obedience and discipline or prevent escape by use of force.  If any inmate resisting lawful authority is wounded or killed by use of force by the correctional officer or assistants, that conduct is authorized under this section.&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="11"/>
+		</slide>
+		<slide id="258" showInTOC="" inSequence="" frameRate="30" totalFrames="23" swfConvertorEngine="Nova" slideDuration="0.7666666666666667" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide11.swf" id="258"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="4" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="100" isStartRelative="false" duration="534"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="12" duration=" 570">
+				<media url="a24x12x1.mp3" startMsecs="0" duration="560" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Minnesota Statutes</slideTitle>
+			<notes isHTML="true">609.06 Authorized Use of Force states: “reasonable force may be used upon or toward the person of another without the others consent when the following circumstances exist or the actor reasonably believes them to exist”   it further states “When used by a public or private institution providing custody or treatment against one lawfully committed to it, to compel compliance with reasonable requirements for the control, conduct or treatment of the committed person.”&lt;br&gt;&lt;br&gt;&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="12"/>
+		</slide>
+		<slide id="339" showInTOC="" inSequence="" frameRate="30" totalFrames="23" swfConvertorEngine="Nova" slideDuration="0.7666666666666667" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide12.swf" id="339"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="4" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="100" isStartRelative="false" duration="534"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="13" duration=" 560">
+				<media url="a24x13x1.mp3" startMsecs="0" duration="560" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Minnesota Statutes</slideTitle>
+			<notes isHTML="true">609.065  Justifiable taking of a life.  “The intentional taking of the life of another is not authorized by section 609.06, except when necessary in resisting or preventing an offense which the actor reasonably believes exposes the actor or another to great bodily harm or death, or preventing the commission of a felony in the actor’s place of abode.&lt;br&gt;&lt;br&gt; As used in this section, “use of force” means conduct which is defined in statute 609.06. – 609.066&lt;br&gt;&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="13"/>
+		</slide>
+		<slide id="326" showInTOC="false" inSequence="" frameRate="30" totalFrames="69" swfConvertorEngine="Nova" slideDuration="6.988" advance="never" blockMovement="true" type="quiz" quiz="10010" group="10076">
+			<questions>
+				<question index="10127" weight="10" showCorrectFeedback="true" showIncorrectFeedback="true" isMandatory="0" scoreType="scored" shuffleAnswers="false"/>
+			</questions>
+			<audioFeedbacks></audioFeedbacks>
+			<content url="Slide13.swf" id="326"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="5" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="4970" isStartRelative="false" duration="666"/>
+				<click startTime="4980" isStartRelative="false" duration="666"/>
+				<click startTime="4990" isStartRelative="false" duration="666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios duration="5000"/>
+			<playbackActions></playbackActions>
+			<slideTitle>According to statute 609.06, a correctional officer working in a facility can lawfully compel compliance with reasonable requirements for the control, conduct or treatment of the committed person?</slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="14"/>
+		</slide>
+		<slide id="327" showInTOC="false" inSequence="" frameRate="30" totalFrames="69" swfConvertorEngine="Nova" slideDuration="6.988" advance="never" blockMovement="true" type="quiz" quiz="10010" group="10076">
+			<questions>
+				<question index="10135" weight="10" showCorrectFeedback="true" showIncorrectFeedback="true" isMandatory="0" scoreType="scored" shuffleAnswers="false"/>
+			</questions>
+			<audioFeedbacks></audioFeedbacks>
+			<content url="Slide14.swf" id="327"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="5" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="4970" isStartRelative="false" duration="666"/>
+				<click startTime="4980" isStartRelative="false" duration="666"/>
+				<click startTime="4990" isStartRelative="false" duration="666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios duration="5000"/>
+			<playbackActions></playbackActions>
+			<slideTitle>Does MN statutes authorize lethal force for heated verbal threats to staff or correctional officers?</slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="15"/>
+		</slide>
+		<slide id="328" showInTOC="false" inSequence="" frameRate="30" totalFrames="69" swfConvertorEngine="Nova" slideDuration="3.778" advance="never" blockMovement="true" type="quiz" quiz="10010" group="10076">
+			<questions>
+				<question index="10143" weight="10" showCorrectFeedback="true" showIncorrectFeedback="true" isMandatory="0" scoreType="scored" shuffleAnswers="false"/>
+			</questions>
+			<audioFeedbacks></audioFeedbacks>
+			<content url="Slide15.swf" id="328"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="5" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="1760" isStartRelative="false" duration="666"/>
+				<click startTime="1770" isStartRelative="false" duration="666"/>
+				<click startTime="1780" isStartRelative="false" duration="666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="16" duration=" 1790">
+				<media url="a24x16x1.mp3" startMsecs="0" duration="1160" startAtMSecs="0"/>
+				<media url="a24x16x2.mp3" startMsecs="1160" duration="630" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Under Statute 243.52 is Use of Force is justified for assaults on any correctional officer, attempts to damage a building, resists the lawful authority of any correctional officer, refuses to obey reasonable demands or attempts an escape?</slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="16"/>
+		</slide>
+		<slide id="259" showInTOC="" inSequence="" frameRate="30" totalFrames="40" swfConvertorEngine="Nova" slideDuration="28" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide16.swf" id="259"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="4" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="6900" isStartRelative="false" duration="534"/>
+				<click startTime="12400" isStartRelative="false" duration="534"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="17" duration=" 28000">
+				<media url="a24x17x1.mp3" startMsecs="0" duration="27980" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>DOC Policies</slideTitle>
+			<notes isHTML="true">Add Hyperlinks:&lt;br&gt;&lt;br&gt;There are two policies that directly provide information on firearms and lethal force for the department, they are&lt;br&gt;&lt;br&gt;Policy 301.080 Use of Force and restraints&lt;br&gt;And Policy 301.081 Use of Force and restraints in Adult facilities&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="17"/>
+		</slide>
+		<slide id="260" showInTOC="" inSequence="" frameRate="30" totalFrames="91" swfConvertorEngine="Nova" slideDuration="16.55" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide17.swf" id="260"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="3650" isStartRelative="false" duration="534"/>
+				<click startTime="7850" isStartRelative="false" duration="534"/>
+				<click startTime="9350" isStartRelative="false" duration="534"/>
+				<click startTime="12750" isStartRelative="false" duration="534"/>
+				<click startTime="13610" isStartRelative="false" duration="534"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="18" duration=" 16550">
+				<media url="a24x18x2.mp3" startMsecs="50" duration="16500" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>DOC Policy 301.080 “Use of Force and Restraints”</slideTitle>
+			<notes isHTML="true">“Correctional staff will consider the following factors when determining whether to use force or the level of force:&lt;br&gt;Need&lt;br&gt;Relationship between the need and amount of force used&lt;br&gt;And injury or property damage if offenders are not controlled&lt;br&gt;&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="18"/>
+		</slide>
+		<slide id="261" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="22.72" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide18.swf" id="261"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="19" duration=" 22720">
+				<media url="a24x19x1.mp3" startMsecs="0" duration="21510" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Deadly Force</slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="19"/>
+		</slide>
+		<slide id="266" showInTOC="" inSequence="" frameRate="30" totalFrames="40" swfConvertorEngine="Nova" slideDuration="29.86" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide19.swf" id="266"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="3840" isStartRelative="false" duration="534"/>
+				<click startTime="14840" isStartRelative="false" duration="534"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="20" duration=" 29860">
+				<media url="a24x20x2.mp3" startMsecs="40" duration="29340" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Deadly Force</slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="20"/>
+		</slide>
+		<slide id="267" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="14.43" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide20.swf" id="267"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="21" duration=" 14430">
+				<media url="a24x21x3.mp3" startMsecs="550" duration="12440" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle></slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="21"/>
+		</slide>
+		<slide id="329" showInTOC="false" inSequence="" frameRate="30" totalFrames="69" swfConvertorEngine="Nova" slideDuration="5.548" advance="never" blockMovement="true" type="quiz" quiz="10010" group="10157">
+			<questions>
+				<question index="10163" weight="10" showCorrectFeedback="true" showIncorrectFeedback="true" isMandatory="1" scoreType="scored" shuffleAnswers="false"/>
+			</questions>
+			<audioFeedbacks></audioFeedbacks>
+			<content url="Slide21.swf" id="329"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="5" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="3530" isStartRelative="false" duration="666"/>
+				<click startTime="3540" isStartRelative="false" duration="666"/>
+				<click startTime="3550" isStartRelative="false" duration="666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios duration="3560"/>
+			<playbackActions></playbackActions>
+			<slideTitle>Correctional staff will consider the following factors when determining whether to use force: (1) The need for use of force, (2) Relationship between need and amount of force used, (3) Potential ___________________ if offenders are not controlled.</slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="22"/>
+		</slide>
+		<slide id="330" showInTOC="false" inSequence="" frameRate="30" totalFrames="69" swfConvertorEngine="Nova" slideDuration="6.988" advance="never" blockMovement="true" type="quiz" quiz="10010" group="10157">
+			<questions>
+				<question index="10176" weight="10" showCorrectFeedback="true" showIncorrectFeedback="true" isMandatory="0" scoreType="scored" shuffleAnswers="false"/>
+			</questions>
+			<audioFeedbacks></audioFeedbacks>
+			<content url="Slide22.swf" id="330"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="5" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="4970" isStartRelative="false" duration="666"/>
+				<click startTime="4980" isStartRelative="false" duration="666"/>
+				<click startTime="4990" isStartRelative="false" duration="666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios duration="5000"/>
+			<playbackActions></playbackActions>
+			<slideTitle>Under policy the definition of a firearm must include being loaded with standard ammunition.</slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="23"/>
+		</slide>
+		<slide id="331" showInTOC="false" inSequence="" frameRate="30" totalFrames="69" swfConvertorEngine="Nova" slideDuration="6.218" advance="never" blockMovement="true" type="quiz" quiz="10010" group="10157">
+			<questions>
+				<question index="10187" weight="10" showCorrectFeedback="true" showIncorrectFeedback="true" isMandatory="1" scoreType="scored" shuffleAnswers="true"/>
+			</questions>
+			<audioFeedbacks></audioFeedbacks>
+			<content url="Slide23.swf" id="331"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="5" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="4200" isStartRelative="false" duration="666"/>
+				<click startTime="4210" isStartRelative="false" duration="666"/>
+				<click startTime="4220" isStartRelative="false" duration="666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios duration="4230"/>
+			<playbackActions></playbackActions>
+			<slideTitle>Deadly force may be used only as a last resort to . . . . (Check all that Apply)</slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="24"/>
+		</slide>
+		<slide id="262" showInTOC="" inSequence="" frameRate="30" totalFrames="91" swfConvertorEngine="Nova" slideDuration="26.63" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide24.swf" id="262"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="5440" isStartRelative="false" duration="534"/>
+				<click startTime="10440" isStartRelative="false" duration="534"/>
+				<click startTime="13840" isStartRelative="false" duration="534"/>
+				<click startTime="17940" isStartRelative="false" duration="534"/>
+				<click startTime="21640" isStartRelative="false" duration="534"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="25" duration=" 26630">
+				<media url="a24x25x2.mp3" startMsecs="40" duration="26590" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>General Directive</slideTitle>
+			<notes isHTML="true">Minimum amount of force&lt;br&gt;No UOF without justification&lt;br&gt;No UOF in excessive amounts&lt;br&gt;No UOF as a means of punishment&lt;br&gt;Six months for firearms training&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="25"/>
+		</slide>
+		<slide id="264" showInTOC="" inSequence="" frameRate="30" totalFrames="108" swfConvertorEngine="Nova" slideDuration="30.79" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide25.swf" id="264"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="14200" isStartRelative="false" duration="534"/>
+				<click startTime="17800" isStartRelative="false" duration="534"/>
+				<click startTime="19200" isStartRelative="false" duration="534"/>
+				<click startTime="21300" isStartRelative="false" duration="534"/>
+				<click startTime="23000" isStartRelative="false" duration="534"/>
+				<click startTime="24500" isStartRelative="false" duration="534"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="26" duration=" 30790">
+				<media url="a24x26x1.mp3" startMsecs="0" duration="30790" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Justification for the Use of Force</slideTitle>
+			<notes isHTML="true">The “reasonable and necessary” rule&lt;br&gt;Offenders location and behavior will determine what kind and how much force staff will use consistent with the dept force continuum&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="26"/>
+		</slide>
+		<slide id="272" showInTOC="" inSequence="" frameRate="30" totalFrames="234" swfConvertorEngine="Nova" slideDuration="38.1" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide26.swf" id="272"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="9700" isStartRelative="false" duration="534"/>
+				<click startTime="10600" isStartRelative="false" duration="666"/>
+				<click startTime="11400" isStartRelative="false" duration="534"/>
+				<click startTime="12300" isStartRelative="false" duration="666"/>
+				<click startTime="13000" isStartRelative="false" duration="534"/>
+				<click startTime="16200" isStartRelative="false" duration="666"/>
+				<click startTime="17000" isStartRelative="false" duration="534"/>
+				<click startTime="21800" isStartRelative="false" duration="666"/>
+				<click startTime="22700" isStartRelative="false" duration="534"/>
+				<click startTime="25600" isStartRelative="false" duration="666"/>
+				<click startTime="26500" isStartRelative="false" duration="534"/>
+				<click startTime="30900" isStartRelative="false" duration="666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="27" duration=" 31030">
+				<media url="a24x27x1.mp3" startMsecs="0" duration="560" startAtMSecs="0"/>
+				<media url="a24x27x2.mp3" startMsecs="560" duration="30470" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Justification for the Use of Force</slideTitle>
+			<notes isHTML="true">Read the policy language&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="27"/>
+		</slide>
+		<slide id="297" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="14.36" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide27.swf" id="297"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="28" duration=" 14360">
+				<media url="a24x28x1.mp3" startMsecs="0" duration="13420" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Justification for the Use of Force</slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="28"/>
+		</slide>
+		<slide id="273" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="28.25" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide28.swf" id="273"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="6" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="29" duration=" 28250">
+				<media url="a24x29x2.mp3" startMsecs="110" duration="25940" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Firearms</slideTitle>
+			<notes isHTML="true">Add map to show current levels 3-5&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="29"/>
+		</slide>
+		<slide id="271" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="19.42" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide29.swf" id="271"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="6" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="30" duration=" 19420">
+				<media url="a24x30x3.mp3" startMsecs="1690" duration="5280" startAtMSecs="0"/>
+				<media url="a24x30x4.mp3" startMsecs="6970" duration="12450" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Firearms</slideTitle>
+			<notes isHTML="true">Voiceover to policy language&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="30"/>
+		</slide>
+		<slide id="270" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="31.61" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide30.swf" id="270"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="6" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="31" duration=" 31610">
+				<media url="a24x31x1.mp3" startMsecs="0" duration="30960" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Firearms</slideTitle>
+			<notes isHTML="true">Notification&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="31"/>
+		</slide>
+		<slide id="269" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="23.8" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide31.swf" id="269"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="6" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="32" duration=" 23800">
+				<media url="a24x32x4.mp3" startMsecs="470" duration="22890" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Firearms</slideTitle>
+			<notes isHTML="true">Show chain of command flow of communications&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="32"/>
+		</slide>
+		<slide id="276" showInTOC="" inSequence="" frameRate="30" totalFrames="91" swfConvertorEngine="Nova" slideDuration="26.48" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide32.swf" id="276"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="6" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="5440" isStartRelative="false" duration="534"/>
+				<click startTime="10510" isStartRelative="false" duration="534"/>
+				<click startTime="14510" isStartRelative="false" duration="534"/>
+				<click startTime="17510" isStartRelative="false" duration="534"/>
+				<click startTime="23810" isStartRelative="false" duration="534"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="33" duration=" 26070">
+				<media url="a24x33x3.mp3" startMsecs="610" duration="23670" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Firearms</slideTitle>
+			<notes isHTML="true">No firearm will be issued to anyone unless they are certified. Qualification training will be held semi-annually and will consist of 8 hours yearly training.  There is a online refresher along with qualification/certification for the department.&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="33"/>
+		</slide>
+		<slide id="351" showInTOC="" inSequence="" frameRate="30" totalFrames="57" swfConvertorEngine="Nova" slideDuration="18.22" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide33.swf" id="351"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="2420" isStartRelative="false" duration="1666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="34" duration=" 18220">
+				<media url="a24x34x8.mp3" startMsecs="3830" duration="13710" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle></slideTitle>
+			<notes isHTML="true">Staff who are in a classification that may require the use of a firearm, who become legally ineligible are restricted from performing any duty requiring handling, use, or possession of a firearm.&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="34"/>
+		</slide>
+		<slide id="354" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="18.33" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide34.swf" id="354"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="35" duration=" 18330">
+				<media url="a24x35x2.mp3" startMsecs="320" duration="17360" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle></slideTitle>
+			<notes isHTML="true">Employees who are subject to a misdemeanor, gross misdemeanor, or felony investigation charge, arrest  and/or conviction, or are the respondent of a domestic assault order for protection may be restricted from performing any duty requiring the use or possession of a firearm.&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="35"/>
+		</slide>
+		<slide id="352" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="23.65" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide35.swf" id="352"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="36" duration=" 23650">
+				<media url="a24x36x3.mp3" startMsecs="600" duration="23050" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Firearm Ineligibility</slideTitle>
+			<notes isHTML="true">Employee Responsibility:&lt;br&gt;All employees in classifications that may use or possess firearms will advise the appointing authority/ designee orally and in writing of the occurrence of any incident that may affect their eligibility to use or possess firearms prior to their next shift or within the next 24 hours, whichever is sooner.&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="36"/>
+		</slide>
+		<slide id="298" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="9.27" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide36.swf" id="298"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="4" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="37" duration=" 9270">
+				<media url="a24x37x1.mp3" startMsecs="0" duration="9270" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle></slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="37"/>
+		</slide>
+		<slide id="344" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="23.66" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide37.swf" id="344"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="4" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="38" duration=" 23660">
+				<media url="a24x38x1.mp3" startMsecs="0" duration="23550" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle></slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="38"/>
+		</slide>
+		<slide id="274" showInTOC="" inSequence="" frameRate="30" totalFrames="108" swfConvertorEngine="Nova" slideDuration="22.404" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide38.swf" id="274"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="6700" isStartRelative="false" duration="534"/>
+				<click startTime="8300" isStartRelative="false" duration="534"/>
+				<click startTime="11200" isStartRelative="false" duration="534"/>
+				<click startTime="13300" isStartRelative="false" duration="534"/>
+				<click startTime="16200" isStartRelative="false" duration="534"/>
+				<click startTime="19200" isStartRelative="false" duration="534"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="39" duration=" 22360">
+				<media url="a24x39x1.mp3" startMsecs="0" duration="22360" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Documentation for lethal force</slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="39"/>
+		</slide>
+		<slide id="300" showInTOC="" inSequence="" frameRate="30" totalFrames="74" swfConvertorEngine="Nova" slideDuration="22.19" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide39.swf" id="300"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="5950" isStartRelative="false" duration="534"/>
+				<click startTime="8320" isStartRelative="false" duration="534"/>
+				<click startTime="10000" isStartRelative="false" duration="534"/>
+				<click startTime="14400" isStartRelative="false" duration="534"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="40" duration=" 22190">
+				<media url="a24x40x2.mp3" startMsecs="50" duration="7650" startAtMSecs="0"/>
+				<media url="a24x40x3.mp3" startMsecs="7700" duration="14490" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Documentation for lethal force</slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="40"/>
+		</slide>
+		<slide id="332" showInTOC="false" inSequence="" frameRate="30" totalFrames="69" swfConvertorEngine="Nova" slideDuration="6.988" advance="never" blockMovement="true" type="quiz" quiz="10010" group="10208">
+			<questions>
+				<question index="10214" weight="10" showCorrectFeedback="true" showIncorrectFeedback="true" isMandatory="0" scoreType="scored" shuffleAnswers="false"/>
+			</questions>
+			<audioFeedbacks></audioFeedbacks>
+			<content url="Slide40.swf" id="332"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="5" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="4970" isStartRelative="false" duration="666"/>
+				<click startTime="4980" isStartRelative="false" duration="666"/>
+				<click startTime="4990" isStartRelative="false" duration="666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios duration="5000"/>
+			<playbackActions></playbackActions>
+			<slideTitle>According to policy, what will determine when we apply force, what kind of force is applied, and finally how much force to use?</slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="41"/>
+		</slide>
+		<slide id="333" showInTOC="false" inSequence="" frameRate="30" totalFrames="69" swfConvertorEngine="Nova" slideDuration="6.988" advance="never" blockMovement="true" type="quiz" quiz="10010" group="10208">
+			<questions>
+				<question index="10229" weight="10" showCorrectFeedback="true" showIncorrectFeedback="true" isMandatory="0" scoreType="scored" shuffleAnswers="false"/>
+			</questions>
+			<audioFeedbacks></audioFeedbacks>
+			<content url="Slide41.swf" id="333"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="5" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="4970" isStartRelative="false" duration="666"/>
+				<click startTime="4980" isStartRelative="false" duration="666"/>
+				<click startTime="4990" isStartRelative="false" duration="666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios duration="5000"/>
+			<playbackActions></playbackActions>
+			<slideTitle>Who must approve the use of firearms when time permits?</slideTitle>
+			<notes isHTML="true"></notes>
+			<slideThumbnail url="thumb.swf" frame="42"/>
+		</slide>
+		<slide id="334" showInTOC="false" inSequence="" frameRate="30" totalFrames="69" swfConvertorEngine="Nova" slideDuration="6.988" advance="never" blockMovement="true" type="quiz" quiz="10010" group="10208">
+			<questions>
+				<question index="10252" weight="10" showCorrectFeedback="true" showIncorrectFeedback="true" isMandatory="0" scoreType="scored" shuffleAnswers="false"/>
+			</questions>
+			<audioFeedbacks></audioFeedbacks>
+			<content url="Slide42.swf" id="334"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="5" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="4970" isStartRelative="false" duration="666"/>
+				<click startTime="4980" isStartRelative="false" duration="666"/>
+				<click startTime="4990" isStartRelative="false" duration="666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios duration="5000"/>
+			<playbackActions></playbackActions>
+			<slideTitle>The watch commander may order the use of firearms when delay would result in death, great bodily harm or loss of control of an area.</slideTitle>
+			<notes isHTML="true"></notes>
+			<slideThumbnail url="thumb.swf" frame="43"/>
+		</slide>
+		<slide id="349" showInTOC="false" inSequence="" frameRate="30" totalFrames="69" swfConvertorEngine="Nova" slideDuration="6.988" advance="never" blockMovement="false" type="quiz" quiz="10010" group="10208">
+			<questions>
+				<question index="10353" weight="10" showCorrectFeedback="true" showIncorrectFeedback="true" isMandatory="0" scoreType="scored" shuffleAnswers="false"/>
+			</questions>
+			<audioFeedbacks></audioFeedbacks>
+			<content url="Slide43.swf" id="349"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="5" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="4970" isStartRelative="false" duration="666"/>
+				<click startTime="4980" isStartRelative="false" duration="666"/>
+				<click startTime="4990" isStartRelative="false" duration="666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios duration="5000"/>
+			<playbackActions></playbackActions>
+			<slideTitle>"Dry Firing" is not allowed in DOC, during, after, or before when conducting weapon condition checks or when handling the firearms/weapons.</slideTitle>
+			<notes isHTML="true"></notes>
+			<slideThumbnail url="thumb.swf" frame="44"/>
+		</slide>
+		<slide id="335" showInTOC="false" inSequence="" frameRate="30" totalFrames="69" swfConvertorEngine="Nova" slideDuration="6.988" advance="never" blockMovement="false" type="quiz" quiz="10010" group="10208">
+			<questions>
+				<question index="10263" weight="10" showCorrectFeedback="true" showIncorrectFeedback="true" isMandatory="0" scoreType="scored" shuffleAnswers="false"/>
+			</questions>
+			<audioFeedbacks></audioFeedbacks>
+			<content url="Slide44.swf" id="335"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="5" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="4970" isStartRelative="false" duration="666"/>
+				<click startTime="4980" isStartRelative="false" duration="666"/>
+				<click startTime="4990" isStartRelative="false" duration="666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios duration="5000"/>
+			<playbackActions></playbackActions>
+			<slideTitle>Indicate what information should be included in documentation when lethal force is used. (Mark all that Apply)</slideTitle>
+			<notes isHTML="true"></notes>
+			<slideThumbnail url="thumb.swf" frame="45"/>
+		</slide>
+		<slide id="353" showInTOC="false" inSequence="" frameRate="30" totalFrames="69" swfConvertorEngine="Nova" slideDuration="6.988" advance="never" blockMovement="true" type="quiz" quiz="10010" group="10208">
+			<questions>
+				<question index="10366" weight="10" showCorrectFeedback="true" showIncorrectFeedback="true" isMandatory="0" scoreType="scored" shuffleAnswers="false"/>
+			</questions>
+			<audioFeedbacks></audioFeedbacks>
+			<content url="Slide45.swf" id="353"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="5" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="4970" isStartRelative="false" duration="666"/>
+				<click startTime="4980" isStartRelative="false" duration="666"/>
+				<click startTime="4990" isStartRelative="false" duration="666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios duration="5000"/>
+			<playbackActions></playbackActions>
+			<slideTitle>Your scheduled to perform duties on an armed post. You've been arrested for aggravated assault. The incident must be reported within 24 hours. Under policy, who's responsibility is it to report the incident to the appointing authority or designee.?</slideTitle>
+			<notes isHTML="true"></notes>
+			<slideThumbnail url="thumb.swf" frame="46"/>
+		</slide>
+		<slide id="350" showInTOC="" inSequence="" frameRate="30" totalFrames="82" swfConvertorEngine="Nova" slideDuration="11.3" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide46.swf" id="350"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="4" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="5000" isStartRelative="false" duration="534"/>
+				<click startTime="7000" isStartRelative="false" duration="666"/>
+				<click startTime="7600" isStartRelative="false" duration="534"/>
+				<click startTime="8900" isStartRelative="false" duration="666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="47" duration=" 10730">
+				<media url="a24x47x1.mp3" startMsecs="0" duration="9140" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Weapons and Specs</slideTitle>
+			<notes isHTML="true"></notes>
+			<slideThumbnail url="thumb.swf" frame="47"/>
+		</slide>
+		<slide id="295" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="8.69" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide47.swf" id="295"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="48" duration=" 8690">
+				<media url="a24x48x3.mp3" startMsecs="410" duration="8280" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>870 Shotgun</slideTitle>
+			<notes isHTML="true">Safety&lt;br&gt;Trigger&lt;br&gt;Muzzle&lt;br&gt;Ejection Port&lt;br&gt;Loading Port&lt;br&gt;&lt;br&gt;Barrel&lt;br&gt;Receiver&lt;br&gt;Stock&lt;br&gt;Magazine&lt;br&gt;&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="48"/>
+		</slide>
+		<slide id="317" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="5.58" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide48.swf" id="317"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="6" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="49" duration=" 5580">
+				<media url="a24x49x1.mp3" startMsecs="0" duration="4560" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>870 specifications</slideTitle>
+			<notes isHTML="true">all  iron sights&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="49"/>
+		</slide>
+		<slide id="309" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="28" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide49.swf" id="309"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="50" duration=" 28000">
+				<media url="a24x50x1.mp3" startMsecs="0" duration="27120" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Safety Mechanism 870</slideTitle>
+			<notes isHTML="true"></notes>
+			<slideThumbnail url="thumb.swf" frame="50"/>
+		</slide>
+		<slide id="310" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="51.45" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide50.swf" id="310"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="4" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="51" duration=" 51450">
+				<media url="a24x51x4.mp3" startMsecs="1430" duration="48030" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Shotgun Shell</slideTitle>
+			<notes isHTML="true"></notes>
+			<slideThumbnail url="thumb.swf" frame="51"/>
+		</slide>
+		<slide id="312" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="15.45" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide51.swf" id="312"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="4" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="52" duration=" 15450">
+				<media url="a24x52x3.mp3" startMsecs="1590" duration="13860" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle></slideTitle>
+			<notes isHTML="true"></notes>
+			<slideThumbnail url="thumb.swf" frame="52"/>
+		</slide>
+		<slide id="284" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="10.73" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide52.swf" id="284"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="4" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="53" duration=" 10730">
+				<media url="a24x53x1.mp3" startMsecs="0" duration="10730" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Nomenclature AR15</slideTitle>
+			<notes isHTML="true">&lt;br&gt;</notes>
+			<slideThumbnail url="thumb.swf" frame="53"/>
+		</slide>
+		<slide id="285" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="5.62" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide53.swf" id="285"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="4" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="54" duration=" 5620">
+				<media url="a24x54x1.mp3" startMsecs="0" duration="5620" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>AR15 Bushmaster</slideTitle>
+			<notes isHTML="true"></notes>
+			<slideThumbnail url="thumb.swf" frame="54"/>
+		</slide>
+		<slide id="313" showInTOC="" inSequence="" frameRate="30" totalFrames="1" swfConvertorEngine="Nova" slideDuration="10.71" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide54.swf" id="313"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="4" frameNum="0"/>
+			<clickAnimations></clickAnimations>
+			<flvContents/>
+			<audios id="55" duration=" 10710">
+				<media url="a24x55x1.mp3" startMsecs="0" duration="10030" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>AR15 Ammunition</slideTitle>
+			<notes isHTML="true"></notes>
+			<slideThumbnail url="thumb.swf" frame="55"/>
+		</slide>
+		<slide id="347" showInTOC="" inSequence="" frameRate="30" totalFrames="74" swfConvertorEngine="Nova" slideDuration="29.32" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide55.swf" id="347"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="8290" isStartRelative="false" duration="534"/>
+				<click startTime="11390" isStartRelative="false" duration="534"/>
+				<click startTime="18890" isStartRelative="false" duration="534"/>
+				<click startTime="23290" isStartRelative="false" duration="534"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="56" duration=" 29320">
+				<media url="a24x56x2.mp3" startMsecs="320" duration="29000" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Firearms Safety</slideTitle>
+			<notes isHTML="true"></notes>
+			<slideThumbnail url="thumb.swf" frame="56"/>
+		</slide>
+		<slide id="348" showInTOC="" inSequence="" frameRate="30" totalFrames="74" swfConvertorEngine="Nova" slideDuration="22.56" advance="auto" blockMovement="false" type="normal">
+			<content url="Slide56.swf" id="348"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="3" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="3080" isStartRelative="false" duration="534"/>
+				<click startTime="13380" isStartRelative="false" duration="534"/>
+				<click startTime="15380" isStartRelative="false" duration="534"/>
+				<click startTime="17380" isStartRelative="false" duration="534"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios id="57" duration=" 22560">
+				<media url="a24x57x1.mp3" startMsecs="0" duration="290" startAtMSecs="0"/>
+				<media url="a24x57x2.mp3" startMsecs="290" duration="22270" startAtMSecs="0"/>
+			</audios>
+			<playbackActions></playbackActions>
+			<slideTitle>Firearm Safety</slideTitle>
+			<notes isHTML="true"></notes>
+			<slideThumbnail url="thumb.swf" frame="57"/>
+		</slide>
+		<slide id="336" showInTOC="false" inSequence="" frameRate="30" totalFrames="69" swfConvertorEngine="Nova" slideDuration="6.988" advance="never" blockMovement="true" type="quiz" quiz="10010" group="10280">
+			<questions>
+				<question index="10286" weight="10" showCorrectFeedback="true" showIncorrectFeedback="true" isMandatory="0" scoreType="scored" shuffleAnswers="false"/>
+			</questions>
+			<audioFeedbacks></audioFeedbacks>
+			<content url="Slide57.swf" id="336"/>
+			<backdrop displayBgSp="true"/>
+			<master id="2" frameNum="0"/>
+			<layout id="5" frameNum="0"/>
+			<clickAnimations>
+				<click startTime="4970" isStartRelative="false" duration="666"/>
+				<click startTime="4980" isStartRelative="false" duration="666"/>
+				<click startTime="4990" isStartRelative="false" duration="666"/>
+			</clickAnimations>
+			<flvContents/>
+			<audios duration="5000"/>
+			<playbackActions></playbackActions>
+			<slideTitle>During a classroom discussion of a facility lead instructor picks up a students firearm and openly waves it around the classroom, eventually centering the crosshairs on a student siting in the back row. What firearms safety rule is the instructor violating?</slideTitle>
+			<notes isHTML="true"></notes>
+			<slideThumbnail url="thumb.swf" frame="58"/>
+		</slide>
+	</slides>
+	<quizzes>
+		<reportingOptions isTracked="true" LMSType="BREEZE" AuthorwareDelimeter="," trackingLevel="score" completionValueToSend="default" completionTrigger="breeze" trackingURLEncodeVersionAndSession="true" trackingCharsToNotUrlEncode="" trackingSendInterval="1" completionSlideViewPercentage="100" trackingSendResumeData="true" sendScoreAsPercent="false"></reportingOptions>
+		<quizSettings showQuestionList="true" showScores="true" showPassScore="false" showCurrentScore="false" showQuestionMarks="false" showAttempts="true" showQuizAttempts="false" showQuestionAttempts="false" showQuestionCorrectFeedback="true" showQuestionIncorrectFeedback="true" showQuizNavigationWarning="true"></quizSettings>
+		<quiz quizID="10010" title="Quiz" numQuizAttemptsAllowed="1" minScore="0" passingScore="80" percent="true" passingGradeAction="url" passingGradeActionArg1="/Ed/AdobePresenterReportScore.asp?score=p" passingGradeActionArg2="0" failingGradeAction="url" failingGradeActionArg1="/Ed/AdobePresenterReportScore.asp?score=f" failingGradeActionArg2="0" questionAdvance="optional" quizAdvance="optional" showProgress="minimal" allowBackwardMovementInQuiz="false" allowReviewMode="false" passedScoreFeedback="Congrats!  You passed the Knowledge Checks and Received Training Credit!" failedScoreFeedback="You need to score 80% or higher on the knowledge checks to recieve credit for this course. " shuffleQuestions="0">
+			<questiongroups>
+				<questiongroup groupID="10015" groupName="Constitution and Supreme Court" shuffleQuestions="0" subsetSize="3" defaultMarks="10">
+					<branches>
+						<branch entryPct="0" exitPct="49" actionType="nextSlide" actionData="" actionUri="" actionPopupWindow="currentWindow"/>
+						<branch entryPct="50" exitPct="100" actionType="nextSlide" actionData="" actionUri="" actionPopupWindow="currentWindow"/>
+					</branches>
+				</questiongroup>
+				<questiongroup groupID="10076" groupName="MN Statutes involving lethal force" shuffleQuestions="0" subsetSize="3" defaultMarks="10">
+					<branches>
+						<branch entryPct="0" exitPct="49" actionType="nextSlide" actionData="" actionUri="" actionPopupWindow="currentWindow"/>
+						<branch entryPct="50" exitPct="100" actionType="nextSlide" actionData="" actionUri="" actionPopupWindow="currentWindow"/>
+					</branches>
+				</questiongroup>
+				<questiongroup groupID="10157" groupName="DOC Policies" shuffleQuestions="1" subsetSize="3" defaultMarks="10">
+					<branches>
+						<branch entryPct="0" exitPct="49" actionType="nextSlide" actionData="" actionUri="" actionPopupWindow="currentWindow"/>
+						<branch entryPct="50" exitPct="100" actionType="nextSlide" actionData="" actionUri="" actionPopupWindow="currentWindow"/>
+					</branches>
+				</questiongroup>
+				<questiongroup groupID="10208" groupName="DOC Force Continuum" shuffleQuestions="1" subsetSize="4" defaultMarks="10">
+					<branches>
+						<branch entryPct="0" exitPct="49" actionType="nextSlide" actionData="" actionUri="" actionPopupWindow="currentWindow"/>
+						<branch entryPct="50" exitPct="100" actionType="nextSlide" actionData="" actionUri="" actionPopupWindow="currentWindow"/>
+					</branches>
+				</questiongroup>
+				<questiongroup groupID="10280" groupName="Firearm Safety Guidelines" shuffleQuestions="1" subsetSize="-1" defaultMarks="10">
+					<branches>
+						<branch entryPct="0" exitPct="49" actionType="nextSlide" actionData="" actionUri="" actionPopupWindow="currentWindow"/>
+						<branch entryPct="50" exitPct="100" actionType="nextSlide" actionData="" actionUri="" actionPopupWindow="currentWindow"/>
+					</branches>
+				</questiongroup>
+			</questiongroups>
+		</quiz>
+	</quizzes>
+	<attachments></attachments>
+</presentation>

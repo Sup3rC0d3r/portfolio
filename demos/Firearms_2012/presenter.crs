@@ -1,0 +1,27 @@
+
+; ----------------------------------------
+;
+; AICC Course Interchange File.
+;
+;
+; ----------------------------------------
+
+[Course]
+Course_ID=modV9firearmsprecourseI
+Course_Title=modV9firearmsprecourseI
+Level=3
+Course_Creator=Breeze Presenter
+Course_System=Breeze Presenter
+Total_AUs=1
+Total_Blocks=0
+Total_Objectives=0
+Total_Complex_Obj=0
+Max_Fields_CST=1
+Max_Fields_ORT=0
+Version=2.0
+
+[Course_Behavior]
+Max_Normal=99
+
+[Course_Description]
+This assessment is required prior to being scheduled for the in-class firearms training course, written assessment and live fire weapons qualification. This assessment will gauge your knowledge on when you can/cannot use deadly force pursuant to Minnesota Statutes and DOC Policy. It also covers weapons nomenclature, use of force continuum, and firearms safety.
