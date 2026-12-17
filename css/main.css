@@ -683,8 +683,8 @@ header img#logo { width:4.6em; }
   .comms-grid > .col.span-all.span-two > .button { margin-top:auto; align-self:stretch; }
 }
 
-/* Connect With Me menu button: green with white text; white with blue text and border on hover (all widths) */
-#menu li.connect, nav #menu li.connect { background:#65b7a7 !important; box-shadow:none !important; }
-#menu li.connect a, #menu li.connect a:visited { color:#fff !important; font-weight:400 !important; background:transparent !important; box-shadow:none !important; }
-#menu li.connect:hover, #menu li.connect:focus-within { background:#fff !important; box-shadow:inset 0 0 0 3px #396890 !important; }
-#menu li.connect:hover a, #menu li.connect a:focus-visible { color:#396890 !important; }
+/* Connect With Me menu button: white with blue text and border; green with white text on hover (all widths) */
+#menu li.connect, nav #menu li.connect { background:#fff !important; box-shadow:inset 0 0 0 3px #396890 !important; }
+#menu li.connect a, #menu li.connect a:visited { color:#396890 !important; font-weight:400 !important; background:transparent !important; box-shadow:none !important; }
+#menu li.connect:hover, #menu li.connect:focus-within { background:#65b7a7 !important; box-shadow:none !important; }
+#menu li.connect:hover a, #menu li.connect a:focus-visible { color:#fff !important; }
