@@ -17,8 +17,9 @@
       .stat b .sfx { font: inherit !important; line-height: inherit !important; color: #ffa800; }
       .stat::after { content: ""; position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: #ffa800; transform: scaleX(0); transform-origin: left; transition: transform 1.8s cubic-bezier(.2,.7,.2,1); }
       .stat.counted::after { transform: scaleX(1); }
-      .stat.counted b { animation: statPop .45s ease-out 1.75s; }
-      @keyframes statPop { 50% { transform: scale(1.08); } }
+      .stat b { transform-origin: left center; }
+      .stat.counted b { animation: statPop .5s cubic-bezier(.3,1.6,.5,1) 1.45s; }
+      @keyframes statPop { 45% { transform: scale(1.18); } }
       @media (prefers-reduced-motion: reduce) { .stat, .stat::after { transition: none; } .stat.counted b { animation: none; } }
       .feature { background: #fff; padding: 1.5em 2em 2em; }
 
@@ -699,9 +700,10 @@
       stats.forEach(function (el) { render(el, +el.getAttribute('data-count')); });
       if (!('IntersectionObserver' in window)) { stats.forEach(function (el) { el.parentNode.classList.add('counted'); }); return; }
       var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); var i = [].indexOf.call(stats, e.target); setTimeout(function () { run(e.target); }, i * 150); } });
+        es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); e.target.querySelectorAll('b[data-count]').forEach(run); } });
       }, { threshold: .5 });
-      stats.forEach(function (el) { render(el, 0); io.observe(el); });
+      stats.forEach(function (el) { render(el, 0); });
+      document.querySelectorAll('.stats').forEach(function (row) { io.observe(row); });
     })();
     </script>
 </body>
