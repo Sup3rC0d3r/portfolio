@@ -57,6 +57,15 @@
       .yt-lite:hover .yt-play, .yt-lite:focus-visible .yt-play { background:#65b7a7; }
       .lightbox-back { display:none; position:absolute; top:12px; left:16px; height:44px; padding:0 16px; border:0; border-radius:22px; background:#fff; color:#1f3a52; font:inherit; font-weight:700; cursor:pointer; }
       .lightbox.has-grid:not(.grid) .lightbox-back { display:block; }
+      .lightbox-nav { display:none; position:absolute; top:50%; transform:translateY(-50%); width:56px; height:56px; border:0; border-radius:50%; background:#fff; color:#1f3a52; font-size:40px; line-height:52px; cursor:pointer; padding:0; box-shadow:0 4px 14px rgba(0,0,0,.4); z-index:2; }
+      .lightbox.has-grid:not(.grid) .lightbox-nav { display:block; }
+      .lightbox-nav:hover, .lightbox-nav:focus-visible { background:#65b7a7; color:#fff; }
+      .lightbox-nav.prev { left:16px; } .lightbox-nav.next { right:16px; }
+      .lightbox.has-grid:not(.grid) figure.single img { max-width:calc(100vw - 180px); border:0; background:none; }
+      .lightbox.has-grid { background:#121b26; }
+      figure.single { position:relative; display:inline-block; }
+      .figure-close { position:absolute; top:10px; right:10px; width:40px; height:40px; border:0; border-radius:50%; background:rgba(18,27,38,.75); color:#fff; font-size:26px; line-height:38px; cursor:pointer; padding:0; z-index:2; }
+      .figure-close:hover, .figure-close:focus-visible { background:#65b7a7; }
       @media (max-width:800px){ .merch-grid ul { grid-template-columns:repeat(2,1fr); } .merch-grid li.wide { grid-row:span 1; } .merch-grid li:nth-child(6), .merch-grid li:nth-child(7) { grid-column:auto; } }
       .lightbox-close { position: absolute; top: 12px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #1d2430; font-size: 26px; line-height: 44px; cursor: pointer; padding: 0; }
     </style>
@@ -299,7 +308,9 @@
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
       <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
       <button type="button" class="lightbox-back">&#8249; Back to all</button>
-      <figure class="single"><img src="" alt=""><figcaption></figcaption></figure>
+      <button type="button" class="lightbox-nav prev" aria-label="Previous image">&#8249;</button>
+      <figure class="single"><button type="button" class="figure-close" aria-label="Close image">&times;</button><img src="" alt=""><figcaption></figcaption></figure>
+      <button type="button" class="lightbox-nav next" aria-label="Next image">&#8250;</button>
       <div class="merch-grid"><h2>BCAT 16: logo and merch</h2>
         <div class="merch-compare no-old">
           <figure class="old"><img src="images/comms/bcat-old-logo.png" alt="The old BCAT logo, before the rebrand" onload="this.closest('.merch-compare').classList.remove('no-old')"><figcaption>Before</figcaption></figure>
@@ -324,27 +335,36 @@
           { src: 'images/comms/bcat-sticker.jpg', alt: 'Orange die-cut sticker with the BCAT 16 logo', title: 'Sticker' }
         ]
       };
-      var lastFocus = null, gridFocus = null;
+      var lastFocus = null, gridFocus = null, items = null, idx = 0, buttons = [];
+      var prevBtn = box.querySelector('.lightbox-nav.prev'), nextBtn = box.querySelector('.lightbox-nav.next');
       function openBox() { lastFocus = document.activeElement; box.classList.add('open'); document.body.style.overflow = 'hidden'; }
       function single(it) {
-        img.src = it.src; img.alt = it.alt; cap.textContent = it.title;
+        img.src = it.src; img.alt = it.alt;
+        cap.textContent = it.title + (items && box.classList.contains('has-grid') ? '  (' + (idx + 1) + ' of ' + items.length + ')' : '');
         box.classList.remove('grid');
       }
-      function openGrid(items) {
-        list.innerHTML = '';
-        items.forEach(function (it) {
+      function step(d) { if (!items) return; idx = (idx + d + items.length) % items.length; gridFocus = buttons[idx]; single(items[idx]); }
+      function toGrid() { box.classList.add('grid'); img.src = ''; if (gridFocus) gridFocus.focus(); }
+      function inSingleFromGrid() { return box.classList.contains('has-grid') && !box.classList.contains('grid'); }
+      function openGrid(set) {
+        items = set; buttons = []; list.innerHTML = '';
+        set.forEach(function (it, i) {
           var li = document.createElement('li'); if (it.wide) li.className = 'wide'; var b = document.createElement('button'), im = document.createElement('img'), sp = document.createElement('span');
           b.type = 'button'; im.src = it.src; im.alt = it.alt; sp.textContent = it.title;
           b.appendChild(im); b.appendChild(sp); li.appendChild(b); list.appendChild(li);
-          b.addEventListener('click', function (e) { e.stopPropagation(); gridFocus = b; single(it); backBtn.focus(); });
+          buttons.push(b);
+          b.addEventListener('click', function (e) { e.stopPropagation(); gridFocus = b; idx = i; single(it); closeBtn.focus(); });
         });
         box.classList.add('grid', 'has-grid'); openBox(); closeBtn.focus();
       }
       function close() {
-        box.classList.remove('open', 'grid', 'has-grid'); img.src = ''; document.body.style.overflow = '';
+        box.classList.remove('open', 'grid', 'has-grid'); img.src = ''; document.body.style.overflow = ''; items = null;
         if (lastFocus) lastFocus.focus();
       }
-      backBtn.addEventListener('click', function (e) { e.stopPropagation(); box.classList.add('grid'); img.src = ''; if (gridFocus) gridFocus.focus(); });
+      backBtn.addEventListener('click', function (e) { e.stopPropagation(); toGrid(); });
+      box.querySelector('.figure-close').addEventListener('click', function (e) { e.stopPropagation(); if (inSingleFromGrid()) toGrid(); else close(); });
+      prevBtn.addEventListener('click', function (e) { e.stopPropagation(); step(-1); });
+      nextBtn.addEventListener('click', function (e) { e.stopPropagation(); step(1); });
       document.querySelectorAll('#communications a[href$=".png"], #communications a[href$=".jpg"]').forEach(function (a) {
         a.addEventListener('click', function (e) {
           e.preventDefault();
@@ -353,12 +373,19 @@
           var card = a.closest('.col');
           var h = card ? card.querySelector('h2') : null;
           var thumb = card ? card.querySelector('img') : null;
-          single({ src: a.getAttribute('href'), alt: thumb ? thumb.alt : '', title: h ? h.textContent : '' });
+          items = null; single({ src: a.getAttribute('href'), alt: thumb ? thumb.alt : '', title: h ? h.textContent : '' });
           openBox(); closeBtn.focus();
         });
       });
-      box.addEventListener('click', function (e) { if (e.target === box || e.target === closeBtn) close(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
+      box.addEventListener('click', function (e) {
+        if (e.target === box || e.target === closeBtn) { if (inSingleFromGrid()) toGrid(); else close(); }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!box.classList.contains('open')) return;
+        if (e.key === 'Escape') { if (inSingleFromGrid()) toGrid(); else close(); }
+        else if (inSingleFromGrid() && e.key === 'ArrowRight') step(1);
+        else if (inSingleFromGrid() && e.key === 'ArrowLeft') step(-1);
+      });
     })();
     </script>
 
