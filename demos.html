@@ -39,7 +39,14 @@
       .merch-compare.no-old .old, .merch-compare.no-old .arrow { display:none; }
       .merch-grid ul { list-style:none; margin:0; padding:10px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
       .merch-grid li.wide { grid-column:span 2; grid-row:span 2; }
-      .merch-grid li:nth-child(6) { grid-column:2; } .merch-grid li:nth-child(7) { grid-column:3; }
+      .merch-grid[data-g="bcat"] li:nth-child(6) { grid-column:2; } .merch-grid[data-g="bcat"] li:nth-child(7) { grid-column:3; }
+      .merch-grid[data-g="instagram"] .merch-compare { display:none; }
+      .lightbox figcaption .cap-link { display:inline-block; margin-left:.6em; color:#ffa800; font-weight:700; text-decoration:underline; }
+      .merch-grid[data-g="instagram"] ul { display:flex; flex-wrap:wrap; justify-content:center; }
+      .merch-grid[data-g="instagram"] li { flex:0 0 calc(25% - 11px); }
+      .merch-grid[data-g="instagram"] button img { aspect-ratio:1/1; }
+      @media (max-width:800px){ .merch-grid[data-g="instagram"] li { flex-basis:calc(50% - 7px); } }
+
       .merch-grid button { display:block; width:100%; height:100%; padding:0; border:0; background:none; cursor:zoom-in; text-align:left; font:inherit; color:#fff; position:relative; }
       .merch-grid button img { display:block; width:100%; height:100%; aspect-ratio:4/3; object-fit:cover; border:0; background:none; box-sizing:border-box; max-height:none; box-shadow:0 6px 18px rgba(0,0,0,.4); transition:transform .15s; }
       .merch-grid button:hover img, .merch-grid button:focus-visible img { transform:scale(1.02); outline:4px solid #65b7a7; }
@@ -66,7 +73,7 @@
       figure.single { position:relative; display:inline-block; }
       .figure-close { position:absolute; top:10px; right:10px; width:40px; height:40px; border:0; border-radius:50%; background:rgba(18,27,38,.75); color:#fff; font-size:26px; line-height:38px; cursor:pointer; padding:0; z-index:2; }
       .figure-close:hover, .figure-close:focus-visible { background:#65b7a7; }
-      @media (max-width:800px){ .merch-grid ul { grid-template-columns:repeat(2,1fr); } .merch-grid li.wide { grid-row:span 1; } .merch-grid li:nth-child(6), .merch-grid li:nth-child(7) { grid-column:auto; } }
+      @media (max-width:800px){ .merch-grid ul { grid-template-columns:repeat(2,1fr); } .merch-grid li.wide { grid-row:span 1; } .merch-grid[data-g="bcat"] li:nth-child(6), .merch-grid[data-g="bcat"] li:nth-child(7) { grid-column:auto; } }
       .lightbox-close { position: absolute; top: 12px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #1d2430; font-size: 26px; line-height: 44px; cursor: pointer; padding: 0; }
     </style>
   </head>
@@ -207,7 +214,7 @@
           <button type="button" id="pickerBtn" class="picker-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="pickerList"><span id="pickerLabel">all my work</span><span class="picker-caret" aria-hidden="true"></span></button>
           <ul id="pickerList" class="picker-list" role="listbox" tabindex="-1" aria-label="Choose which type of work to show" hidden>
             <li role="option" data-show="all" aria-selected="true"><b>all my work</b><small>All of my communication and design work</small><span class="picker-count" data-for="all"></span></li>
-            <li role="option" data-show="graphics" aria-selected="false"><b>graphics</b><small>Logos, lawn signs, and stickers</small><span class="picker-count" data-for="graphics"></span></li>
+            <li role="option" data-show="graphics" aria-selected="false"><b>graphics</b><small>Logos, lawn signs, stickers, and social posts</small><span class="picker-count" data-for="graphics"></span></li>
             <li role="option" data-show="video" aria-selected="false"><b>video</b><small>Campaign video and story-driven mini-docs</small><span class="picker-count" data-for="video"></span></li>
             <li role="option" data-show="copy" aria-selected="false"><b>copy</b><small>Press releases and media relations</small><span class="picker-count" data-for="copy"></span></li>
           </ul>
@@ -228,6 +235,13 @@
         <h2>Campaign Sticker &amp; Website | Unapologetically Northside</h2>
                 <p class="demo">The round sticker carried the "Unapologetically Northside" message, a reminder to vote on November 2nd, and a QR code to the campaign website. I led the site's Wix redesign into a modern, mobile-friendly page. Every scan landed somewhere that worked on a phone. I also advised the campaign on messaging and on Facebook and Instagram strategy.</p>
                 <a class="button demo" href="images/comms/kristel-sticker.png"> View design </a>
+      </div>
+
+      <div class="col span_1_of_3" data-type="graphics">
+        <a href="images/comms/ig-1.jpg" data-gallery="instagram"><img src="images/comms/card-instagram.jpg" alt="Six Instagram posts from the Northsiders for Kristel campaign" class="poster"></a>
+        <h2>Instagram Posts | Northsiders for Kristel</h2>
+                <p class="demo">I shaped the campaign's Instagram strategy. The feed mixed donation asks, event invites, volunteer thank-yous, and press. Every post wore the same red and gold, so each one read as Kristel at a glance. QR codes sent people straight to donate or request a yard sign.</p>
+                <a class="button demo" href="images/comms/ig-1.jpg" data-gallery="instagram"> See the posts </a>
       </div>
 
       <div class="col span_1_of_3 video-card" data-type="video">
@@ -311,7 +325,7 @@
       <button type="button" class="lightbox-nav prev" aria-label="Previous image">&#8249;</button>
       <figure class="single"><button type="button" class="figure-close" aria-label="Close image">&times;</button><img src="" alt=""><figcaption></figcaption></figure>
       <button type="button" class="lightbox-nav next" aria-label="Next image">&#8250;</button>
-      <div class="merch-grid"><h2>BCAT 16: logo and merch</h2>
+      <div class="merch-grid"><h2 class="grid-title">BCAT 16: logo and merch</h2>
         <div class="merch-compare no-old">
           <figure class="old"><img data-src="images/comms/bcat-old-logo.png" alt="The old BCAT logo, before the rebrand" onload="this.closest('.merch-compare').classList.remove('no-old')"><figcaption>Before</figcaption></figure>
           <span class="arrow" aria-hidden="true">&#8594;</span>
@@ -334,19 +348,32 @@
           { src: 'images/comms/bcat-pin.jpg', alt: 'Blue button pin with the BCAT 16 logo', title: 'Button pin' },
           { src: 'images/comms/bcat-sticker.jpg', alt: 'Orange die-cut sticker with the BCAT 16 logo', title: 'Sticker' }
         ]
+     ,
+        instagram: [
+          { src: 'images/comms/ig-1.jpg', alt: 'Northsiders for Kristel post: Kick in $5, with a QR code to donate', title: 'Kick in $5' },
+          { src: 'images/comms/ig-2.jpg', alt: 'Volunteers with a Vote Kristel Porter Ward 5 City Council sign', title: 'Volunteers' },
+          { src: 'images/comms/ig-3.jpg', alt: 'Event invite: meet Kristel Porter, Thursday, October 14th at Utepils Brewing', title: 'Meet Kristel invite' },
+          { src: 'images/comms/ig-4.jpg', alt: 'Kristel Porter in a campaign T-shirt beside a lawn sign, with a child', title: 'On the trail' },
+          { src: 'images/comms/ig-5.jpg', alt: 'Supporters holding Kristel Porter signs overhead, seen from below', title: 'Sign crew' },
+          { src: 'images/comms/ig-6.jpg', alt: 'Star Tribune endorsement headline naming Kristel Porter for the Fifth Ward', title: 'Star Tribune endorsement', link: 'https://www.startribune.com/for-needed-change-on-the-north-side-latrisha-vetaw-in-fourth-ward-and-kristel-porter-in-fifth/600105986', linkText: 'Read the Star Tribune article' },
+          { src: 'images/comms/ig-7.jpg', alt: 'Thank-you post for doorknockers, with a QR code to request a yard sign', title: 'Doorknocker thank-you' }
+        ]
       };
+      var titles = { bcat: 'BCAT 16: logo and merch', instagram: 'Northsiders for Kristel: Instagram posts' }, gridTitle = grid.querySelector('.grid-title');
       var lastFocus = null, gridFocus = null, items = null, idx = 0, buttons = [];
       var prevBtn = box.querySelector('.lightbox-nav.prev'), nextBtn = box.querySelector('.lightbox-nav.next');
       function openBox() { lastFocus = document.activeElement; box.classList.add('open'); document.body.style.overflow = 'hidden'; }
       function single(it) {
         img.src = it.src; img.alt = it.alt;
         cap.textContent = it.title + (items && box.classList.contains('has-grid') ? '  (' + (idx + 1) + ' of ' + items.length + ')' : '');
+        if (it.link) { var la = document.createElement('a'); la.href = it.link; la.target = '_blank'; la.rel = 'noopener'; la.className = 'cap-link'; la.textContent = it.linkText || 'Read more'; la.addEventListener('click', function (e) { e.stopPropagation(); }); cap.appendChild(document.createTextNode(' ')); cap.appendChild(la); }
         box.classList.remove('grid');
       }
       function step(d) { if (!items) return; idx = (idx + d + items.length) % items.length; gridFocus = buttons[idx]; single(items[idx]); }
       function toGrid() { box.classList.add('grid'); img.src = ''; if (gridFocus) gridFocus.focus(); }
       function inSingleFromGrid() { return box.classList.contains('has-grid') && !box.classList.contains('grid'); }
-      function openGrid(set) {
+      function openGrid(set, key) {
+        grid.setAttribute('data-g', key || ''); if (titles[key]) gridTitle.textContent = titles[key];
         items = set; buttons = []; list.innerHTML = '';
         set.forEach(function (it, i) {
           var li = document.createElement('li'); if (it.wide) li.className = 'wide'; var b = document.createElement('button'), im = document.createElement('img'), sp = document.createElement('span');
@@ -369,7 +396,7 @@
         a.addEventListener('click', function (e) {
           e.preventDefault();
           var g = a.getAttribute('data-gallery');
-          if (g && galleries[g]) { openGrid(galleries[g]); return; }
+          if (g && galleries[g]) { openGrid(galleries[g], g); return; }
           var card = a.closest('.col');
           var h = card ? card.querySelector('h2') : null;
           var thumb = card ? card.querySelector('img') : null;
