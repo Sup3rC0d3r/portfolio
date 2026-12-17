@@ -36,9 +36,9 @@
         background-image:radial-gradient(rgba(120,100,60,.08) 1px, transparent 1px), linear-gradient(135deg, rgba(255,255,255,.35), rgba(160,140,90,.10)); background-size:4px 4px, 100% 100%;
         clip-path:polygon(0 1.2%,3% 0,7% 1%,12% .2%,18% 1.1%,24% 0,31% .8%,38% .1%,45% 1%,52% 0,60% .9%,67% .2%,74% 1.1%,81% .1%,88% .9%,94% 0,100% .8%,99.4% 10%,100% 22%,99.3% 35%,100% 48%,99.5% 61%,100% 74%,99.3% 87%,100% 99%,95% 100%,89% 99.1%,82% 100%,75% 99.2%,68% 100%,61% 99%,54% 99.9%,47% 99.1%,40% 100%,33% 99.2%,26% 100%,19% 99%,12% 99.9%,6% 99.2%,0 100%,.6% 88%,0 75%,.7% 62%,0 49%,.6% 36%,0 23%,.7% 11%); }
       .clipping p { max-width:none; }
-      #press .clipping p, #press .clipping span, #press .clipping b { font-family:'Libre Baskerville', Georgia, serif !important; }
-      #press .clipping .np-head { font-family:'Playfair Display', Georgia, serif !important; }
-      #press .clipping .np-kicker { font-family:'Oswald', sans-serif !important; }
+      .clipping p, .clipping span, .clipping b { font-family:'Libre Baskerville', Georgia, serif !important; }
+      .clipping .np-head { font-family:'Playfair Display', Georgia, serif !important; }
+      .clipping .np-kicker { font-family:'Oswald', sans-serif !important; }
       .clipping .np-kicker { font-family:'Oswald', sans-serif !important; text-transform:uppercase; letter-spacing:.14em; font-size:.8em; color:#7a1f1f; border-bottom:1px solid #22201b; padding-bottom:.3em; margin:0 0 .6em; }
       .clipping .np-head { font-family:'Playfair Display', Georgia, serif !important; font-weight:900; font-size:2.1em; line-height:1.08; margin:0 0 .35em; }
       .clipping .np-deck { font-style:italic; font-size:1.05em; color:#4a4436; margin:0 0 1em; padding-bottom:.9em; border-bottom:3px double #22201b; }
@@ -54,6 +54,9 @@
       .comms-grid > .col.span-all > :not(:first-child) { grid-column:2; }
       .comms-grid > .col.span-all > .button { align-self:end; }
       @media (max-width:800px){ .comms-grid > .col.span-all { display:block; } }
+      dialog.press-box { width:min(900px,94vw); overflow:auto; padding:14px 18px; }
+      dialog.press-box .clipping { margin:0 auto; transform:none; }
+      dialog.press-box .x { top:4px; right:4px; }
       .script-more { display:flex; justify-content:center; margin-top:1em; }
       .script-more .button { width:auto; padding-left:1.6em; padding-right:1.6em; }
       dialog.script-box { width:min(980px,94vw); max-height:92vh; padding:0; border:0; background:transparent; overflow:visible; }
@@ -307,17 +310,17 @@
       </div>
 
       <div class="col span_1_of_3" data-type="copy">
-        <a href="#press"><img src="images/comms/card-press.jpg" alt="Sunday Assembly MSP launch press release" class="poster"></a>
+        <a href="#press" data-open="pressBox"><img src="images/comms/card-press.jpg" alt="Sunday Assembly MSP launch press release" class="poster"></a>
         <h2>Press Release &amp; Media Relations | Sunday Assembly MSP</h2>
-                <p class="demo">I was media contact for the 2014 launch of Sunday Assembly Minneapolis–Saint Paul. It's a free, radically inclusive gathering with great songs, inspiring talks, and interesting readings. I wrote the press release and member emails. I wrote a Star Tribune article about the group and represented it in a public TV interview. The launch drew 150 people. Read a press release excerpt further down this page.</p>
-                <a class="button demo" href="#press"> Read excerpt </a>
+                <p class="demo">I was media contact for the 2014 launch of Sunday Assembly Minneapolis–Saint Paul. It's a free, radically inclusive gathering with great songs, inspiring talks, and interesting readings. I wrote the press release and member emails. I wrote a Star Tribune article about the group and represented it in a public TV interview. The launch drew 150 people. Open the card to read the release.</p>
+                <a class="button demo" href="#press" data-open="pressBox"> Read the release </a>
       </div>
 
       <div class="col span_1_of_3" data-type="copy">
-        <a href="#script"><img src="images/comms/card-script.jpg" alt="Video script: I am unapologetically Northside. Kristel Porter for Ward 5 City Council" class="poster"></a>
+        <a href="#script" data-open="scriptBox"><img src="images/comms/card-script.jpg" alt="Video script: I am unapologetically Northside. Kristel Porter for Ward 5 City Council" class="poster"></a>
         <h2>Video Script | "Unapologetically Northside"</h2>
                 <p class="demo">I wrote the script for Kristel Porter's campaign video. It opens with who she is and what she's survived, turns to what she's built, and ends with a promise to fight alongside her neighbors. Short sentences and repeated lines ("I'm someone who...") made it easy to say on camera and easy to remember.</p>
-                <a class="button demo" href="#script"> Read the script </a>
+                <a class="button demo" href="#script" data-open="scriptBox"> Read the full script </a>
       </div>
 
       <div class="col span_1_of_3" data-type="graphics">
@@ -344,40 +347,7 @@
     </div>
 
     <!-- Feature: press release -->
-    <div class="feature" id="press" data-type="copy">
-      <p class="kicker">Press release · September 2014</p>
-      <h2>Sunday Assembly Minneapolis–Saint Paul launches in the Twin Cities</h2>
-      <p>I wrote the launch press release and served as media contact. An excerpt:</p>
-      <div class="clipping">
-        <p class="np-kicker">Community</p>
-        <p class="np-head">Sunday Assembly Minneapolis&ndash;Saint Paul launches in the Twin Cities</p>
-        <p class="np-deck">A free, radically inclusive gathering with songs, talks, and readings joins a global launch on September 28</p>
-        <div class="np-cols">
-          <p class="np-lede"><span class="np-dateline">MINNEAPOLIS &mdash;</span> Sunday Assembly is launching in Minneapolis on September 28, joining hundreds of cities around the world as part of Sunday Assembly's Global Launch Party.</p>
-          <p>Each gathering includes great songs, inspiring talks, and interesting readings that, together, refresh the soul and nourish the mind. It's a lot like a TED Talk, but with a band that plays rockin' music and an emphasis on community and celebrating life.</p>
-          <p>“We're trying to create a coffeehouse-like atmosphere where everyone feels welcome and is able to be themselves,” said local organizer Erin Manthey.</p>
-          <p>The motto is “Live Better. Help Often. Wonder More.” Sunday Assembly is radically inclusive and free to attend, and everyone is welcome, no matter their background. It's a fun experience for the whole family, with a kids' corner for small children.</p>
-          <p class="np-box"><b>Global Launch</b> · Sunday, September 28, 2 p.m. · 900 Mount Curve Avenue, Minneapolis</p>
-        </div>
-        <p class="np-foot">Media contact: Matt McCrorey</p>
-      </div>
-      <p class="result">Result: 150 people came to the Twin Cities launch.</p>
-    </div>
 
-    <div class="feature" id="script" data-type="copy">
-      <p class="kicker">Video script · 2021</p>
-      <h2>"Unapologetically Northside": Kristel Porter for Ward 5 City Council</h2>
-      <p>I wrote this script for the campaign's introduction video. You can watch it in the Campaign Video card above. Two excerpts, and the full two-column AV script:</p>
-      <div class="paper tilt">
-        <span class="pg">1.</span>
-        <p class="cue">KRISTEL</p>
-        <p class="line">I&rsquo;ve lived in North Minneapolis my whole life. I&rsquo;m a Black and Indigenous woman. I am a single mother of three. I&rsquo;m someone who has worked multiple jobs in order to make ends meet. I&rsquo;m someone who has struggled to pay rent. I&rsquo;m someone who&rsquo;s experienced poverty and survived homelessness. But I&rsquo;ve never given up.</p>
-        <p class="cut" aria-hidden="true">* * *</p>
-        <p class="cue">KRISTEL</p>
-        <p class="line">Today, I run my own renewable energy nonprofit. I have two college degrees. I own my own home, and I&rsquo;m a high school soccer and gymnastics coach. I&rsquo;m an entrepreneur. I&rsquo;m a gardener. I&rsquo;m an environmentalist. I&rsquo;m a friend, and I am your neighbor. I am unapologetically Northside.</p>
-      </div>
-      <div class="script-more"><button type="button" class="button" id="openScript">Read the full AV script</button></div>
-    </div>
 
     </div>
 
@@ -409,6 +379,22 @@
 
         <!-- Lightbox for logos and designs -->
 
+    <dialog class="script-box press-box" id="pressBox" aria-label="Sunday Assembly launch press release">
+      <button type="button" class="x" aria-label="Close press release">&times;</button>
+      <div class="clipping">
+        <p class="np-kicker">Community</p>
+        <p class="np-head">Sunday Assembly Minneapolis&ndash;Saint Paul launches in the Twin Cities</p>
+        <p class="np-deck">A free, radically inclusive gathering with songs, talks, and readings joins a global launch on September 28</p>
+        <div class="np-cols">
+          <p class="np-lede"><span class="np-dateline">MINNEAPOLIS &mdash;</span> Sunday Assembly is launching in Minneapolis on September 28, joining hundreds of cities around the world as part of Sunday Assembly's Global Launch Party.</p>
+          <p>Each gathering includes great songs, inspiring talks, and interesting readings that, together, refresh the soul and nourish the mind. It's a lot like a TED Talk, but with a band that plays rockin' music and an emphasis on community and celebrating life.</p>
+          <p>“We're trying to create a coffeehouse-like atmosphere where everyone feels welcome and is able to be themselves,” said local organizer Erin Manthey.</p>
+          <p>The motto is “Live Better. Help Often. Wonder More.” Sunday Assembly is radically inclusive and free to attend, and everyone is welcome, no matter their background. It's a fun experience for the whole family, with a kids' corner for small children.</p>
+          <p class="np-box"><b>Global Launch</b> · Sunday, September 28, 2 p.m. · 900 Mount Curve Avenue, Minneapolis</p>
+        </div>
+        <p class="np-foot">Media contact: Matt McCrorey</p>
+      </div>
+    </dialog>
     <dialog class="script-box" id="scriptBox" aria-labelledby="scriptTitle">
       <button type="button" class="x" aria-label="Close script">&times;</button>
       <div class="paper">
@@ -433,12 +419,15 @@
     </dialog>
     <script>
     (function () {
-      var d = document.getElementById('scriptBox'), open = document.getElementById('openScript');
-      if (!d || !open) return;
-      open.addEventListener('click', function () { d.showModal(); document.body.style.overflow = 'hidden'; });
-      d.querySelector('.x').addEventListener('click', function () { d.close(); });
-      d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
-      d.addEventListener('close', function () { document.body.style.overflow = ''; open.focus(); });
+      var opener = null;
+      document.querySelectorAll('[data-open]').forEach(function (a) {
+        a.addEventListener('click', function (e) { var d = document.getElementById(a.getAttribute('data-open')); if (!d || !d.showModal) return; e.preventDefault(); opener = a; d.showModal(); document.body.style.overflow = 'hidden'; });
+      });
+      document.querySelectorAll('dialog.script-box').forEach(function (d) {
+        d.querySelector('.x').addEventListener('click', function () { d.close(); });
+        d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+        d.addEventListener('close', function () { document.body.style.overflow = ''; if (opener) opener.focus(); });
+      });
     })();
     </script>
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
