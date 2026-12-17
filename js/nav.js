@@ -53,3 +53,25 @@ $(function () {
   });
   $(window).on('hashchange', function () { $b.attr('aria-expanded', 'false'); $sm.removeClass('open'); $p.prop('hidden', true); });
 });
+
+// Fill gaps: in a 3-column card grid, stretch the last card so no row is left with empty space
+$(function () {
+  function fill() {
+    $('.comms-grid').each(function () {
+      var g = this;
+      $(g).children('.auto-span').removeClass('auto-span span-all span-two');
+      if (g.offsetParent === null) return;
+      var cols = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length;
+      if (cols !== 3) return;
+      var kids = $(g).children('.col').filter(function () { return this.offsetParent !== null; }).get();
+      var units = 0;
+      kids.forEach(function (k) { units += k.classList.contains('span-two') ? 2 : (k.classList.contains('span-all') ? 3 : 1); });
+      var r = units % 3, last = kids[kids.length - 1];
+      if (!r || !last || last.classList.contains('span-all') || last.classList.contains('video-card')) return;
+      $(last).addClass(r === 2 ? 'auto-span span-all span-two' : 'auto-span span-all');
+    });
+  }
+  setTimeout(fill, 50);
+  $(window).on('resize hashchange', function () { setTimeout(fill, 60); });
+  $(document).on('click', '.picker-list [role="option"]', function () { setTimeout(fill, 60); });
+});
