@@ -38,7 +38,7 @@ height: 500px;
 header {
 
     display: flex;
-    height: 3em;
+    min-height: 3em;
     margin: 1.5em 0 1.5em 1em;
     flex-wrap: nowrap;
     flex-direction: row;
@@ -351,7 +351,6 @@ form input, textarea {
 .footer-bottom { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5em 2em; padding-top:1em; font-size:.85em; color:#c9d6e2; }
 .footer-bottom p { margin:0; max-width:46em; }
 .footer-bottom a { color:#c9d6e2; }
-.footer-box { background-color:#ffa800; color:#fff; padding:.8em 1em; max-width:15em; text-align:center; }
 /* keep footer band the same width as the content, even where it sits outside #container */
 .section:has(> .footer) { width:min(1181px, 96.8%); margin:1.6% auto; }
 
@@ -410,3 +409,22 @@ p { margin:0 0 1em; }
 @media only screen and (max-width:650px) { .col.wide-card { display:flex; } }
 .work-group > h1.group-title { font-size:2.2em; margin:.7em 0 .5em 1.6%; }
 @media only screen and (max-width:650px) { .work-group > h1.group-title { font-size:1.75em; } }
+.checklist { margin:0 0 1em; padding-left:1.2em; max-width:70ch; }
+.checklist li { margin:0 0 .6em; line-height:1.6; }
+.col.feature-card { grid-template-rows:auto auto auto 1fr; }
+.col.feature-card > a:first-child { grid-row:1 / span 4; }
+.col.feature-card .kicker { margin-top:.6em; }
+/* popup lightbox (shared) */
+.lightbox { position:fixed; inset:0; background:rgba(20,24,30,.88); display:none; align-items:center; justify-content:center; z-index:1000; padding:4vh 4vw; cursor:zoom-out; }
+.lightbox.open { display:flex; }
+.lightbox figure { margin:0; text-align:center; }
+.lightbox figcaption { color:#fff; margin-top:.6em; }
+.lightbox video { display:block; width:min(1100px, 92vw); max-height:80vh; background:#000; border:8px solid #fff; box-shadow:0 8px 30px rgba(0,0,0,.5); cursor:default; }
+.lightbox-close { position:absolute; top:12px; right:16px; width:44px; height:44px; border:0; border-radius:50%; background:#fff; color:#1d2430; font-size:26px; line-height:44px; cursor:pointer; padding:0; }
+
+/* HEADER LINKEDIN BUTTON */
+.header-text { display:flex; flex-direction:column; align-items:flex-start; }
+.header-text #siteHeader { margin:0 0 .25em; }
+.linkedin-btn { display:inline-flex; align-items:center; gap:.45em; background:#0a66c2; color:#fff; font-family:'Nunito Sans', sans-serif; font-weight:700; font-size:.9rem; line-height:1; padding:.55em 1em; border-radius:4px; text-decoration:none; min-height:36px; box-sizing:border-box; }
+.linkedin-btn:hover, .linkedin-btn:focus-visible { background:#004182; color:#fff; }
+.linkedin-btn:focus-visible { outline:3px solid #ffa800; outline-offset:2px; }
