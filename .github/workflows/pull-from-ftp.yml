@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ftp-sync
+  group: ftp
   cancel-in-progress: false
 
 jobs:

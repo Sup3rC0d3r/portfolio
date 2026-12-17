@@ -1,0 +1,96 @@
+name: Deploy to wemakelearning.com
+
+# Every push to main uploads the files that push added or changed to the
+# live site over FTPS. It never deletes anything on the server, so
+# server-only files such as form_tools/global/config.php are left alone.
+# Run it by hand with "upload everything" to push the whole repo.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '.github/**'
+      - 'README.md'
+      - '.gitignore'
+  workflow_dispatch:
+    inputs:
+      upload_all:
+        description: 'Upload every file, not just the last push'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ftp
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_HOST: ftps12.us.cloudlogin.co
+      FTP_USER: sup3rc0d3r
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Work out which files to upload
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          UPLOAD_ALL: ${{ inputs.upload_all }}
+        run: |
+          if [ "$UPLOAD_ALL" = "true" ] || [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git ls-files > "$RUNNER_TEMP/changed.txt"
+          else
+            git diff --name-only --no-renames --diff-filter=ACMT "$BEFORE" "$AFTER" > "$RUNNER_TEMP/changed.txt"
+            deleted=$(git diff --name-only --no-renames --diff-filter=D "$BEFORE" "$AFTER")
+            if [ -n "$deleted" ]; then
+              echo "::notice::Deleted in git but left on the server (delete them in the file manager if you mean it): $(echo $deleted)"
+            fi
+          fi
+          # Repo-only files never go to the server.
+          grep -vE '^(\.github/|\.gitignore$|\.gitattributes$|README\.md$)' "$RUNNER_TEMP/changed.txt" > "$RUNNER_TEMP/upload.txt" || true
+          echo "Files to upload: $(wc -l < "$RUNNER_TEMP/upload.txt")"
+          cat "$RUNNER_TEMP/upload.txt"
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Upload over FTPS
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/upload.txt" ]; then
+            echo "Nothing to upload."
+            exit 0
+          fi
+          if [ -z "$FTP_PASSWORD" ]; then
+            echo "::error::Add a repository secret named FTP_PASSWORD first."
+            exit 1
+          fi
+          # If the FTP login lands above the site folder, upload into it.
+          base=""
+          if lftp -c "set ftp:ssl-force true; set ftp:ssl-protect-data true; open -u \"$FTP_USER\",\"$FTP_PASSWORD\" \"$FTP_HOST\"; cls -1 /www/wemakelearning.com/index.html" >/dev/null 2>&1; then
+            base="/www/wemakelearning.com"
+          fi
+          script="$RUNNER_TEMP/upload.lftp"
+          {
+            echo 'set ftp:ssl-force true'
+            echo 'set ftp:ssl-protect-data true'
+            echo 'set net:max-retries 3'
+            echo 'set net:timeout 30'
+            echo 'set cmd:fail-exit true'
+            while IFS= read -r f; do
+              dir=$(dirname "$f")
+              target="$base/$dir"
+              [ "$dir" = "." ] && target="${base:-/}"
+              echo "mkdir -p -f \"$target\""
+              echo "put -O \"$target\" \"$f\""
+            done < "$RUNNER_TEMP/upload.txt"
+          } > "$script"
+          lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" -e "source $script; quit"
+          echo "Uploaded $(wc -l < "$RUNNER_TEMP/upload.txt") file(s) to wemakelearning.com"
