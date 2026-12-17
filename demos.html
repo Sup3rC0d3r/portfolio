@@ -18,7 +18,7 @@
       /* Script on paper */
       .paper { position:relative; max-width:760px; margin:1.2em auto .6em; padding:2.6em 3em 2.4em; background:#fffdf6; color:#1c1c1c; font-family:'Courier Prime', 'Courier New', monospace; font-size:1.02em; line-height:1.55; box-shadow:0 1px 1px rgba(0,0,0,.08), 0 12px 28px rgba(31,58,82,.18); border:1px solid #e9e3d3; }
       .paper::before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(transparent 0 31px, rgba(57,104,144,.06) 31px 32px); pointer-events:none; }
-      .paper, .paper p, .paper td, .paper th, .paper span { font-family:'Courier Prime', 'Courier New', monospace !important; }
+      .paper, .paper p, .paper td, .paper th, .paper span, .paper b { font-family:'Courier Prime', 'Courier New', monospace !important; }
       .paper.tilt { transform:rotate(-.6deg); }
       .paper p { max-width:none; margin:0 0 1em; font-family:inherit; }
       .paper .cue { text-align:center; font-weight:700; letter-spacing:.08em; margin:0 0 .2em; }
@@ -26,6 +26,11 @@
       .paper .cut { text-align:center; color:#8a7f66; letter-spacing:.4em; margin:.4em 0 1em; }
       .paper .pg { position:absolute; top:1.2em; right:1.6em; font-size:.85em; color:#8a7f66; }
       .paper .slug { font-weight:700; text-transform:uppercase; margin-bottom:.8em; }
+      .paper.tilt-r { transform:rotate(.5deg); }
+      .press-paper .pr-head { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.4em 1em; font-weight:700; font-size:.9em; border-bottom:2px solid #1c1c1c; padding-bottom:.5em; margin-bottom:1.2em; }
+      .press-paper .pr-title { font-weight:700; font-size:1.2em; text-align:center; line-height:1.35; margin:0 0 1.2em; }
+      .press-paper p.event { border-top:1px dashed #cfc6ae; padding-top:.8em; }
+      .press-paper .pr-end { text-align:center; letter-spacing:.3em; margin:1.2em 0 0; }
       .script-more { display:flex; justify-content:center; margin-top:1em; }
       .script-more .button { width:auto; padding-left:1.6em; padding-right:1.6em; }
       dialog.script-box { width:min(980px,94vw); max-height:92vh; padding:0; border:0; background:transparent; overflow:visible; }
@@ -320,12 +325,15 @@
       <p class="kicker">Press release · September 2014</p>
       <h2>Sunday Assembly Minneapolis–Saint Paul launches in the Twin Cities</h2>
       <p>I wrote the launch press release and served as media contact. An excerpt:</p>
-      <div class="release">
+      <div class="paper tilt-r press-paper">
+        <div class="pr-head"><span class="pr-for">FOR IMMEDIATE RELEASE</span><span class="pr-contact">Media contact: Matt McCrorey</span></div>
+        <p class="pr-title">Sunday Assembly Minneapolis&ndash;Saint Paul Launches in the Twin Cities</p>
         <p><b>MINNEAPOLIS</b> — Sunday Assembly is launching in Minneapolis on September 28, joining hundreds of cities around the world as part of Sunday Assembly's Global Launch Party.</p>
         <p>Each gathering includes great songs, inspiring talks, and interesting readings that, together, refresh the soul and nourish the mind. It's a lot like a TED Talk, but with a band that plays rockin' music and an emphasis on community and celebrating life.</p>
-        <p>“We're trying to create a coffeehouse-like atmosphere where everyone feels welcome and is able to be themselves,” said local organizer Matt McCrorey.</p>
+        <p>“We're trying to create a coffeehouse-like atmosphere where everyone feels welcome and is able to be themselves,” said local organizer Erin Manthey.</p>
         <p>The motto is “Live Better. Help Often. Wonder More.” Sunday Assembly is radically inclusive and free to attend, and everyone is welcome, no matter their background. It's a fun experience for the whole family, with a kids' corner for small children.</p>
         <p class="event"><b>Global Launch</b> · Sunday, September 28, 2 p.m. · 900 Mount Curve Avenue, Minneapolis</p>
+        <p class="pr-end">###</p>
       </div>
       <p class="result">Result: 150 people came to the Twin Cities launch.</p>
     </div>
