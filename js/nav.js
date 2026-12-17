@@ -33,7 +33,7 @@ $(function () {
   var items = [
     ['index.html', 'Start', 'Here', 'images/logo-color.png', ' sm-logo'],
     ['about.html', 'Who I', 'Am', 'images/profile-2025.jpg'],
-    ['resume.html', 'What I', 'Do', 'images/idea.png'],
+    ['resume.html', 'What I', 'Do', 'images/idea-media.png'],
     ['demos.html#learning', 'Learning', 'Experiences', 'images/HUD.png'],
     ['demos.html#communications', 'Branding &amp; Visual', 'Design', 'images/comms/card-kristel-brand.jpg'],
     ['demos.html#videos', 'Video', 'Production', 'images/comms/northside-poster.jpg'],
