@@ -589,7 +589,7 @@ header img#logo { width:4.6em; }
   nav ul#menu { display:flex; flex-wrap:nowrap; width:100%; box-sizing:border-box; }
   #menu li.button { float:none; white-space:nowrap; padding-left:0; padding-right:0; flex:1 1 auto; text-align:center; }
   #menu li.button a { padding-left:.45em !important; padding-right:.45em !important; }
-  #menu li.connect { margin-left:auto; background:#2c5677; }
+  #menu li.connect { margin-left:auto; }
 }
 @media only screen and (min-width:1100px) and (max-width:1399px) { #menu li.button { font-size:.9em; } }
 /* ===== Phone menu: one "Menu" bar that opens a full list with big tap targets ===== */
@@ -613,7 +613,7 @@ header img#logo { width:4.6em; }
   #menu li, #menu li.button { float:none !important; display:block; width:100%; padding:0 !important; border-top:1px solid rgba(255,255,255,.08); font-size:1em !important; }
   #menu li a { display:block; padding:14px 22px !important; font-size:1.08em; color:#fff; }
   #menu li.current a { color:#ffa800; box-shadow:inset 5px 0 0 #ffa800; }
-  #menu li.connect { background:#0a66c2; margin:0; }
+  #menu li.connect { margin:0; }
 }
 @media (prefers-reduced-motion: reduce) { nav ul#menu, .menu-toggle .mt-icon i { transition:none; } }
 
@@ -644,7 +644,6 @@ header img#logo { width:4.6em; }
   .menu-toggle, .menu-toggle:hover { margin:0; background:#396890; box-shadow:none; }
   #menu li.button, #menu li.button:hover { background:transparent; text-align:left; margin:0; }
   #menu li.button:hover a, #menu li.button a:focus-visible { background:#2c5677; }
-  #menu li.connect, #menu li.connect:hover { background:#0a66c2; }
 }
 @media only screen and (max-width:800px) { nav, nav.section.group { height:auto !important; } }
 /* "See more" dropdown above the footer */
@@ -683,8 +682,6 @@ header img#logo { width:4.6em; }
   .comms-grid > .col.span-all.span-two > .button { margin-top:auto; align-self:stretch; }
 }
 
-/* Connect With Me menu button: white with blue text and border; green with white text on hover (all widths) */
-#menu li.connect, nav #menu li.connect { background:#fff !important; box-shadow:inset 0 0 0 3px #396890 !important; }
-#menu li.connect a, #menu li.connect a:visited { color:#396890 !important; font-weight:400 !important; background:transparent !important; box-shadow:none !important; }
-#menu li.connect:hover, #menu li.connect:focus-within { background:#65b7a7 !important; box-shadow:none !important; }
-#menu li.connect:hover a, #menu li.connect a:focus-visible { color:#fff !important; }
+/* Menu icons: above the label on desktop, beside it in the phone menu */
+#menu .mi { display:block; width:22px; height:22px; margin:0 auto 4px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+@media only screen and (max-width:800px) { #menu .mi { display:inline-block; vertical-align:-5px; margin:0 14px 0 0; } }
