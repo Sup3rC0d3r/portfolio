@@ -27,18 +27,26 @@
       .lightbox img { max-width: 100%; max-height: 88vh; width: auto; height: auto; border: 8px solid #fff; background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.5); cursor: default; }
       .lightbox figure { margin: 0; text-align: center; }
       .lightbox figcaption { color: #fff; margin-top: .6em; font-size: 1em; }
-      .merch-grid { display:none; width:min(1180px,94vw); max-height:88vh; overflow:auto; background:#fff; padding:22px; box-sizing:border-box; cursor:default; box-shadow:0 8px 30px rgba(0,0,0,.5); }
-      .lightbox.grid .merch-grid { display:block; } .lightbox.grid figure.single { display:none; }
-      .merch-grid h2 { margin:0 0 14px; font-size:1.6em; }
-      .merch-grid ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-      .merch-grid button { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; text-align:left; font:inherit; color:#1f3a52; }
-      .merch-grid button img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border:4px solid #396890; background:#fff; box-sizing:border-box; max-height:none; box-shadow:none; }
-      .merch-grid li:first-child button img { object-fit:contain; padding:10px; }
-      .merch-grid button:hover img, .merch-grid button:focus-visible img { border-color:#65b7a7; }
-      .merch-grid button span { display:block; margin-top:.4em; font-weight:700; }
+      .merch-grid { display:none; width:min(1600px,96vw); max-height:94vh; overflow:auto; background:none; padding:8px 4px; box-sizing:border-box; cursor:default; color:#fff; }
+      .lightbox.grid { padding:2vh 2vw; background:#121b26; } .lightbox.grid .merch-grid { display:block; } .lightbox.grid figure.single { display:none; }
+      .merch-grid h2 { margin:0 0 12px; font-size:1.7em; color:#fff; }
+      .merch-compare { display:flex; align-items:center; justify-content:center; gap:28px; margin:0 0 18px; }
+      .merch-compare figure { margin:0; text-align:center; }
+      .merch-compare img { display:block; height:min(24vh,220px); width:auto; max-width:40vw; border:0; background:none; box-shadow:none; padding:0; }
+      .merch-compare img.new-logo { filter:drop-shadow(0 0 1px rgba(255,255,255,.6)); }
+      .merch-compare figcaption { margin-top:.5em; font-weight:700; color:#fff; font-size:1em; }
+      .merch-compare .arrow { font-size:3em; color:#ffa800; line-height:1; }
+      .merch-compare.no-old .old, .merch-compare.no-old .arrow { display:none; }
+      .merch-grid ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+      .merch-grid li.wide { grid-column:span 2; grid-row:span 2; }
+      .merch-grid li:nth-child(6) { grid-column:2; } .merch-grid li:nth-child(7) { grid-column:3; }
+      .merch-grid button { display:block; width:100%; height:100%; padding:0; border:0; background:none; cursor:zoom-in; text-align:left; font:inherit; color:#fff; position:relative; }
+      .merch-grid button img { display:block; width:100%; height:100%; aspect-ratio:4/3; object-fit:cover; border:0; background:none; box-sizing:border-box; max-height:none; box-shadow:0 6px 18px rgba(0,0,0,.4); transition:transform .15s; }
+      .merch-grid button:hover img, .merch-grid button:focus-visible img { transform:scale(1.02); outline:4px solid #65b7a7; }
+      .merch-grid button span { position:absolute; left:0; bottom:0; padding:.35em .7em; background:rgba(31,58,82,.85); font-weight:700; }
       .lightbox-back { display:none; position:absolute; top:12px; left:16px; height:44px; padding:0 16px; border:0; border-radius:22px; background:#fff; color:#1f3a52; font:inherit; font-weight:700; cursor:pointer; }
       .lightbox.has-grid:not(.grid) .lightbox-back { display:block; }
-      @media (max-width:800px){ .merch-grid ul { grid-template-columns:repeat(2,1fr); } }
+      @media (max-width:800px){ .merch-grid ul { grid-template-columns:repeat(2,1fr); } .merch-grid li.wide { grid-row:span 1; } .merch-grid li:nth-child(6), .merch-grid li:nth-child(7) { grid-column:auto; } }
       .lightbox-close { position: absolute; top: 12px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #1d2430; font-size: 26px; line-height: 44px; cursor: pointer; padding: 0; }
     </style>
   </head>
@@ -281,9 +289,15 @@
         <!-- Lightbox for logos and designs -->
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
       <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
-      <button type="button" class="lightbox-back">&#8249; All 8 designs</button>
+      <button type="button" class="lightbox-back">&#8249; Back to all</button>
       <figure class="single"><img src="" alt=""><figcaption></figcaption></figure>
-      <div class="merch-grid"><h2>BCAT 16: logo and merch</h2><ul></ul></div>
+      <div class="merch-grid"><h2>BCAT 16: logo and merch</h2>
+        <div class="merch-compare no-old">
+          <figure class="old"><img src="images/comms/bcat-old-logo.png" alt="The old BCAT logo, before the rebrand" onload="this.closest('.merch-compare').classList.remove('no-old')"><figcaption>Before</figcaption></figure>
+          <span class="arrow" aria-hidden="true">&#8594;</span>
+          <figure><img class="new-logo" src="images/comms/bcat16-logo.png" alt="The new BCAT 16 logo: a cat whose body forms the letters BCAT 16"><figcaption>After: the new logo</figcaption></figure>
+        </div>
+        <ul></ul></div>
     </div>
     <script>
     (function () {
@@ -292,8 +306,7 @@
       var backBtn = box.querySelector('.lightbox-back'), grid = box.querySelector('.merch-grid'), list = grid.querySelector('ul');
       var galleries = {
         bcat: [
-          { src: 'images/comms/bcat16-logo.png', alt: 'BCAT 16 logo: a cat whose body forms the letters BCAT 16', title: 'Logo' },
-          { src: 'images/comms/bcat-tv.jpg', alt: 'TV screen showing the BCAT 16 logo with the motto Made Locally. Watched Globally.', title: 'On-air station ID' },
+          { wide: true, src: 'images/comms/bcat-tv.jpg', alt: 'TV screen showing the BCAT 16 logo with the motto Made Locally. Watched Globally.', title: 'On-air station ID' },
           { src: 'images/comms/bcat-mic.jpg', alt: 'Reporter microphone with a blue BCAT 16 mic flag', title: 'Mic flag' },
           { src: 'images/comms/bcat-shirt.jpg', alt: 'Navy T-shirt with the BCAT 16 logo and motto', title: 'T-shirt' },
           { src: 'images/comms/bcat-mug.jpg', alt: 'White mug with the BCAT 16 logo and motto', title: 'Mug' },
@@ -311,7 +324,7 @@
       function openGrid(items) {
         list.innerHTML = '';
         items.forEach(function (it) {
-          var li = document.createElement('li'), b = document.createElement('button'), im = document.createElement('img'), sp = document.createElement('span');
+          var li = document.createElement('li'); if (it.wide) li.className = 'wide'; var b = document.createElement('button'), im = document.createElement('img'), sp = document.createElement('span');
           b.type = 'button'; im.src = it.src; im.alt = it.alt; sp.textContent = it.title;
           b.appendChild(im); b.appendChild(sp); li.appendChild(b); list.appendChild(li);
           b.addEventListener('click', function (e) { e.stopPropagation(); gridFocus = b; single(it); backBtn.focus(); });
