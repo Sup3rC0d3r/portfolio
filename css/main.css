@@ -428,3 +428,4 @@ p { margin:0 0 1em; }
 .linkedin-btn { display:inline-flex; align-items:center; gap:.45em; background:#0a66c2; color:#fff; font-family:'Nunito Sans', sans-serif; font-weight:700; font-size:.9rem; line-height:1; padding:.55em 1em; border-radius:4px; text-decoration:none; min-height:36px; box-sizing:border-box; }
 .linkedin-btn:hover, .linkedin-btn:focus-visible { background:#004182; color:#fff; }
 .linkedin-btn:focus-visible { outline:3px solid #ffa800; outline-offset:2px; }
+.footer .linkedin-btn { font-size:1rem; padding:.7em 1.2em; min-height:44px; align-self:center; }
