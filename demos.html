@@ -27,10 +27,18 @@
       .lightbox img { max-width: 100%; max-height: 88vh; width: auto; height: auto; border: 8px solid #fff; background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.5); cursor: default; }
       .lightbox figure { margin: 0; text-align: center; }
       .lightbox figcaption { color: #fff; margin-top: .6em; font-size: 1em; }
-      .lightbox-nav { position:absolute; top:50%; transform:translateY(-50%); width:52px; height:52px; border:0; border-radius:50%; background:#fff; color:#1f3a52; font-size:38px; line-height:48px; cursor:pointer; padding:0; box-shadow:0 4px 14px rgba(0,0,0,.35); }
-      .lightbox-nav:hover, .lightbox-nav:focus-visible { background:#65b7a7; color:#fff; }
-      .lightbox-nav.prev { left:16px; } .lightbox-nav.next { right:16px; }
-      .lightbox-nav[hidden] { display:none; }
+      .merch-grid { display:none; width:min(1180px,94vw); max-height:88vh; overflow:auto; background:#fff; padding:22px; box-sizing:border-box; cursor:default; box-shadow:0 8px 30px rgba(0,0,0,.5); }
+      .lightbox.grid .merch-grid { display:block; } .lightbox.grid figure.single { display:none; }
+      .merch-grid h2 { margin:0 0 14px; font-size:1.6em; }
+      .merch-grid ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+      .merch-grid button { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; text-align:left; font:inherit; color:#1f3a52; }
+      .merch-grid button img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border:4px solid #396890; background:#fff; box-sizing:border-box; max-height:none; box-shadow:none; }
+      .merch-grid li:first-child button img { object-fit:contain; padding:10px; }
+      .merch-grid button:hover img, .merch-grid button:focus-visible img { border-color:#65b7a7; }
+      .merch-grid button span { display:block; margin-top:.4em; font-weight:700; }
+      .lightbox-back { display:none; position:absolute; top:12px; left:16px; height:44px; padding:0 16px; border:0; border-radius:22px; background:#fff; color:#1f3a52; font:inherit; font-weight:700; cursor:pointer; }
+      .lightbox.has-grid:not(.grid) .lightbox-back { display:block; }
+      @media (max-width:800px){ .merch-grid ul { grid-template-columns:repeat(2,1fr); } }
       .lightbox-close { position: absolute; top: 12px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #1d2430; font-size: 26px; line-height: 44px; cursor: pointer; padding: 0; }
     </style>
   </head>
@@ -273,61 +281,62 @@
         <!-- Lightbox for logos and designs -->
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
       <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
-      <figure><img src="" alt=""><figcaption></figcaption></figure>
-      <button type="button" class="lightbox-nav prev" aria-label="Previous image" hidden>&#8249;</button>
-      <button type="button" class="lightbox-nav next" aria-label="Next image" hidden>&#8250;</button>
+      <button type="button" class="lightbox-back">&#8249; All 8 designs</button>
+      <figure class="single"><img src="" alt=""><figcaption></figcaption></figure>
+      <div class="merch-grid"><h2>BCAT 16: logo and merch</h2><ul></ul></div>
     </div>
     <script>
     (function () {
       var box = document.getElementById('lightbox');
-      var img = box.querySelector('img'), cap = box.querySelector('figcaption'), closeBtn = box.querySelector('.lightbox-close');
-      var prevBtn = box.querySelector('.prev'), nextBtn = box.querySelector('.next');
+      var img = box.querySelector('figure.single img'), cap = box.querySelector('figcaption'), closeBtn = box.querySelector('.lightbox-close');
+      var backBtn = box.querySelector('.lightbox-back'), grid = box.querySelector('.merch-grid'), list = grid.querySelector('ul');
       var galleries = {
         bcat: [
-          { src: 'images/comms/bcat16-logo.png', alt: 'BCAT 16 logo: a cat whose body forms the letters BCAT 16', title: 'BCAT 16 logo' },
-          { src: 'images/comms/bcat-tv.jpg', alt: 'TV screen showing the BCAT 16 logo with the motto Made Locally. Watched Globally.', title: 'On air: station ID' },
+          { src: 'images/comms/bcat16-logo.png', alt: 'BCAT 16 logo: a cat whose body forms the letters BCAT 16', title: 'Logo' },
+          { src: 'images/comms/bcat-tv.jpg', alt: 'TV screen showing the BCAT 16 logo with the motto Made Locally. Watched Globally.', title: 'On-air station ID' },
+          { src: 'images/comms/bcat-mic.jpg', alt: 'Reporter microphone with a blue BCAT 16 mic flag', title: 'Mic flag' },
           { src: 'images/comms/bcat-shirt.jpg', alt: 'Navy T-shirt with the BCAT 16 logo and motto', title: 'T-shirt' },
           { src: 'images/comms/bcat-mug.jpg', alt: 'White mug with the BCAT 16 logo and motto', title: 'Mug' },
           { src: 'images/comms/bcat-tote.jpg', alt: 'Canvas tote bag with the BCAT 16 logo and motto', title: 'Tote bag' },
-          { src: 'images/comms/bcat-pins.jpg', alt: 'Blue button pin and orange die-cut sticker with the BCAT 16 logo', title: 'Button pin and sticker' }
+          { src: 'images/comms/bcat-pin.jpg', alt: 'Blue button pin with the BCAT 16 logo', title: 'Button pin' },
+          { src: 'images/comms/bcat-sticker.jpg', alt: 'Orange die-cut sticker with the BCAT 16 logo', title: 'Sticker' }
         ]
       };
-      var set = null, idx = 0, lastFocus = null;
-      function show() {
-        var it = set[idx];
-        img.src = it.src; img.alt = it.alt;
-        cap.textContent = it.title + (set.length > 1 ? '  (' + (idx + 1) + ' of ' + set.length + ')' : '');
-        prevBtn.hidden = nextBtn.hidden = set.length < 2;
+      var lastFocus = null, gridFocus = null;
+      function openBox() { lastFocus = document.activeElement; box.classList.add('open'); document.body.style.overflow = 'hidden'; }
+      function single(it) {
+        img.src = it.src; img.alt = it.alt; cap.textContent = it.title;
+        box.classList.remove('grid');
       }
-      function open(items) {
-        lastFocus = document.activeElement; set = items; idx = 0; show();
-        box.classList.add('open'); document.body.style.overflow = 'hidden'; closeBtn.focus();
+      function openGrid(items) {
+        list.innerHTML = '';
+        items.forEach(function (it) {
+          var li = document.createElement('li'), b = document.createElement('button'), im = document.createElement('img'), sp = document.createElement('span');
+          b.type = 'button'; im.src = it.src; im.alt = it.alt; sp.textContent = it.title;
+          b.appendChild(im); b.appendChild(sp); li.appendChild(b); list.appendChild(li);
+          b.addEventListener('click', function (e) { e.stopPropagation(); gridFocus = b; single(it); backBtn.focus(); });
+        });
+        box.classList.add('grid', 'has-grid'); openBox(); closeBtn.focus();
       }
-      function step(d) { if (set && set.length > 1) { idx = (idx + d + set.length) % set.length; show(); } }
       function close() {
-        box.classList.remove('open'); img.src = ''; document.body.style.overflow = ''; set = null;
+        box.classList.remove('open', 'grid', 'has-grid'); img.src = ''; document.body.style.overflow = '';
         if (lastFocus) lastFocus.focus();
       }
+      backBtn.addEventListener('click', function (e) { e.stopPropagation(); box.classList.add('grid'); img.src = ''; if (gridFocus) gridFocus.focus(); });
       document.querySelectorAll('#communications a[href$=".png"], #communications a[href$=".jpg"]').forEach(function (a) {
         a.addEventListener('click', function (e) {
           e.preventDefault();
           var g = a.getAttribute('data-gallery');
-          if (g && galleries[g]) { open(galleries[g]); return; }
+          if (g && galleries[g]) { openGrid(galleries[g]); return; }
           var card = a.closest('.col');
           var h = card ? card.querySelector('h2') : null;
           var thumb = card ? card.querySelector('img') : null;
-          open([{ src: a.getAttribute('href'), alt: thumb ? thumb.alt : '', title: h ? h.textContent : '' }]);
+          single({ src: a.getAttribute('href'), alt: thumb ? thumb.alt : '', title: h ? h.textContent : '' });
+          openBox(); closeBtn.focus();
         });
       });
-      prevBtn.addEventListener('click', function (e) { e.stopPropagation(); step(-1); });
-      nextBtn.addEventListener('click', function (e) { e.stopPropagation(); step(1); });
       box.addEventListener('click', function (e) { if (e.target === box || e.target === closeBtn) close(); });
-      document.addEventListener('keydown', function (e) {
-        if (!box.classList.contains('open')) return;
-        if (e.key === 'Escape') close();
-        else if (e.key === 'ArrowRight') step(1);
-        else if (e.key === 'ArrowLeft') step(-1);
-      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
     })();
     </script>
 
