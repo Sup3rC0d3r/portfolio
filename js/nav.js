@@ -25,7 +25,7 @@ $(function () {
   var $foot = $('footer.footer').first().closest('.section.group');
   if (!$foot.length) return;
   var items = [
-    ['index.html', 'Start', 'Here', 'images/profile-2025.jpg'],
+    ['index.html', 'Start', 'Here', 'images/logo-color.png', ' sm-logo'],
     ['about.html', 'Who I', 'Am', 'images/profile-2025.jpg'],
     ['resume.html', 'What I', 'Do', 'images/idea.png'],
     ['demos.html#learning', 'Learning', 'Experiences', 'images/HUD.png'],
@@ -39,10 +39,13 @@ $(function () {
     '<div class="see-more-panel" id="seeMorePanel" hidden><div class="sm-grid">';
   items.forEach(function (it) {
     if (it[0] === cur || (it[0] === 'index.html' && here === 'index.html')) return;
-    html += '<a class="sm-tile" href="' + it[0] + '"><img src="' + it[3] + '" alt="" loading="lazy"><span>' + it[1] + ' <b>' + it[2] + '</b></span></a>';
+    html += '<a class="sm-tile' + (it[4] || '') + '" href="' + it[0] + '"><img src="' + it[3] + '" alt="" loading="lazy"><span>' + it[1] + ' <b>' + it[2] + '</b></span></a>';
   });
   html += '<a class="sm-tile sm-li" href="connect.html"><span>Connect <b>With Me</b></span></a></div></div></div>';
   var $sm = $(html).insertBefore($foot), $b = $sm.find('.see-more-btn'), $p = $sm.find('.see-more-panel');
+  var $f = $('footer.footer').first();
+  function fit() { var pl = $sm.parent().offset().left; $sm.css({ width: $f.outerWidth() + 'px', marginLeft: ($f.offset().left - pl) + 'px', marginRight: 0 }); }
+  fit(); $(window).on('resize load', fit);
   $b.on('click', function () {
     var open = $b.attr('aria-expanded') !== 'true';
     $b.attr('aria-expanded', open ? 'true' : 'false'); $sm.toggleClass('open', open);

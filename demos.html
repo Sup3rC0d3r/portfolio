@@ -394,15 +394,13 @@
     </div>
 
     <!-- Type picker -->
-    <div class="picker-wrap">
+    <div class="picker-wrap" hidden>
       <div class="picker-line"><span>Show me</span>
         <div class="picker">
           <button type="button" id="pickerBtn" class="picker-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="pickerList"><span id="pickerLabel">all my work</span><span class="picker-caret" aria-hidden="true"></span></button>
           <ul id="pickerList" class="picker-list" role="listbox" tabindex="-1" aria-label="Choose which type of work to show" hidden>
             <li role="option" data-show="all" aria-selected="true"><b>all my work</b><small>All of my communication and design work</small><span class="picker-count" data-for="all"></span></li>
             <li role="option" data-show="graphics" aria-selected="false"><b>graphics</b><small>Logos, lawn signs, stickers, and social posts</small><span class="picker-count" data-for="graphics"></span></li>
-            <li role="option" data-show="video" aria-selected="false"><b>video</b><small>Campaign video and story-driven mini-docs</small><span class="picker-count" data-for="video"></span></li>
-                        <li role="option" data-show="web" aria-selected="false"><b>web</b><small>Websites and front-end code</small><span class="picker-count" data-for="web"></span></li>
           </ul>
         </div>
       </div>
@@ -437,37 +435,16 @@
                 <a class="button demo" href="images/comms/card-logos-v2.jpg" data-gallery="logos"> See before and after </a>
       </div>
 
-      <div class="col span_1_of_3 video-card" data-type="video">
-        <div class="video-frame"><button type="button" class="yt-lite" data-yt="5uSDyF9NLgo" data-title="Unapologetically Northside campaign video" aria-label="Play video: Unapologetically Northside"><img src="images/comms/northside-poster.jpg" alt=""><span class="yt-play" aria-hidden="true"></span></button></div>
-        <div class="video-text">
-          <h2>Campaign Video | "Unapologetically Northside"</h2>
-          <p class="demo">I wrote and produced "Unapologetically Northside," the video that introduced Kristel Porter to Ward 5 voters. I also oversaw the campaign's other videos and web and social content. Video gave voters a story to watch and share. It carried the same message as the signs, sticker, and website.</p>
-          <button type="button" class="button demo play-video"> Play video </button>
-        </div>
-      </div>
-
-      <div class="col span_1_of_3 video-card" data-type="video">
-        <div class="video-frame"><button type="button" class="yt-lite" data-yt="FLBY9gufegw" data-title="Jesse Oftsie: A Person-Centered Life" aria-label="Play video: Jesse Oftsie, A Person-Centered Life"><img src="images/comms/jesse-poster.jpg" alt=""><span class="yt-play" aria-hidden="true"></span></button></div>
-        <div class="video-text">
-          <h2>Story-Driven Video | Meet Jesse Oftsie</h2>
-          <p class="demo">As producer and creative director, I had final say on the script and edit of this mini-doc, A Person-Centered Life. It introduces Jesse Oftsie. It shows how person-centered services help him live fully with friends and family and build the life he wants. Caseworkers needed a reason to embrace a demanding new way of working. After watching, they were excited to start a learning journey that would take real time and commitment.</p>
-          <button type="button" class="button demo play-video"> Play video </button>
-        </div>
-      </div>
-
-      <div class="col span_1_of_3 span-all" data-type="web">
+      <div class="col span_1_of_3 span-all span-two" data-type="graphics">
         <a href="https://kristel077.wixsite.com/mysite" target="_blank" rel="noopener"><img src="images/comms/card-kristel-site-wide.jpg" alt="The Kristel Porter campaign website, Unapologetically Northside, shown in a desktop browser and on a phone" class="poster"></a>
         <h2>Campaign Website | Northsiders for Kristel</h2>
                 <p class="demo">I led the campaign website's Wix redesign into a modern, mobile-friendly site. The home page leads with "Unapologetically Northside" and three clear asks: Join Us, Donate, and Get a Lawn Sign. Every QR code on a sticker or post landed somewhere that worked on a phone. I also advised the campaign on messaging and on Facebook and Instagram strategy.</p>
                 <a class="button demo" href="https://kristel077.wixsite.com/mysite" target="_blank" rel="noopener"> Visit the site </a>
       </div>
 
-      <div class="col span_1_of_3 span-all" data-type="web">
-        <a href="index.html"><img src="images/comms/card-website.jpg" alt="This portfolio site shown in a desktop browser and on a phone" class="poster"></a>
-        <h2>Web Design &amp; Development | This Portfolio Site</h2>
-                <p class="demo">I hand-coded this site to show my web design and development skills. HTML5, CSS, JavaScript, and jQuery on a responsive grid. No templates, no site builder. Then I enhanced it with AI. Working with Claude, I added interaction and made the design more dynamic, with count-up stats, story popups, and filterable project cards. I also added the Branding &amp; Visual Design, Video Production, Web Design, and Writing sections and set up automatic deploys from GitHub.</p>
-                <a class="button demo" href="https://github.com/Sup3rC0d3r/portfolio" target="_blank" rel="noopener"> View the code on GitHub </a>
-      </div>
+
+
+
 
       </div>
 
