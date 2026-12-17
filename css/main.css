@@ -448,3 +448,9 @@ p.lead { font-size:1.3em; line-height:1.45; color:#1f3a52; font-weight:600; marg
 .col p a:not(.button), .col li a:not(.button) { color:#396890; text-decoration-color:#65b7a7; text-decoration-thickness:2px; text-underline-offset:3px; }
 .col p a:not(.button):hover { color:#24425c; text-decoration-color:#ffa800; }
 .col strong { color:#1f3a52; }
+.footer-brand { display:flex; align-items:center; gap:.9em; }
+.footer-logo { width:3.2em; height:auto; flex:none; border:0 !important; background:none !important; padding:0 !important; box-shadow:none !important; }
+.footer h3, .footer .col h3 { color:#fff; }
+.footer h3::after { content:none; }
+.footer .footer-bottom p a { color:#c9d6e2; text-decoration-color:#65b7a7; }
+.footer .footer-bottom p a:hover { color:#fff; }
