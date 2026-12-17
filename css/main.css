@@ -481,9 +481,15 @@ header img#logo { display:block; align-self:center; margin-top:0; margin-bottom:
 
 .group-title, .work-group > h1.group-title { border-bottom:0; padding-bottom:0; }
 
-/* HEADINGS: navy label block, gold last word */
+/* HEADINGS: brand-blue label block, gold last word */
 .col h1, #pageHeader, .group-title, .work-group > h1.group-title, h1.sectionHeader {
   display:inline-block; width:fit-content; max-width:100%; justify-self:start; align-self:start;
-  background:#1f3a52; color:#fff; padding:.08em .4em .14em; font-weight:500; line-height:1.15;
+  background:#396890; color:#fff; padding:.08em .4em .14em; font-weight:500; line-height:1.15;
   -webkit-box-decoration-break:clone; box-decoration-break:clone; }
 h1 .hl, h1 span.hl { color:#ffa800; font-family:inherit !important; font-weight:inherit !important; font-size:inherit !important; letter-spacing:inherit; }
+/* group page title + intro as one unit: title tab sits on the intro card */
+.work-group > h1.group-title { margin-bottom:0; }
+.work-group > h1.group-title + .section { margin-top:0; }
+.work-group > h1.group-title + .section > .col { border-top:5px solid #396890; padding-top:20px; padding-bottom:12px; }
+.work-group > h1.group-title + .section > .col p { font-size:1.08em; max-width:68ch; }
+.work-group > h1.group-title#pageHeader { margin-bottom:0; }
