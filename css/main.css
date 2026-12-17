@@ -408,3 +408,5 @@ p { margin:0 0 1em; }
 .col.wide-card > :not(:first-child) { grid-column:2; }
 .col.wide-card > .button { align-self:end; justify-self:stretch; }
 @media only screen and (max-width:650px) { .col.wide-card { display:flex; } }
+.work-group > h1.group-title { font-size:2.2em; margin:.7em 0 .5em 1.6%; }
+@media only screen and (max-width:650px) { .work-group > h1.group-title { font-size:1.75em; } }
