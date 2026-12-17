@@ -724,3 +724,4 @@ header img#logo { width:4.6em; }
 
 /* Start Here: no current-page highlight (other items keep theirs) */
 #menu > li.home.current > a { color:#fff !important; box-shadow:none !important; }
+.side-panel .side-name.side-sub { margin-top:1.4em; }
