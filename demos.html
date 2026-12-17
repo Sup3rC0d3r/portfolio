@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="stylesheet" href="css/load.css" type="text/css">
     <link href="css/main.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <title>Learning Experiences &amp; Communication | McCrorey Media</title>
     <style>
       .stats, .feature { clear: both; margin: 1.6%; box-sizing: border-box; }
@@ -13,6 +14,34 @@
       .stat { flex: 1 1 200px; background: #fff; border-top: 6px solid #396890; padding: 1em 1.2em; }
       .stat b { display: block; font-size: 2.4em; line-height: 1.1; color: #396890; }
       .feature { background: #fff; padding: 1.5em 2em 2em; }
+
+      /* Script on paper */
+      .paper { position:relative; max-width:760px; margin:1.2em auto .6em; padding:2.6em 3em 2.4em; background:#fffdf6; color:#1c1c1c; font-family:'Courier Prime', 'Courier New', monospace; font-size:1.02em; line-height:1.55; box-shadow:0 1px 1px rgba(0,0,0,.08), 0 12px 28px rgba(31,58,82,.18); border:1px solid #e9e3d3; }
+      .paper::before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(transparent 0 31px, rgba(57,104,144,.06) 31px 32px); pointer-events:none; }
+      .paper, .paper p, .paper td, .paper th, .paper span { font-family:'Courier Prime', 'Courier New', monospace !important; }
+      .paper.tilt { transform:rotate(-.6deg); }
+      .paper p { max-width:none; margin:0 0 1em; font-family:inherit; }
+      .paper .cue { text-align:center; font-weight:700; letter-spacing:.08em; margin:0 0 .2em; }
+      .paper .line { margin:0 auto 1.2em; max-width:34em; }
+      .paper .cut { text-align:center; color:#8a7f66; letter-spacing:.4em; margin:.4em 0 1em; }
+      .paper .pg { position:absolute; top:1.2em; right:1.6em; font-size:.85em; color:#8a7f66; }
+      .paper .slug { font-weight:700; text-transform:uppercase; margin-bottom:.8em; }
+      .script-more { display:flex; justify-content:center; margin-top:1em; }
+      .script-more .button { width:auto; padding-left:1.6em; padding-right:1.6em; }
+      dialog.script-box { width:min(980px,94vw); max-height:92vh; padding:0; border:0; background:transparent; overflow:visible; }
+      dialog.script-box .paper .pg { right:3.6em; }
+      dialog.script-box::backdrop { background:rgba(18,27,38,.92); }
+      dialog.script-box .paper { max-width:none; margin:0; max-height:88vh; overflow:auto; padding:3em 3.2em; }
+      dialog.script-box .x { position:absolute; top:-14px; right:-14px; z-index:2; width:44px; height:44px; border-radius:50%; border:0; background:#fff; color:#1f3a52; font-size:26px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; box-shadow:0 2px 8px rgba(0,0,0,.3); }
+      .title-block { text-align:center; margin:0 0 2em; }
+      .title-block .t { font-weight:700; font-size:1.35em; letter-spacing:.06em; text-transform:uppercase; margin:0; }
+      .title-block p { margin:.2em 0; }
+      table.av { width:100%; border-collapse:collapse; font-family:inherit; font-size:.95em; }
+      table.av th { text-align:left; font-weight:700; letter-spacing:.12em; border-bottom:2px solid #1c1c1c; padding:.3em .6em; }
+      table.av td { vertical-align:top; padding:.7em .6em; border-bottom:1px dashed #cfc6ae; }
+      table.av td:first-child { width:34%; text-transform:uppercase; font-size:.9em; color:#3a3a3a; }
+      table.av .tag { display:inline-block; font-weight:700; }
+      @media (max-width:700px){ .paper { padding:2em 1.3em; } dialog.script-box .paper { padding:2.4em 1.2em; } table.av, table.av tbody, table.av tr, table.av td { display:block; width:auto !important; } table.av thead { display:none; } table.av td:first-child { border-bottom:0; padding-bottom:0; } table.av td:first-child::before { content:"VIDEO: "; font-weight:700; } }
       .release p.gap { text-align:center; color:#396890; letter-spacing:.3em; margin:.2em 0; }
       .feature video { display: block; width: 100%; height: auto; box-sizing: border-box; border: solid 8px #396890; background: #000; }
       .post { background: #eef4f8; border-left: 6px solid #396890; padding: 0.8em 1.1em; margin: 0 0 0.8em; }
@@ -267,7 +296,7 @@
         <a href="#script"><img src="images/comms/card-script.jpg" alt="Video script: I am unapologetically Northside. Kristel Porter for Ward 5 City Council" class="poster"></a>
         <h2>Video Script | "Unapologetically Northside"</h2>
                 <p class="demo">I wrote the script for Kristel Porter's campaign video. It opens with who she is and what she's survived, turns to what she's built, and ends with a promise to fight alongside her neighbors. Short sentences and repeated lines ("I'm someone who...") made it easy to say on camera and easy to remember.</p>
-                <a class="button demo" href="#script"> Read excerpts </a>
+                <a class="button demo" href="#script"> Read the script </a>
       </div>
 
       <div class="col span_1_of_3" data-type="graphics">
@@ -304,12 +333,16 @@
     <div class="feature" id="script" data-type="copy">
       <p class="kicker">Video script · 2021</p>
       <h2>"Unapologetically Northside": Kristel Porter for Ward 5 City Council</h2>
-      <p>I wrote this script for the campaign's introduction video. You can watch it in the Campaign Video card above. Two excerpts:</p>
-      <div class="release">
-        <p>I&rsquo;ve lived in North Minneapolis my whole life. I&rsquo;m a Black and Indigenous woman. I am a single mother of three. I&rsquo;m someone who has worked multiple jobs in order to make ends meet. I&rsquo;m someone who has struggled to pay rent. I&rsquo;m someone who&rsquo;s experienced poverty and survived homelessness. But I&rsquo;ve never given up.</p>
-        <p class="gap" aria-hidden="true">&middot; &middot; &middot;</p>
-        <p>Today, I run my own renewable energy nonprofit. I have two college degrees. I own my own home, and I&rsquo;m a high school soccer and gymnastics coach. I&rsquo;m an entrepreneur. I&rsquo;m a gardener. I&rsquo;m an environmentalist. I&rsquo;m a friend, and I am your neighbor. I am unapologetically Northside.</p>
+      <p>I wrote this script for the campaign's introduction video. You can watch it in the Campaign Video card above. Two excerpts, and the full two-column AV script:</p>
+      <div class="paper tilt">
+        <span class="pg">1.</span>
+        <p class="cue">KRISTEL</p>
+        <p class="line">I&rsquo;ve lived in North Minneapolis my whole life. I&rsquo;m a Black and Indigenous woman. I am a single mother of three. I&rsquo;m someone who has worked multiple jobs in order to make ends meet. I&rsquo;m someone who has struggled to pay rent. I&rsquo;m someone who&rsquo;s experienced poverty and survived homelessness. But I&rsquo;ve never given up.</p>
+        <p class="cut" aria-hidden="true">* * *</p>
+        <p class="cue">KRISTEL</p>
+        <p class="line">Today, I run my own renewable energy nonprofit. I have two college degrees. I own my own home, and I&rsquo;m a high school soccer and gymnastics coach. I&rsquo;m an entrepreneur. I&rsquo;m a gardener. I&rsquo;m an environmentalist. I&rsquo;m a friend, and I am your neighbor. I am unapologetically Northside.</p>
       </div>
+      <div class="script-more"><button type="button" class="button" id="openScript">Read the full AV script</button></div>
     </div>
 
     </div>
@@ -341,6 +374,39 @@
    
 
         <!-- Lightbox for logos and designs -->
+
+    <dialog class="script-box" id="scriptBox" aria-labelledby="scriptTitle">
+      <button type="button" class="x" aria-label="Close script">&times;</button>
+      <div class="paper">
+        <span class="pg">1.</span>
+        <div class="title-block">
+          <p class="t" id="scriptTitle">Unapologetically Northside</p>
+          <p>Kristel Porter for Ward 5 City Council</p>
+          <p>Campaign introduction video &middot; AV script</p>
+          <p>Written by Matt McCrorey</p>
+        </div>
+        <table class="av">
+          <thead><tr><th scope="col">VIDEO</th><th scope="col">AUDIO</th></tr></thead>
+          <tbody>
+              <tr><td>Kristel on camera, recording studio, mic in frame.<br><span class="tag">Lower third:</span> 5th Ward City Council / Kristel Porter</td><td><span class="cue">KRISTEL:</span> Hi, my name is Kristel Porter, and I am running to represent you on the Minneapolis City Council. I&rsquo;ve lived in North Minneapolis my whole life.</td></tr>
+              <tr><td>Kristel on camera.</td><td><span class="cue">KRISTEL:</span> I&rsquo;m a Black and Indigenous woman. I am a single mother of three. I&rsquo;m someone who has worked multiple jobs in order to make ends meet. I&rsquo;m someone who has struggled to pay rent. I&rsquo;m someone who&rsquo;s experienced poverty and survived homelessness, and I&rsquo;ve experienced police brutality firsthand. But I&rsquo;ve never given up. Despite all these challenges, I have overcome.</td></tr>
+              <tr><td>Kristel on camera.</td><td><span class="cue">KRISTEL:</span> Today, I run my own renewable energy nonprofit. I have two college degrees. I own my own home, and I&rsquo;m a high school soccer and gymnastics coach. I&rsquo;m an entrepreneur. I&rsquo;m a gardener. I&rsquo;m an environmentalist. I&rsquo;m a friend, and I am your neighbor. I am unapologetically Northside.</td></tr>
+              <tr><td>Kristel on camera.</td><td><span class="cue">KRISTEL:</span> Yes, and I&rsquo;ve always given back. In the last twenty years, I have coached, educated, counseled, mentored, even employed countless youth in sports, community, and environmental programs. I&rsquo;ve planted three thousand trees, and I founded Clean City Youth, where the students have learned about recycling, the environment, and cleaned up thousands of stormwater drains. I&rsquo;ve helped over three hundred families secure employment, housing, and childcare. I raised three-quarters of a million dollars to install solar panels at no cost to property owners, and I switched one hundred and fifty Northside households to renewable energy.</td></tr>
+              <tr><td>Kristel on camera.</td><td><span class="cue">KRISTEL:</span> And through the United Black Legislative Agenda, I helped secure seventy million dollars for Minnesota&rsquo;s Black communities after Jamar Clark was shot and killed by the police. Yes, and this is not enough. As your councilwoman, with the same tenacity that I did all these things, I will fight not just for you, but alongside you. And together, we can create a healthy, clean, and prosperous Northside and a community we all deserve.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </dialog>
+    <script>
+    (function () {
+      var d = document.getElementById('scriptBox'), open = document.getElementById('openScript');
+      if (!d || !open) return;
+      open.addEventListener('click', function () { d.showModal(); document.body.style.overflow = 'hidden'; });
+      d.querySelector('.x').addEventListener('click', function () { d.close(); });
+      d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+      d.addEventListener('close', function () { document.body.style.overflow = ''; open.focus(); });
+    })();
+    </script>
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
       <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
       <button type="button" class="lightbox-back">&#8249; Back to all</button>
