@@ -439,3 +439,12 @@ p { margin:0 0 1em; }
 .side-panel .button.side-work { margin:0; text-align:center; }
 .side-panel .side-linkedin { background:#65b7a7; justify-content:center; font-size:1rem; min-height:44px; }
 .side-panel .side-linkedin:hover, .side-panel .side-linkedin:focus-visible { background:#4f9e8f; }
+
+/* TYPE POLISH */
+body { color:#2b3440; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+.col h1, .col h2, .col h3, #pageHeader, .side-name { color:#1f3a52; letter-spacing:.01em; }
+.col h1::after, #pageHeader::after { content:""; display:block; width:2.2em; height:4px; background:#ffa800; margin-top:.3em; border-radius:2px; }
+p.lead { font-size:1.3em; line-height:1.45; color:#1f3a52; font-weight:600; margin-bottom:.9em; }
+.col p a:not(.button), .col li a:not(.button) { color:#396890; text-decoration-color:#65b7a7; text-decoration-thickness:2px; text-underline-offset:3px; }
+.col p a:not(.button):hover { color:#24425c; text-decoration-color:#ffa800; }
+.col strong { color:#1f3a52; }
