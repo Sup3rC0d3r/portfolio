@@ -145,7 +145,7 @@ nav ul#menu {
 }
 
 #menu li {
-	float:right;
+	float:left;
 }
 
 #menu li.home {
@@ -330,3 +330,8 @@ form input, textarea {
 	#pageHeader {font-size:1.5em;}
 	.box {width:100%;}
 }
+
+/* COMMUNICATIONS FEATURE (homepage) */
+.comms-feature { border-top: 6px solid #396890; }
+.comms-feature video { display:block; width:100%; height:auto; box-sizing:border-box; border:solid 8px #396890; background:#000; }
+.kicker { font-weight:bold; color:#396890; text-transform:uppercase; letter-spacing:.06em; font-size:.85em; margin-bottom:0; }
