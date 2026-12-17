@@ -232,7 +232,7 @@
       .merch-compare .cmp-more { position:absolute; left:50%; top:45%; z-index:3; padding:.35em 1.1em .4em; background:#ffa800; color:#121b26; font-family:'Oswald',sans-serif; font-size:1.35em; font-weight:500; letter-spacing:.03em; white-space:nowrap; box-shadow:0 10px 26px rgba(0,0,0,.5); opacity:0; transform:translate(-50%,-50%) scale(.4); transition:opacity .25s ease, transform .3s cubic-bezier(.3,1.4,.5,1); pointer-events:none; }
       .merch-compare .cmp-item:hover .cmp-more, .merch-compare .cmp-item:focus-visible .cmp-more { opacity:1; transform:translate(-50%,-50%) scale(1); pointer-events:auto; }
       .merch-compare .cmp-more:hover { background:#65b7a7; color:#fff; }
-      @media (hover:none) { .merch-compare .cmp-more { position:static; display:table; margin:8px auto 0; opacity:1; transform:none; pointer-events:auto; } }
+      @media (hover:none), (max-width:760px) { .merch-compare .cmp-more, .merch-compare .cmp-item:hover .cmp-more, .merch-compare .cmp-item:focus-visible .cmp-more { position:static; display:table; margin:8px auto 0; opacity:1; transform:none; pointer-events:auto; } }
       .merch-compare.focusing .cmp-item:not(.active) { opacity:.25; filter:grayscale(.7) blur(1px); }
       .merch-compare .cmp-item.active { visibility:hidden; }
       .story-box { position:fixed; inset:0; z-index:30; display:flex; align-items:center; justify-content:center; padding:3vh 3vw; box-sizing:border-box; background:rgba(8,12,18,0); transition:background .3s; cursor:zoom-out; }
@@ -251,6 +251,12 @@
       .story-logos img { height:min(22vh,200px) !important; max-width:30vw; }
       .story-logos .cmp-row.stack .old img { height:min(16vh,150px) !important; max-width:22vw; }
       .story-logos .arrow { display:none; }
+      .merch-compare img, .story-logos img { object-fit:contain; }
+      @media (max-width:760px){
+        .merch-grid[data-g="logos"] .merch-compare .cmp-row.stack, .story-logos .cmp-row.stack { flex-direction:column; gap:18px !important; }
+        .merch-grid[data-g="logos"] .merch-compare .cmp-row.stack .old img, .story-logos .cmp-row.stack .old img { width:38vw !important; max-width:none !important; height:auto !important; }
+        .merch-grid[data-g="logos"] .merch-compare .cmp-row.stack .new img, .story-logos .cmp-row.stack .new img { height:min(28vh,190px) !important; width:auto; max-width:70vw; }
+      }
       .story-text { display:grid; grid-template-columns:1fr 1fr; gap:16px 30px; }
       .story-text > div { opacity:0; transform:translateY(12px); transition:opacity .35s, transform .35s; }
       .story-box.in .story-text > div { opacity:1; transform:none; }
@@ -301,7 +307,7 @@
 <div class="section group">
       <div class="col span_1_of_2">
                  <a href="demos/RebuildDemo/story.html">
-				<img src="images/YamahaPoster.png" alt="Engine Rebuild Challenge" class="poster">
+				<img src="images/YamahaPoster.jpg" alt="Engine Rebuild Challenge" class="poster" loading="lazy" decoding="async">
 					 </a>
                 <h2>Scenario-Based Learning | Can you rebuild a 4-cycle engine?</h2>
                 <p class="demo">Can you rebuild a 4-cycle engine? In this Articulate Storyline scenario, learners rebuild a motorcycle engine. People learn by doing and getting good feedback. Every choice shows its consequences. A short demo reinforces what they've covered. A running score shows how close they are. It feels like a game. It builds real skill.</p>
@@ -311,7 +317,7 @@
 		  
       </div>
       <div class="col span_1_of_2">
-                <a href="https://www.youtube.com/playlist?list=PLKdIRbjdmxgeDSVBZhEFyrzIIi9zjO3Mc"><img src="images/Intro.jpg" alt="Introduction to Supported Decision Making" class="poster"></a>
+                <a href="https://www.youtube.com/playlist?list=PLKdIRbjdmxgeDSVBZhEFyrzIIi9zjO3Mc"><img src="images/Intro.jpg" alt="Introduction to Supported Decision Making" class="poster" loading="lazy" decoding="async"></a>
                 <h2>Instructional Video Series | Supported Decision Making</h2>
                 <p class="demo">Nobody learns much from an hour of online PowerPoint. It's too long, too dry, and too easy to tune out. So I turned Jonathan Martinis's 1-hour presentation into a short video series. I broke the content into chunks and planned the shoot. I recorded with pro cameras and mics, then edited in Adobe Premiere and Photoshop. Afterward, learners discussed how they'd apply it at work.</p>
                 <a class="button demo" href="https://www.youtube.com/playlist?list=PLKdIRbjdmxgeDSVBZhEFyrzIIi9zjO3Mc"> View demo </a>
@@ -322,7 +328,7 @@
 
 <div class="section group">
       <div class="col span_1_of_2">
-                <a href="demos/RoundsDemo/story.html"><img src="images/RoundsPoster.png" alt="How to Perform Rounds Demo" class="poster"></a>
+                <a href="demos/RoundsDemo/story.html"><img src="images/RoundsPoster.png" alt="How to Perform Rounds Demo" class="poster" loading="lazy" decoding="async"></a>
 				<h2>Medical Software and Equipment | Demo and Simulation</h2>
                 <p class="demo">Front-line employees learned new logistics software for scanning medical equipment in hospitals. Mistakes on the floor are costly. So instead of watching a demo, they practiced hands-on in this Articulate Storyline course. Knowledge checks and a final interactive exam locked it in. Supervisors got hands-on classroom training through a train-the-trainer model. That prepared them to coach their teams in the field.</p>
                 <a class="button demo" href="demos/RoundsDemo/story.html"> View demo </a>
@@ -331,7 +337,7 @@
             
       </div>
       <div class="col span_1_of_2">
-                <a href="demos/WorkdayMobileOverview.mp4"><img src="images/workdaymobileposter.png" alt="Right to Know Demo" class="poster"></a>
+                <a href="demos/WorkdayMobileOverview.mp4"><img src="images/workdaymobileposter.png" alt="Right to Know Demo" class="poster" loading="lazy" decoding="async"></a>
 				<h2>Mobile Software Training | Workday Mobile App for Managers</h2>
                 <p class="demo">Managers learned the Workday mobile app from this Camtasia how-to video. Business software changes fast, so training has to be quick to build and update. A streamlined process made that possible. Just-in-time training puts answers in workers' hands the moment they need them. Less time in the LMS. More time back at work.</p>
                 <a class="button demo" href="demos/WorkdayMobileOverview.mp4"> View demo </a>
@@ -344,7 +350,7 @@
 <div class="section group">
       <div class="col span_1_of_2">
                  <a href="demos/DisplayDemo/story.html">
-				<img src="images/HUD.png"   alt="HUD Interaction" class="poster">
+				<img src="images/HUD.png"   alt="HUD Interaction" class="poster" loading="lazy" decoding="async">
 					 </a>
                 <h2>HUD Interaction | Information Reveal </h2>
                 <p class="demo">Learners hover over each indicator on an ATV's heads-up display to see what it does. I built it in Articulate Storyline. Adults learn best at their own pace, by discovering and building on what they know. You can't force anyone to learn. You can make it worth their time. Here, a dense dashboard becomes something to explore, not memorize.</p>
@@ -353,7 +359,7 @@
 		  
       </div>
       <div class="col span_1_of_2">
-                <a href="https://youtu.be/5yoLasnZUpY"><img src="images/CodeofConduct.jpg" alt="Code of Conduct Demo" class="poster"></a>
+                <a href="https://youtu.be/5yoLasnZUpY"><img src="images/CodeofConduct.jpg" alt="Code of Conduct Demo" class="poster" loading="lazy" decoding="async"></a>
 				<h2>Onboarding Training | Code of Conduct</h2>
                 <p class="demo">This module delivered the Department of Corrections' annual Code of Conduct training. Compliance training is easy to click through without learning a thing. This course held attention instead. A creative metaphor framed the rules. Polished presentation kept learners watching. Frequent knowledge checks locked in what mattered. The goal: staff who understand the code and why it matters. Not just another completion record.</p>
                 <a class="button demo" href="https://youtu.be/5yoLasnZUpY"> View demo </a>
@@ -365,7 +371,7 @@
 
 <div class="section group">
       <div class="col span_2_of_2 wide-card">
-                <a href="demos/Radio/presentation_html5.html"><img src="images/radio.png" alt="Right to Know Demo" class="poster"></a>
+                <a href="demos/Radio/presentation_html5.html"><img src="images/radio.jpg" alt="Right to Know Demo" class="poster" loading="lazy" decoding="async"></a>
 				<h2>Technical Training | 800 MHz Radio Operation</h2>
                 <p class="demo">This Articulate Presenter module taught Department of Corrections staff to operate 800 MHz radios. It prepared them for hands-on field training, so they arrived knowing the basics. Slides 5 and 8 simulate the radio, so learners practice before they touch real equipment. We included the full script for hearing-impaired users. Everyone can take the training.</p>
                 <a class="button demo" href="demos/Radio/presentation_html5.html"> View demo </a>
@@ -388,7 +394,7 @@
 
     <!-- Results -->
     <div class="stats">
-      <div class="stat"><b data-count="20" data-prefix="+" data-suffix="%">+20%</b>growth in BCAT 16 station membership after the rebrand. A simple, memorable cat that spells BCAT 16 gave the station a look people wanted to wear and share, and an IRL vibe that made them want to belong</div>
+      <div class="stat"><b data-count="20" data-prefix="+" data-suffix="%">+20%</b>growth in BCAT 16 membership after the rebrand and the revamped IRL experience I led and promoted as communications director. A simple, memorable cat that spells BCAT 16 gave the station a look people wanted to wear and share, and an IRL vibe that made them want to belong</div>
       <div class="stat"><b data-count="35" data-prefix="+" data-suffix="%">+35%</b>more member participation at BCAT 16. As the new brand showed up on merch, on screen, and around the station, more members stepped in to take classes and make their own shows</div>
       <div class="stat"><b data-count="78">78</b>votes away from victory. Kristel Porter's campaign brand propelled her to a close second-place finish against an incumbent with far more name recognition and money</div>
     </div>
@@ -408,14 +414,14 @@
 
     <div class="comms-grid" aria-live="polite">
       <div class="col span_1_of_3" data-type="graphics">
-        <a href="images/comms/kristel-lawn-sign.png" data-gallery="kristel"><img src="images/comms/card-kristel-brand.jpg" alt="Kristel Porter campaign branding: website, lawn sign, and sticker" class="poster"></a>
+        <a href="images/comms/kristel-lawn-sign.png" data-gallery="kristel"><img src="images/comms/card-kristel-brand.jpg" alt="Kristel Porter campaign branding: website, lawn sign, and sticker" class="poster" loading="lazy" decoding="async"></a>
         <h2>Campaign Branding | Kristel Porter for City Council</h2>
                 <p class="demo">I was Senior Digital Communications Consultant for Kristel Porter's 2021 Ward 5 City Council campaign. I designed the logo, lawn signs, and sticker in Adobe Illustrator. Bold red lettering and a leaf mark became the campaign's look. The sticker carried the "Unapologetically Northside" message and a QR code to the website. Signs, sticker, website, and video all wore one brand.</p>
                 <a class="button demo" href="images/comms/kristel-lawn-sign.png" data-gallery="kristel"> See the brand </a>
       </div>
 
       <div class="col span_1_of_3" data-type="graphics">
-        <a href="images/comms/ig-1.jpg" data-gallery="instagram"><img src="images/comms/card-instagram.jpg" alt="Six Instagram posts from the Northsiders for Kristel campaign" class="poster"></a>
+        <a href="images/comms/ig-1.jpg" data-gallery="instagram"><img src="images/comms/card-instagram.jpg" alt="Six Instagram posts from the Northsiders for Kristel campaign" class="poster" loading="lazy" decoding="async"></a>
         <h2>Instagram Posts | Northsiders for Kristel</h2>
                 <p class="demo">I shaped the campaign's Instagram strategy. The feed mixed donation asks, event invites, volunteer thank-yous, and press. Every post wore the same red and gold, so each one read as Kristel at a glance. QR codes sent people straight to donate or request a yard sign.</p>
                 <a class="button demo" href="images/comms/ig-1.jpg" data-gallery="instagram"> See the posts </a>
@@ -436,7 +442,7 @@
       </div>
 
       <div class="col span_1_of_3 span-all span-two" data-type="graphics">
-        <a href="https://kristel077.wixsite.com/mysite" target="_blank" rel="noopener"><img src="images/comms/card-kristel-site-wide.jpg" alt="The Kristel Porter campaign website, Unapologetically Northside, shown in a desktop browser and on a phone" class="poster"></a>
+        <a href="https://kristel077.wixsite.com/mysite" target="_blank" rel="noopener"><img src="images/comms/card-kristel-site-wide.jpg" alt="The Kristel Porter campaign website, Unapologetically Northside, shown in a desktop browser and on a phone" class="poster" loading="lazy" decoding="async"></a>
         <h2>Campaign Website | Northsiders for Kristel</h2>
                 <p class="demo">I led the campaign website's Wix redesign into a modern, mobile-friendly site. The home page leads with "Unapologetically Northside" and three clear asks: Join Us, Donate, and Get a Lawn Sign. Every QR code on a sticker or post landed somewhere that worked on a phone. I also advised the campaign on messaging and on Facebook and Instagram strategy.</p>
                 <a class="button demo" href="https://kristel077.wixsite.com/mysite" target="_blank" rel="noopener"> Visit the site </a>
@@ -466,7 +472,7 @@
 
     <div class="comms-grid video-grid">
       <div class="col span_1_of_3 video-card">
-        <div class="video-frame"><button type="button" class="yt-lite" data-yt="5uSDyF9NLgo" data-title="Unapologetically Northside campaign video" aria-label="Play video: Unapologetically Northside"><img src="images/comms/northside-poster.jpg" alt=""><span class="yt-play" aria-hidden="true"></span></button></div>
+        <div class="video-frame"><button type="button" class="yt-lite" data-yt="5uSDyF9NLgo" data-title="Unapologetically Northside campaign video" aria-label="Play video: Unapologetically Northside"><img src="images/comms/northside-poster.jpg" alt="" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button></div>
         <div class="video-text">
           <h2>Campaign Video | "Unapologetically Northside"</h2>
           <p class="demo">I wrote and produced "Unapologetically Northside," the video that introduced Kristel Porter to Ward 5 voters. I also oversaw the campaign's other videos and web and social content. Video gave voters a story to watch and share. It carried the same message as the signs, sticker, and website. Kristel finished just 78 votes short of unseating an incumbent with far more name recognition and money.</p>
@@ -475,7 +481,7 @@
       </div>
 
       <div class="col span_1_of_3 video-card">
-        <div class="video-frame"><button type="button" class="yt-lite" data-yt="FLBY9gufegw" data-title="Jesse Oftsie: A Person-Centered Life" aria-label="Play video: Jesse Oftsie, A Person-Centered Life"><img src="images/comms/jesse-poster.jpg" alt=""><span class="yt-play" aria-hidden="true"></span></button></div>
+        <div class="video-frame"><button type="button" class="yt-lite" data-yt="FLBY9gufegw" data-title="Jesse Oftsie: A Person-Centered Life" aria-label="Play video: Jesse Oftsie, A Person-Centered Life"><img src="images/comms/jesse-poster.jpg" alt="" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button></div>
         <div class="video-text">
           <h2>Story-Driven Video | Meet Jesse Oftsie</h2>
           <p class="demo">As producer and creative director, I had final say on the script and edit of this mini-doc, A Person-Centered Life. It introduces Jesse Oftsie. It shows how person-centered services help him live fully with friends and family and build the life he wants. Caseworkers needed a reason to embrace a demanding new way of working. After watching, they were excited to start a learning journey that would take real time and commitment.</p>
@@ -484,7 +490,7 @@
       </div>
 
       <div class="col span_1_of_3 video-card">
-        <div class="video-frame"><button type="button" class="yt-lite" data-list="PLKdIRbjdmxgeDSVBZhEFyrzIIi9zjO3Mc" data-title="Supported Decision Making video series" aria-label="Play video series: Supported Decision Making"><img src="images/Intro.jpg" alt=""><span class="yt-play" aria-hidden="true"></span></button></div>
+        <div class="video-frame"><button type="button" class="yt-lite" data-list="PLKdIRbjdmxgeDSVBZhEFyrzIIi9zjO3Mc" data-title="Supported Decision Making video series" aria-label="Play video series: Supported Decision Making"><img src="images/Intro.jpg" alt="" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button></div>
         <div class="video-text">
           <h2>Instructional Video Series | Supported Decision Making</h2>
           <p class="demo">Nobody learns much from an hour of online PowerPoint. It's too long, too dry, and too easy to tune out. So I turned Jonathan Martinis's 1-hour presentation into a short video series. I broke the content into chunks and planned the shoot. I recorded with pro cameras and mics, then edited in Adobe Premiere and Photoshop. Afterward, learners discussed how they'd apply it at work.</p>
@@ -510,14 +516,14 @@
 
     <div class="comms-grid web-grid">
       <div class="col span_1_of_3 span-all">
-        <a href="https://kristel077.wixsite.com/mysite" target="_blank" rel="noopener"><img src="images/comms/card-kristel-site-wide.jpg" alt="The Kristel Porter campaign website, Unapologetically Northside, shown in a desktop browser and on a phone" class="poster"></a>
+        <a href="https://kristel077.wixsite.com/mysite" target="_blank" rel="noopener"><img src="images/comms/card-kristel-site-wide.jpg" alt="The Kristel Porter campaign website, Unapologetically Northside, shown in a desktop browser and on a phone" class="poster" loading="lazy" decoding="async"></a>
         <h2>Campaign Website | Northsiders for Kristel</h2>
                 <p class="demo">I led the campaign website's Wix redesign into a modern, mobile-friendly site. The home page leads with "Unapologetically Northside" and three clear asks: Join Us, Donate, and Get a Lawn Sign. Every QR code on a sticker or post landed somewhere that worked on a phone. I also advised the campaign on messaging and on Facebook and Instagram strategy.</p>
                 <a class="button demo" href="https://kristel077.wixsite.com/mysite" target="_blank" rel="noopener"> Visit the site </a>
       </div>
 
       <div class="col span_1_of_3 span-all">
-        <a href="index.html"><img src="images/comms/card-website.jpg" alt="This portfolio site shown in a desktop browser and on a phone" class="poster"></a>
+        <a href="index.html"><img src="images/comms/card-website.jpg" alt="This portfolio site shown in a desktop browser and on a phone" class="poster" loading="lazy" decoding="async"></a>
         <h2>Web Design &amp; Development | This Portfolio Site</h2>
                 <p class="demo">I hand-coded this site to show my web design and development skills. HTML5, CSS, JavaScript, and jQuery on a responsive grid. No templates, no site builder. Then I enhanced it with AI. Working with Claude, I added interaction and made the design more dynamic, with count-up stats, story popups, and filterable project cards. I also added the Branding &amp; Visual Design, Video Production, Web Design, and Writing sections and set up automatic deploys from GitHub.</p>
                 <a class="button demo" href="https://github.com/Sup3rC0d3r/portfolio" target="_blank" rel="noopener"> View the code on GitHub </a>
@@ -537,14 +543,14 @@
 
     <div class="comms-grid writing-grid">
       <div class="col span_1_of_3">
-        <a href="#press" data-open="pressBox"><img src="images/comms/card-press.jpg" alt="Sunday Assembly MSP launch press release" class="poster"></a>
+        <a href="#press" data-open="pressBox"><img src="images/comms/card-press.jpg" alt="Sunday Assembly MSP launch press release" class="poster" loading="lazy" decoding="async"></a>
         <h2>Press Release &amp; Media Relations | Sunday Assembly MSP</h2>
                 <p class="demo">I was media contact for the 2014 launch of Sunday Assembly Minneapolis–Saint Paul. It's a free, radically inclusive gathering with great songs, inspiring talks, and interesting readings. I wrote the press release and member emails. I wrote a Star Tribune article about the group and represented it in a public TV interview. The launch drew 150 people. Open the card to read the release.</p>
                 <a class="button demo" href="#press" data-open="pressBox"> Read the release </a>
       </div>
 
       <div class="col span_1_of_3">
-        <a href="#script" data-open="scriptBox"><img src="images/comms/card-script.jpg" alt="Video script: I am unapologetically Northside. Kristel Porter for Ward 5 City Council" class="poster"></a>
+        <a href="#script" data-open="scriptBox"><img src="images/comms/card-script.jpg" alt="Video script: I am unapologetically Northside. Kristel Porter for Ward 5 City Council" class="poster" loading="lazy" decoding="async"></a>
         <h2>Video Script | "Unapologetically Northside"</h2>
                 <p class="demo">I wrote the script for Kristel Porter's campaign video. It opens with who she is and what she's survived, turns to what she's built, and ends with a promise to fight alongside her neighbors. Short sentences and repeated lines ("I'm someone who...") made it easy to say on camera and easy to remember.</p>
                 <a class="button demo" href="#script" data-open="scriptBox"> Read the full script </a>
@@ -634,7 +640,7 @@
       <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
       <button type="button" class="lightbox-back">&#8249; Back to all</button>
       <button type="button" class="lightbox-nav prev" aria-label="Previous image">&#8249;</button>
-      <figure class="single"><button type="button" class="figure-close" aria-label="Close image">&times;</button><img src="" alt=""><figcaption></figcaption></figure>
+      <figure class="single"><button type="button" class="figure-close" aria-label="Close image">&times;</button><img src="" alt="" loading="lazy" decoding="async"><figcaption></figcaption></figure>
       <button type="button" class="lightbox-nav next" aria-label="Next image">&#8250;</button>
       <div class="merch-grid"><h2 class="grid-title">BCAT 16: logo and merch</h2>
         <div class="merch-compare"></div>
@@ -698,7 +704,7 @@
         var c = compares[key]; cmp.hidden = !c; cmp.innerHTML = ''; cmp.classList.toggle('no-old', key === 'bcat');
         (c || []).forEach(function (r) {
           var row = document.createElement('div'); row.className = 'cmp-row';
-          row.innerHTML = '<figure class="old"><img alt=""><figcaption>Before</figcaption></figure><span class="arrow" aria-hidden="true"></span><figure class="new"><img alt=""><figcaption></figcaption></figure>';
+          row.innerHTML = '<figure class="old"><img alt="" loading="lazy" decoding="async"><figcaption>Before</figcaption></figure><span class="arrow" aria-hidden="true"></span><figure class="new"><img alt="" loading="lazy" decoding="async"><figcaption></figcaption></figure>';
           if (r.mid) { var mi = document.createElement('img'); mi.src = r.mid; mi.alt = r.midAlt; var of = row.querySelector('.old'); of.insertBefore(mi, of.querySelector('figcaption')); row.classList.add('stack'); }
           var oi = row.querySelector('.old img'), ni = row.querySelector('.new img'); oi.src = r.old; oi.alt = r.oldAlt; ni.src = r.src; ni.alt = r.alt; if (r.light) ni.className = 'new-logo';
           var nc = row.querySelector('.new figcaption'); nc.innerHTML = '<span class="hl">After</span>'; var item = row; if (r.story) { item = document.createElement('div'); item.className = 'cmp-item'; item.tabIndex = 0; item.setAttribute('role', 'button'); item.setAttribute('aria-label', 'Open the story behind ' + r.cap.replace(/^After: /, '') + "'s logo"); item.appendChild(row); var more = document.createElement('span'); more.className = 'cmp-more'; more.textContent = 'See the story'; item.appendChild(more);
@@ -914,7 +920,7 @@
            
 			
           <div class="col span_1_of_3">
-                <a href="https://youtu.be/rplcJoyswkE"><img src="images/bonding_2016.jpg" alt="Bonding Video" class="poster"></a>
+                <a href="https://youtu.be/rplcJoyswkE"><img src="images/bonding_2016.jpg" alt="Bonding Video" class="poster" loading="lazy" decoding="async"></a>
             <h2>Human Services Funding</h2>
               <p class="demo">In this project, I produced explainer videos about DHS funding proposals for the 2016 legislative session. I worked directly with the DHS Commissioner, and her communications team on this project.</p>
               <a class="button demo" href="https://youtu.be/rplcJoyswkE"> View demo </a>
@@ -923,7 +929,7 @@
             </div>
             
       
-                     <a href="https://youtu.be/FLBY9gufegw"><img src="images/Jesse.jpg" alt="Jesse Oftsie - A Person-Centered Life" class="poster"></a>
+                     <a href="https://youtu.be/FLBY9gufegw"><img src="images/Jesse.jpg" alt="Jesse Oftsie - A Person-Centered Life" class="poster" loading="lazy" decoding="async"></a>
             
 				<h2>Producer - Jesse Oftsie A Person-Centered Life</h2>
                 <p class="demo"I served as producer and creative director with final say over the script and final edit. Most of the work was done by a prodcution team on only a $5000 contract. Serving producer and creative director. Meet Jesse Oftsie. Learn how person-centered services help Jesse participate fully with his friends and family and build the life he wants.</p>
