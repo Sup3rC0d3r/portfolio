@@ -352,3 +352,5 @@ form input, textarea {
 .footer-bottom p { margin:0; max-width:46em; }
 .footer-bottom a { color:#c9d6e2; }
 .footer-box { background-color:#ffa800; color:#fff; padding:.8em 1em; max-width:15em; text-align:center; }
+/* keep footer band the same width as the content, even where it sits outside #container */
+.section:has(> .footer) { width:min(1181px, 96.8%); margin:1.6% auto; }
