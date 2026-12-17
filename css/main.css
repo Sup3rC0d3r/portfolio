@@ -493,3 +493,14 @@ h1 .hl, h1 span.hl { color:#ffa800; font-family:inherit !important; font-weight:
 .work-group > h1.group-title + .section > .col { border-top:5px solid #396890; padding-top:20px; padding-bottom:12px; }
 .work-group > h1.group-title + .section > .col p { font-size:1.08em; max-width:68ch; }
 .work-group > h1.group-title#pageHeader { margin-bottom:0; }
+/* TAB LOOK: heading label sits on a blue top edge */
+.col.tab-card { border-top:5px solid #396890; }
+.col.tab-card > h1.tab { margin:-24px 0 18px -28px; }
+.col.wide-card.tab-card > h1.tab { margin:-24px 0 18px 0; }
+@media only screen and (max-width:650px) {
+  .col.tab-card > h1.tab { margin:-18px 0 14px -18px; }
+  .col.wide-card.tab-card > h1.tab { margin:-18px 0 14px -18px; }
+}
+#pageHeader { margin-bottom:0; }
+#pageHeader + .section { margin-top:0; }
+#pageHeader + .section > .col { border-top:5px solid #396890; }
