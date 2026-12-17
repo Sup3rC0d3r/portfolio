@@ -49,6 +49,11 @@
       .clipping .np-box { break-inside:avoid; border:1px solid #22201b; padding:.6em .8em; text-align:left; font-size:.95em; }
       .clipping .np-foot { margin:.8em 0 0; font-size:.8em; color:#5d574a; text-align:right; font-style:italic; }
       @media (max-width:700px){ .clipping { padding:1.6em 1.3em; } .clipping .np-cols { column-count:1; text-align:left; } .clipping .np-head { font-size:1.6em; } }
+      .comms-grid > .col.span-all { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); grid-template-rows:auto 1fr auto; column-gap:32px; align-items:start; }
+      .comms-grid > .col.span-all > a:first-child { grid-column:1; grid-row:1 / span 3; }
+      .comms-grid > .col.span-all > :not(:first-child) { grid-column:2; }
+      .comms-grid > .col.span-all > .button { align-self:end; }
+      @media (max-width:800px){ .comms-grid > .col.span-all { display:block; } }
       .script-more { display:flex; justify-content:center; margin-top:1em; }
       .script-more .button { width:auto; padding-left:1.6em; padding-right:1.6em; }
       dialog.script-box { width:min(980px,94vw); max-height:92vh; padding:0; border:0; background:transparent; overflow:visible; }
@@ -265,6 +270,7 @@
             <li role="option" data-show="graphics" aria-selected="false"><b>graphics</b><small>Logos, lawn signs, stickers, and social posts</small><span class="picker-count" data-for="graphics"></span></li>
             <li role="option" data-show="video" aria-selected="false"><b>video</b><small>Campaign video and story-driven mini-docs</small><span class="picker-count" data-for="video"></span></li>
             <li role="option" data-show="copy" aria-selected="false"><b>copy</b><small>Press releases, scripts, and media relations</small><span class="picker-count" data-for="copy"></span></li>
+            <li role="option" data-show="web" aria-selected="false"><b>web</b><small>Websites and front-end code</small><span class="picker-count" data-for="web"></span></li>
           </ul>
         </div>
       </div>
@@ -319,6 +325,13 @@
         <h2>Community TV Rebrand | BCAT 16</h2>
                 <p class="demo">At BCAT 16, Bloomington's community access TV station, I refreshed the brand. New logo. New motto: "Made Locally. Watched Globally." The logo is a cat whose body spells BCAT 16. Friendly and memorable. I also ran promotional events that brought people into the station. Membership grew 20%. Member participation grew 35%. A clear brand and good events build real community.</p>
                 <a class="button demo" href="images/comms/bcat16-logo.png" data-gallery="bcat"> See the logo and merch </a>
+      </div>
+
+      <div class="col span_1_of_3 span-all" data-type="web">
+        <a href="index.html"><img src="images/comms/card-website.jpg" alt="This portfolio site shown in a desktop browser and on a phone" class="poster"></a>
+        <h2>Web Design &amp; Development | This Portfolio Site</h2>
+                <p class="demo">I hand-coded this site to show my web design and development skills. HTML5, CSS, JavaScript, and jQuery on a responsive grid. No templates, no site builder. Then I enhanced it with AI, working with Claude to sharpen the copy, refresh the design, add this Communication &amp; Design section, and set up automatic deploys from GitHub.</p>
+                <a class="button demo" href="https://github.com/Sup3rC0d3r/portfolio" target="_blank" rel="noopener"> View the code on GitHub </a>
       </div>
 
       <div class="col span_1_of_3 video-card" data-type="video">
