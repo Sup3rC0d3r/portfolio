@@ -739,3 +739,17 @@ header .header-text { border-left:0; padding-left:12px; }
 #siteHeader .sub { margin-top:.5em; }
 #siteHeader .sub::before { content:""; display:block; width:4.4em; height:4px; background:#ffa800; margin:0 0 .75em; border-radius:2px; }
 @media only screen and (max-width:650px) { #siteHeader .sub::before { height:3px; width:5em; margin-bottom:.65em; } }
+#siteHeader .sub { font-size:.44em; }
+#siteHeader .sub::before { width:5em; }
+header img#logo { width:5.8em; }
+@media only screen and (max-width:800px) { header img#logo { width:4.6em; } }
+@media only screen and (max-width:650px) { #siteHeader .sub { font-size:.4em; } header img#logo { width:3.9em; } }
+/* Header: subtitle beside name on wide screens, hidden on phones */
+@media only screen and (min-width:801px) {
+  #siteHeader { display:flex; align-items:center; }
+  #siteHeader .gold { margin-left:.22em; }
+  #siteHeader .sub { margin:0 0 0 .9em; padding:.15em 0 .15em .9em; border-left:4px solid #ffa800; }
+  #siteHeader .sub::before { display:none; }
+}
+@media only screen and (min-width:801px) and (max-width:1200px) { #siteHeader .sub br.hb { display:none; } }
+@media only screen and (max-width:650px) { #siteHeader .sub { display:none; } }
