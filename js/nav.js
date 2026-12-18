@@ -53,7 +53,7 @@ $(function () {
   var $foot = $('footer.footer').first().closest('.section.group');
   if (!$foot.length) return;
   var items = [
-    ['index.html', 'Start', 'Here', 'images/logo-color.png', ' sm-logo'],
+    ['index.html', 'Start', 'Here', 'images/logo-ridge.svg', ' sm-logo'],
     ['about.html', 'Who I', 'Am', 'images/profile-2025.jpg'],
     ['resume.html', 'What I', 'Do', 'images/idea-media.png'],
     ['demos.html#learning', 'Learning', 'Experiences', 'images/HUD.png'],

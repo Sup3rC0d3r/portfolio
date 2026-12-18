@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="McCrorey Media logo">
+  <rect width="100" height="100" rx="20" fill="#396890"/>
+  <circle id="sun" cx="72" cy="30" r="9" fill="#ffa800"/>
+  <path id="ridge" d="M14 76 L27 44 L37 64 L49 36 L60 60 L71 46 L86 76" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
