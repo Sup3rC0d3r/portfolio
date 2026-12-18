@@ -57,20 +57,23 @@
       requestAnimationFrame(step);
     }
     function home() {
-      // Roll in from off screen along the ground, climb the ridge peak to peak,
+      // Fall in from above the screen, land at the foot of the logo, climb the ridge peak to peak,
       // settle into place, then burst rays and play a little chiptune.
       var L = logo.getBoundingClientRect(), k = L.width / 100;
-      var off = -(L.left + 3 * r) / k;                 // just past the left edge of the screen, in logo units
+      var midX = -(L.left / 2) / k;                    // halfway between the screen edge and the logo, in logo units
+      var top = -(L.top + 3 * r) / k;                  // just above the top of the screen
       function P(X, Y, sc) { return 'translate(' + (L.left + X * k) + 'px,' + (L.top + Y * k) + 'px) scale(' + (sc || 1) + ')'; }
       ball.style.opacity = 1; scale = 1;
       var anim = ball.animate([
-        { transform: P(off, 68), easing: 'ease-out' },
-        { transform: P(4, 68), offset: .3, easing: 'ease-in-out' },     // roll in along the ground
-        { transform: P(20, 24.5), offset: .44, easing: 'ease-out' },   // up the first slope
-        { transform: P(33, 8), offset: .52, easing: 'ease-in' },       // hop
-        { transform: P(46, 14.5), offset: .6, easing: 'ease-out' },    // tallest peak
-        { transform: P(59, 4), offset: .68, easing: 'ease-in' },       // hop
-        { transform: P(71, 26.5), offset: .77, easing: 'ease-out' },   // last peak
+        { transform: P(midX, top), easing: 'cubic-bezier(.45,0,.9,.6)' },  // fall in from above the screen
+        { transform: P(4, 68), offset: .26, easing: 'ease-out' },         // land right at the foot of the logo
+        { transform: P(7, 56), offset: .31, easing: 'ease-in' },          // small bounce
+        { transform: P(10, 61), offset: .36, easing: 'ease-in-out' },
+        { transform: P(20, 24.5), offset: .48, easing: 'ease-out' },      // roll up the first slope
+        { transform: P(33, 8), offset: .55, easing: 'ease-in' },          // hop
+        { transform: P(46, 14.5), offset: .62, easing: 'ease-out' },      // tallest peak
+        { transform: P(59, 4), offset: .69, easing: 'ease-in' },          // hop
+        { transform: P(71, 26.5), offset: .77, easing: 'ease-out' },      // last peak
         { transform: P(73, 15), offset: .86, easing: 'ease-in' },      // little settle hop
         { transform: P(74, 22), offset: .94, easing: 'ease-out' },
         { transform: P(74, 21), offset: .97, easing: 'ease-in' },
