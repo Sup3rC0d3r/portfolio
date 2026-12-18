@@ -75,8 +75,13 @@
         [-8, 72, top],                  // fall in from above, hit the lower slope
         [20, 24.5, sky],                // huge bounce almost to the top of the screen, land on the first peak
         [46, 14.5, 2],                  // hop to the second (tallest) peak
-        [74, 22, -4],                   // hop home
-        [74, 22, 8], [74, 22, 15], [74, 22, 19.5]   // settling bounces
+        [46, 14.5, 3], [46, 14.5, 9.5]  // bounce on that peak, then a smaller one
+      ];
+      // From the second peak it rolls home along the ridge: over the crest, down
+      // into the valley (speeding up), up the far side (slowing), and settles.
+      var roll = [                      // [x, y, seconds, easing] in logo units
+        [50, 17, .14, 'in'], [59, 42, .26, 'in'], [68, 30, .2, 'out'],
+        [72, 26.5, .16, 'out'], [74.6, 21.4, .2, 'io'], [74, 22, .18, 'io']
       ];
       var segs = [], px = X(midX), py = Y(top), T = 0;
       pts.forEach(function (q) {
@@ -93,8 +98,18 @@
         x = g1.x0 + (g1.x1 - g1.x0) * (u / g1.d);
         y = g1.ya + 0.5 * G * (u - g1.t1) * (u - g1.t1);
         place();
-        if (t < T) requestAnimationFrame(fly); else done();
+        if (t < T) requestAnimationFrame(fly); else rollHome(0, X(46), Y(14.5), now);
       })(t0);
+      function ease(u, e) { return e === 'in' ? u * u : e === 'out' ? 1 - (1 - u) * (1 - u) : u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u); }
+      function rollHome(i, sx, sy, start) {
+        if (i >= roll.length) return done();
+        var q = roll[i], tx = X(q[0]), ty = Y(q[1]);
+        (function go(now) {
+          var u = Math.min((now - start) / 1000 / q[2], 1), e = ease(u, q[3]);
+          x = sx + (tx - sx) * e; y = sy + (ty - sy) * e; place();
+          if (u < 1) requestAnimationFrame(go); else rollHome(i + 1, tx, ty, now);
+        })(start);
+      }
       function done() {
         logo.setAttribute('src', SRC);
         if (cta) cta.classList.remove('sun-over');
