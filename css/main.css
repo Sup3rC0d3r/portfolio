@@ -923,3 +923,14 @@ header img#logo { width:5.8em; }
 @media only screen and (max-width:800px) {
   .acc-wrap .acc, .acc-wrap .acc:last-child, body.acc-page .acc-wrap .see-more { margin:0 !important; }
 }
+/* "See more" on phones = see more of my work: only the work tiles */
+.sm-ext { display:none; }
+@media only screen and (max-width:800px) {
+  .sm-ext { display:inline; }
+  .see-more .sm-tile:not([href^="demos.html"]) { display:none !important; }
+}
+@media only screen and (max-width:800px) {
+  .sm-ext { font:inherit; }
+  body:not(:has(.work-group)) .see-more .sm-tile[href="demos.html#learning"] { grid-column:1 / -1; aspect-ratio:2 / 1; }
+}
+.see-more-btn .sm-txt, .see-more-btn .sm-ext { font-family:'Oswald',sans-serif; }

@@ -63,7 +63,7 @@ $(function () {
     ['demos.html#writing', 'Writing &amp;', 'Copy', 'images/comms/card-press.jpg']
   ];
   var cur = here + (location.hash || '');
-  var html = '<div class="see-more"><button type="button" class="see-more-btn" aria-expanded="false" aria-controls="seeMorePanel">See more <span class="sm-caret" aria-hidden="true"></span></button>' +
+  var html = '<div class="see-more"><button type="button" class="see-more-btn" aria-expanded="false" aria-controls="seeMorePanel"><span class="sm-txt">See more<span class="sm-ext"> of my work</span></span> <span class="sm-caret" aria-hidden="true"></span></button>' +
     '<div class="see-more-panel" id="seeMorePanel" hidden><div class="sm-grid">';
   items.forEach(function (it) {
     if (it[0] === cur || (it[0] === 'index.html' && here === 'index.html')) return;
