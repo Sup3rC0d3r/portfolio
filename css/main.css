@@ -939,3 +939,22 @@ header img#logo { width:5.8em; }
 @media only screen and (max-width:800px) {
   body:not(.numbers-page) .stats, body:not(.numbers-page) .stats-title { display:none !important; }
 }
+/* Work page, phones: each card is a blue dropdown with a thumbnail */
+.acc-thumb { display:none; }
+@media only screen and (max-width:800px) {
+  .work-group .section.group:has(.work-acc) { margin:0 !important; }
+  .work-group .comms-grid:has(.work-acc) { gap:0 !important; }
+  .work-group .col.work-acc { padding:0 !important; margin:0 !important; border:0 !important; background:none !important; box-shadow:none !important; height:auto !important; min-height:0 !important; }
+  .work-acc .acc-card .acc-btn { font-size:.78em; line-height:1.2; padding:.6em .85em .6em .6em; }
+  .work-acc h2 { margin:0 !important; }
+  .acc-thumb { display:block; flex:none; width:58px; height:58px; object-fit:cover; border:2px solid #ffa800; margin:0 .2em 0 0; }
+  .work-acc .acc-body { padding:16px 14px 18px !important; background:#fff; }
+  .work-acc .acc-body .button, .work-acc .acc-body a.button { position:static !important; }
+}
+
+/* Phones: popup title + gallery start below the close button */
+@media only screen and (max-width:800px) {
+  .lightbox.grid { align-items:flex-start !important; padding-top:68px !important; }
+  .lightbox.grid .merch-grid { max-height:calc(100vh - 80px) !important; max-height:calc(100dvh - 80px) !important; }
+  .lightbox.grid .lightbox-close { top:12px; z-index:5; }
+}

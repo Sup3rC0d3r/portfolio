@@ -66,12 +66,17 @@
       })(0);
     }
   }
-  // Learning Experiences cards: the title opens the description and the demo button (phones only,
-  // because desktop card layout lines the buttons up along the bottom of each row).
+  // Work page cards (phones): each card becomes a blue dropdown with a thumbnail of its image;
+  // opening it shows the full image, the description and the buttons.
   if (page === 'demos.html' && window.innerWidth <= 800) {
-    $('#learning .col').each(function () {
-      var $h = $(this).children('h2').first();
-      if ($h.length) make($h, $h.nextAll(), 'acc-card');
+    $('.work-group .col').each(function () {
+      var $c = $(this), $h = $c.find('h2').first();
+      if (!$h.length) return;
+      var src = $c.find('img').first().attr('src');
+      $c.prepend($h);                       // title first, everything else folds under it
+      make($h, $h.nextAll(), 'acc-card');
+      $c.addClass('acc-wrap work-acc');
+      if (src) $h.find('.acc-btn').prepend('<img class="acc-thumb" src="' + src + '" alt="" loading="lazy">');
     });
   }
 })();
