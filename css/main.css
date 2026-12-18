@@ -907,3 +907,10 @@ header img#logo { width:5.8em; }
   body:has(.m-home) .see-more { display:none !important; }
   .footer .linkedin-btn { display:flex; width:100%; justify-content:center; box-sizing:border-box; }
 }
+/* Phones: more breathing room on Start Here */
+@media only screen and (max-width:800px) {
+  .m-home { margin:24px 0 40px; }
+  .m-home .m-tiles { gap:18px; }
+  .m-home .m-label { margin:40px 4px 18px; }
+  .m-home .m-label:first-of-type { margin-top:12px; }
+}
