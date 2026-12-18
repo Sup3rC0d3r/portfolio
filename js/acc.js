@@ -103,16 +103,28 @@
     document.addEventListener('click', function (e) {
       if (window.innerWidth > 800) return;
       var tile = e.target.closest && e.target.closest('.wc-card .wc-tile');
-      if (!tile || $pop[0].contains(tile)) return;
+      if (!tile || tile._bypass || $pop[0].contains(tile)) return;
       e.preventDefault(); e.stopPropagation();
+      if (tile._opening) return; tile._opening = true; tile.classList.add('pressed');
+      setTimeout(function () { tile.classList.remove('pressed'); tile._opening = false; openPop(tile); }, 220);
+    }, true);
+    function openPop(tile) {
       var $c = $(tile).closest('.wc-card'), $in = $pop.find('.cp-inner').empty();
       var $t = $(tile).clone(); $t.find('[id]').removeAttr('id'); $t.find('a, button').attr('tabindex', '-1');
       $in.append($t);
       $c.find('p.demo').first().clone().removeAttr('id').addClass('cp-desc').appendTo($in);
       var $orig = $c.find('.button').first();
-      if ($orig.length) $('<button type="button" class="button cp-go"></button>').text($.trim($orig.text())).on('click', function () { closePop(); setTimeout(function () { $orig[0].click(); }, 50); }).appendTo($in);
+      function go() { closePop(); setTimeout(function () { if ($orig.length) { $orig[0].click(); return; } var el = $(tile).find('a, .yt-lite, .video-frame').first()[0]; if (!el) return; tile._bypass = true; el.click(); tile._bypass = false; }, 50); }
+      if ($orig.length) $('<button type="button" class="button cp-go"></button>').text($.trim($orig.text())).on('click', go).appendTo($in);
+      $t.attr({ role: 'button', tabindex: '0', 'aria-label': 'Open ' + $.trim($c.find('h2').first().text()) }).on('click', go);
       $('body').addClass('cp-lock'); $pop[0].showModal(); $pop.find('.cp-inner').scrollTop(0);
-    }, true);
+    }
+    // Press feedback on nav tiles too (pop + green border), phones
+    document.addEventListener('touchstart', function (e) {
+      var t = e.target.closest && e.target.closest('.m-tile, .see-more .sm-tile');
+      if (!t) return; t.classList.add('pressed');
+      setTimeout(function () { t.classList.remove('pressed'); }, 350);
+    }, { passive: true });
     $(document).on('click', '.lm-btn', function () {
       var $l = $(this).closest('.learn-more').toggleClass('open');
       $(this).attr('aria-expanded', $l.hasClass('open'));
