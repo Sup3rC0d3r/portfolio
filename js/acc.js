@@ -139,7 +139,12 @@
         if (/\.(mp4|webm|m4v)(\?|$)/i.test(lh)) {
           var v = document.createElement('video');
           v.src = lh; v.controls = true; v.autoplay = true; v.setAttribute('playsinline', ''); v.className = 'cp-video';
-          $t.replaceWith(v); $in.find('.cp-go').remove(); try { v.play(); } catch (e) {} return;
+          $t.replaceWith(v); $in.find('.cp-go').remove(); try { v.play(); } catch (e) {}
+          // The Workday mp4 goes full screen on tap (his call)
+          try { if (v.requestFullscreen) v.requestFullscreen(); else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen(); } catch (e) {}
+          v.addEventListener('play', function () { if (document.fullscreenElement || document.webkitFullscreenElement) return; try { if (v.requestFullscreen) v.requestFullscreen(); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); } catch (e) {} });
+          if (!v.requestFullscreen && v.webkitEnterFullscreen) v.addEventListener('loadedmetadata', function () { try { v.webkitEnterFullscreen(); } catch (e) {} }, { once: true });
+          return;
         }
         // A link to a demo or site: go straight there; the popup stays until the new page loads
         var link = $orig.length ? $orig[0] : $(tile).find('a[href]')[0];
