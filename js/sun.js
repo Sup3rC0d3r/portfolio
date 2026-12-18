@@ -1,5 +1,5 @@
-/* Logo easter egg: hover the logo and the sun drops onto the menu bar,
-   rolls along it, falls off the end, then pops back into place. */
+/* Logo easter egg: hover the logo and the sun drops onto the menu bar, rolls
+   off the end, ping-pongs between the screen edge and the page as it falls into the chasm, then pops back. */
 (function () {
   var logo = document.getElementById('logo');
   if (!logo || !window.requestAnimationFrame) return;
@@ -23,8 +23,11 @@
     document.body.appendChild(ball);
     logo.setAttribute('src', NOSUN);
 
-    var g = 2600, vx = 0, vy = -260, phase = 'drop', bounces = 0, last = performance.now();
-    function place() { ball.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
+    var g = 2600, vx = 0, vy = -260, phase = 'drop', bounces = 0, gutter = false, scale = 1, last = performance.now();
+    function squash(right) {
+      if (ball.animate) ball.animate([{ borderRadius: '50%' }, { borderRadius: right ? '42% 58% 58% 42% / 50%' : '58% 42% 42% 58% / 50%' }, { borderRadius: '50%' }], { duration: 140 });
+    }
+    function place() { ball.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')'; ball.style.opacity = Math.min(1, scale * 1.6); }
     place();
 
     function step(now) {
@@ -39,17 +42,23 @@
         }
       } else if (phase === 'roll') {
         vx = Math.min(vx + 420 * dt, 650); x += vx * dt; y = floor;
-        if (x > nr.right) phase = 'fall';            // centre is past the ledge
+        if (x > nr.right) { phase = 'fall'; gutter = window.innerWidth - nr.right > 2 * r + 12; }
       } else if (phase === 'fall') {
-        vy += g * dt; x += vx * dt; y += vy * dt;
-        if (y - r > window.innerHeight || x - r > window.innerWidth) return home();
+        // Off the menu: ping-pong between the screen edge and the page container,
+        // losing momentum each hit, while gravity pulls it down toward the chasm.
+        vy = Math.min(vy + 1400 * dt, 520); x += vx * dt; y += vy * dt;
+        var wallR = window.innerWidth - r, wallL = (gutter && y > nr.top) ? nr.right + r : r;
+        if (x > wallR && vx > 0) { x = wallR; vx = -vx * 0.72; squash(true); }
+        else if (x < wallL && vx < 0) { x = wallL; vx = -vx * 0.72; squash(false); }
+        if (Math.abs(vx) < 70 || y > window.innerHeight * 0.85) scale = Math.max(scale - 0.9 * dt, 0.05);
+        if (scale <= 0.06 || y - r > window.innerHeight) return home();
       }
       place();
       requestAnimationFrame(step);
     }
     function home() {
       x = homeX; y = homeY;
-      ball.style.transition = 'none';
+      ball.style.transition = 'none'; ball.style.opacity = 1;
       ball.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(0)';
       ball.offsetWidth; // reflow
       ball.style.transition = 'transform .45s cubic-bezier(.3,1.8,.5,1)';
