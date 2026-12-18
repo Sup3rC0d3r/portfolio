@@ -453,7 +453,7 @@
       <div class="col span_1_of_3 span-all span-two" data-type="graphics">
         <a href="demos/kristel-site/index.html"><img src="images/comms/card-kristel-site-wide.jpg" alt="The Kristel Porter campaign website, Unapologetically Northside, shown in a desktop browser and on a phone" class="poster" loading="lazy" decoding="async"></a>
         <h2>Campaign Website | Northsiders for Kristel</h2>
-                <p class="demo">I led the campaign website's Wix redesign into a modern, mobile-friendly site. The home page leads with "Unapologetically Northside" and three clear asks: Join Us, Donate, and Get a Lawn Sign. Every QR code on a sticker or post landed somewhere that worked on a phone. I also advised the campaign on messaging and on Facebook and Instagram strategy.</p>
+                <p class="demo"><strong>My role:</strong> Senior Digital Communications Consultant for Kristel Porter's 2021 Ward 5 City Council campaign. <strong>What I did:</strong> I led the Wix redesign into a modern, mobile-friendly site. I upgraded its branding and organization, designed the new logo, brought professional consistency to every page, and put the highest-impact pages and buttons first. The home page leads with "Unapologetically Northside" and three clear asks: Join Us, Donate, and Get a Lawn Sign. Every QR code on a sticker or post landed somewhere that worked on a phone. I also advised the campaign on messaging and on Facebook and Instagram strategy. <strong>The result:</strong> Kristel finished 78 votes short of unseating an incumbent with far more name recognition and money.</p>
                 <a class="button demo" href="demos/kristel-site/index.html"> Visit the site </a>
       </div>
 
@@ -527,7 +527,7 @@
       <div class="col span_1_of_3 span-all">
         <a href="demos/kristel-site/index.html"><img src="images/comms/card-kristel-site-wide.jpg" alt="The Kristel Porter campaign website, Unapologetically Northside, shown in a desktop browser and on a phone" class="poster" loading="lazy" decoding="async"></a>
         <h2>Campaign Website | Northsiders for Kristel</h2>
-                <p class="demo">I led the campaign website's Wix redesign into a modern, mobile-friendly site. The home page leads with "Unapologetically Northside" and three clear asks: Join Us, Donate, and Get a Lawn Sign. Every QR code on a sticker or post landed somewhere that worked on a phone. I also advised the campaign on messaging and on Facebook and Instagram strategy.</p>
+                <p class="demo"><strong>My role:</strong> Senior Digital Communications Consultant for Kristel Porter's 2021 Ward 5 City Council campaign. <strong>What I did:</strong> I led the Wix redesign into a modern, mobile-friendly site. I upgraded its branding and organization, designed the new logo, brought professional consistency to every page, and put the highest-impact pages and buttons first. The home page leads with "Unapologetically Northside" and three clear asks: Join Us, Donate, and Get a Lawn Sign. Every QR code on a sticker or post landed somewhere that worked on a phone. I also advised the campaign on messaging and on Facebook and Instagram strategy. <strong>The result:</strong> Kristel finished 78 votes short of unseating an incumbent with far more name recognition and money.</p>
                 <a class="button demo" href="demos/kristel-site/index.html"> Visit the site </a>
       </div>
 
@@ -921,6 +921,28 @@
       }, { threshold: .5 });
       stats.forEach(function (el) { render(el, 0); });
       document.querySelectorAll('.stats').forEach(function (row) { io.observe(row); });
+    })();
+    </script>
+    <script>
+    /* Kristel site round trip: remember which section the card was opened from, and on return bring that card back into view */
+    (function () {
+      var SEL = 'a[href="demos/kristel-site/index.html"]';
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest) return;
+        var col = e.target.closest('.col'), a = e.target.closest(SEL);
+        var g = (a && a.closest('.work-group')) || (col && col.querySelector(SEL) && col.closest('.work-group'));
+        if (g) { try { sessionStorage.setItem('kpFrom', g.id); } catch (err) {} }
+      }, true);
+      var ret; try { ret = sessionStorage.getItem('kpReturn'); sessionStorage.removeItem('kpReturn'); } catch (err) {}
+      if (!ret) return;
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var g = document.getElementById(ret) || document, a = g.querySelector(SEL); if (!a) return;
+          var card = a.closest('.col') || a, el = card.offsetParent ? card : a;
+          var r = el.getBoundingClientRect(), room = window.innerHeight - 110;
+          window.scrollTo(0, window.pageYOffset + r.top - (r.height < room ? (window.innerHeight - r.height) / 2 : 100));
+        }, 250);
+      });
     })();
     </script>
 </body>

@@ -55,6 +55,19 @@
       var i = starts.indexOf(s); if (i > -1) cur = i;
       if (cur !== null) { groupOf[cur] = groupOf[cur] || []; groupOf[cur].push(s); }
     });
+    // inside a tab, every section after the first folds under its red band; click the band to open it
+    Object.keys(groupOf).forEach(function (k) {
+      groupOf[k].slice(1).forEach(function (s) {
+        var h = s.querySelector(':scope > .band'); if (!h) return;
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'band-toggle'; b.setAttribute('aria-expanded', 'false');
+        while (h.firstChild) b.appendChild(h.firstChild);
+        var ic = document.createElement('span'); ic.className = 'bt-ic'; ic.setAttribute('aria-hidden', 'true'); b.appendChild(ic);
+        h.appendChild(b); s.classList.add('fold', 'is-closed');
+        b.addEventListener('click', function () {
+          var closed = s.classList.toggle('is-closed'); b.setAttribute('aria-expanded', String(!closed));
+        });
+      });
+    });
     // phones get one dropdown in place of the button stack
     var pick = document.createElement('label'), sel = document.createElement('select');
     pick.className = 'tab-pick'; pick.appendChild(document.createTextNode('Choose a section'));
@@ -82,6 +95,19 @@
     var di = def ? starts.findIndex(function (s) { return s && s.id === def; }) : 0;
     show(fromHash > -1 ? fromHash : (di > -1 ? di : 0));
   }
+  // back to the portfolio: return to the section the visitor came from, with the website card in view
+  var back = document.querySelector('.back-pf');
+  if (back) {
+    try { var from = sessionStorage.getItem('kpFrom'); if (from) back.setAttribute('href', '../../demos.html#' + from); } catch (e) {}
+    back.addEventListener('click', function () { try { sessionStorage.setItem('kpReturn', sessionStorage.getItem('kpFrom') || 'web'); } catch (e) {} });
+  }
+  // back to top, once the page has been scrolled a screen or so
+  var top = document.createElement('button'); top.type = 'button'; top.className = 'to-top'; top.hidden = true;
+  top.setAttribute('aria-label', 'Back to top');
+  top.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V6M5.5 10 10 5.5 14.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.body.appendChild(top);
+  top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); var m = document.getElementById('main'); if (m) { m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); } });
+  window.addEventListener('scroll', function () { top.hidden = window.pageYOffset < 700; }, { passive: true });
   // press: show the first six, the rest behind one button
   document.querySelectorAll('.press').forEach(function (ul) {
     var items = [].slice.call(ul.children), keep = 6;
