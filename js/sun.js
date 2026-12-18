@@ -57,16 +57,28 @@
       requestAnimationFrame(step);
     }
     function home() {
-      x = homeX; y = homeY;
-      ball.style.transition = 'none'; ball.style.opacity = 1;
-      ball.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(0)';
-      ball.offsetWidth; // reflow
-      ball.style.transition = 'transform .45s cubic-bezier(.3,1.8,.5,1)';
-      ball.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(1)';
-      setTimeout(function () {
+      // Climb back home: roll up the first slope from the left, hop peak to peak
+      // along the ridge line, then settle into place. Points are logo (viewBox) units.
+      var L = logo.getBoundingClientRect(), k = L.width / 100;
+      function P(X, Y, sc) { return 'translate(' + (L.left + X * k) + 'px,' + (L.top + Y * k) + 'px) scale(' + (sc || 1) + ')'; }
+      ball.style.opacity = 1; scale = 1;
+      var anim = ball.animate([
+        { transform: P(-6, 68, .5), opacity: 0, easing: 'ease-out' },
+        { transform: P(4, 68), opacity: 1, offset: .08, easing: 'ease-in-out' },
+        { transform: P(20, 24.5), offset: .3, easing: 'ease-out' },   // up the first slope
+        { transform: P(33, 8), offset: .41, easing: 'ease-in' },      // hop
+        { transform: P(46, 14.5), offset: .52, easing: 'ease-out' },  // tallest peak
+        { transform: P(59, 4), offset: .64, easing: 'ease-in' },      // hop
+        { transform: P(71, 26.5), offset: .76, easing: 'ease-out' },  // last peak
+        { transform: P(73, 15), offset: .87, easing: 'ease-in' },     // little settle hop
+        { transform: P(74, 22), offset: .95, easing: 'ease-out' },
+        { transform: P(74, 21) , offset: .975, easing: 'ease-in' },
+        { transform: P(74, 22) }
+      ], { duration: 1400, fill: 'forwards' });
+      anim.onfinish = function () {
         logo.setAttribute('src', SRC);
         setTimeout(function () { ball.remove(); busy = false; }, 60);
-      }, 480);
+      };
     }
     requestAnimationFrame(step);
   }
