@@ -43,7 +43,7 @@
   var page = location.pathname.split('/').pop();
   if (/^(about|resume)\.html$/.test(page)) {
     var $col = $('.about-copy').length ? $('.about-copy') : $('main .col.span_2_of_3').first();
-    $col.addClass('acc-wrap');
+    $col.addClass('acc-wrap'); $('body').addClass('acc-page');
     $col.children('h2').each(function () { make($(this), $(this).nextUntil('h2')); });
     // Sidebar sections (At a glance, Tools, Skills, The Lowdown); the name heading stays put.
     $('.side-panel > h2.side-name').each(function () {

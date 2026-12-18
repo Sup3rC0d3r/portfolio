@@ -858,3 +858,12 @@ header img#logo { width:5.8em; }
 }
 .acc-ic { display:none; }
 @media only screen and (max-width:800px) { .acc-ic { display:block; } .acc-wrap .acc-btn { gap:.55em; } }
+/* Phones, Who I Am / What I Do: edge-to-edge page, full-width dropdowns, no title under the name */
+@media only screen and (max-width:800px) {
+  body.acc-page main { margin-left:-8px; margin-right:-8px; }
+  body.acc-page main .section.group { margin-left:0; margin-right:0; }
+  body.acc-page main .col:has(> .about-copy), body.acc-page main .col.acc-wrap { padding-left:0; padding-right:0; }
+  body.acc-page main .col:has(> .side-panel) { padding-left:18px; padding-right:18px; }
+  body.acc-page .acc-wrap .acc-body { padding-left:18px; padding-right:18px; }
+  body.acc-page .side-panel .side-role { display:none; }
+}
