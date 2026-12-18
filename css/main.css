@@ -703,7 +703,6 @@ header img#logo { width:4.6em; }
   .work-panel .wt img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border:3px solid #fff; box-sizing:border-box; margin:0 0 8px; transition:border-color .2s ease, transform .2s ease; }
   .work-panel .wt:hover img, .work-panel .wt:focus-visible img { border-color:#ffa800; transform:translateY(-2px); }
   .work-panel .wt:hover span, .work-panel .wt[aria-current] span { color:#ffa800; }
-  .work-panel .wt:focus-visible { outline:3px solid #ffa800; outline-offset:3px; }
   #menu li.connect { margin-left:auto !important; display:flex; align-items:center; padding:0 6px !important; background:none !important; }
   #menu li.connect > a { background:#fff; color:#396890 !important; box-shadow:inset 0 0 0 3px #396890; padding:7px 16px !important; height:auto; }
   #menu li.connect > a:hover, #menu li.connect > a:focus-visible { background:#65b7a7; color:#fff !important; box-shadow:none; }
@@ -733,3 +732,4 @@ header img#logo { width:4.6em; }
 /* Keyboard focus: gold ring on every button and link */
 a:focus-visible, button:focus-visible, .button:focus-visible, [role="button"]:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .picker-btn:focus-visible, .see-more-btn:focus-visible, .linkedin-btn:focus-visible, .work-panel .wt:focus-visible { outline:3px solid #ffa800 !important; outline-offset:0 !important; }
 #menu > li > a:focus-visible, #menu .work-btn:focus-visible { outline-offset:-3px !important; }
+@media (min-width:801px) { #menu .work-panel a.wt:focus-visible { outline:none !important; } }
