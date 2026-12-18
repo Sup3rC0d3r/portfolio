@@ -816,3 +816,4 @@ header img#logo { width:5.8em; }
 #siteHeader .sub, #siteHeader .sub[class] { transform:none !important; }
 .demo .para { display:block; margin-top:1em; }
 .site-story b { color:#1f3a52; font-weight:800; } .site-story .para { margin-top:.75em; }
+.site-story b.fun-label { display:inline-block; background:#396890; color:#fff; font-family:'Oswald',sans-serif; font-weight:500; font-size:1.15em; padding:.05em .5em .12em; margin:.2em 0 .3em .3em; transform:rotate(-2deg); box-shadow:5px 5px 0 #ffa800; }
