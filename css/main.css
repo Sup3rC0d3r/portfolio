@@ -770,3 +770,15 @@ header img#logo { width:5.8em; }
 @media only screen and (min-width:801px) and (max-width:1100px) { #siteHeader .sub { font-size:.34em; } }
 @media only screen and (max-width:800px) { #siteHeader .sub { display:inline-block; margin-top:.5em; } }
 @media only screen and (max-width:650px) { #siteHeader .sub { display:none !important; } }
+/* Header: logo indented to sit midway between the menu edge and the S of Start Here */
+@media only screen and (min-width:801px) { header img#logo { margin-left:29px; } }
+@media only screen and (min-width:801px) and (max-width:1100px) { header img#logo { margin-left:20px; } }
+/* Header: subtitle box stretches to the menu's right edge */
+@media only screen and (min-width:801px) {
+  header { display:flex; align-items:center; }
+  header img#logo { float:none; flex:none; }
+  header .header-text { flex:1; min-width:0; }
+  #siteHeader { width:100%; }
+  #siteHeader .sub { flex:1; }
+}
+@media only screen and (min-width:801px) { header { margin-right:1.6%; } }
