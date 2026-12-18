@@ -805,3 +805,8 @@ header img#logo { width:5.8em; }
 @media only screen and (min-width:801px) and (max-width:1100px) { #siteHeader .sub { font-size:.42em; } }
 @media only screen and (max-width:800px) { #siteHeader .sub { font-size:.42em; } }
 @media only screen and (max-width:650px) { #siteHeader .sub { font-size:.46em; } }
+/* Subtitle: label-style block, but keep the white Nunito text */
+#siteHeader .sub { font-family:'Nunito Sans',sans-serif; font-weight:600; letter-spacing:.01em; line-height:1.4; font-size:.35em; padding:.5em .8em .55em; }
+@media only screen and (min-width:801px) and (max-width:1100px) { #siteHeader .sub { font-size:.34em; } }
+@media only screen and (max-width:800px) { #siteHeader .sub { font-size:.36em; } }
+@media only screen and (max-width:650px) { #siteHeader .sub { font-size:.4em; } }
