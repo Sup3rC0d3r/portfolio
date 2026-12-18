@@ -1132,6 +1132,5 @@ header img#logo { width:5.8em; }
 /* Phones: videos play inside the card popup */
 .card-pop .cp-video { display:block; width:100%; aspect-ratio:16/9; height:auto; border:0; background:#000; }
 /* All connect / LinkedIn buttons: bright blue (his call), darker blue on hover */
-.linkedin-btn, .footer .linkedin-btn, .side-panel .side-linkedin, .m-tile.li, .m-home .m-tiles.m-end .m-tile.li, #menu li.connect > a, #menu li.connect.current > a { background:#1a8cff !important; color:#fff !important; box-shadow:none !important; }
-.linkedin-btn:hover, .linkedin-btn:focus-visible, .footer .linkedin-btn:hover, .footer .linkedin-btn:focus-visible, .side-panel .side-linkedin:hover, .side-panel .side-linkedin:focus-visible, .m-tile.li:active, #menu li.connect > a:hover, #menu li.connect > a:focus-visible, #menu li.connect > a:active { background:#0a6fd6 !important; color:#fff !important; }
-#menu li.connect > a.sun-over { background:#ffa800 !important; }
+.linkedin-btn, .footer .linkedin-btn, .side-panel .side-linkedin, .m-tile.li, .m-home .m-tiles.m-end .m-tile.li { background:#1a8cff !important; color:#fff !important; box-shadow:none !important; }
+.linkedin-btn:hover, .linkedin-btn:focus-visible, .footer .linkedin-btn:hover, .footer .linkedin-btn:focus-visible, .side-panel .side-linkedin:hover, .side-panel .side-linkedin:focus-visible, .m-tile.li:active { background:#0a6fd6 !important; color:#fff !important; }
