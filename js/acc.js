@@ -151,3 +151,15 @@ $(document).on('click', '.fun-label', function () {
   setTimeout(function () { window.scrollTo({ top: 0, behavior: 'smooth' }); }, wait);
   setTimeout(function () { if (window.sunRun) window.sunRun(); }, wait + 650);
 });
+
+// Footer "Learn more" (demos.html?card=site#web): bring up the This Portfolio Site card.
+(function () {
+  if (!/[?&]card=site\b/.test(location.search)) return;
+  setTimeout(function () {
+    var c = document.getElementById('site-card'); if (!c) return;
+    c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var tile = window.innerWidth <= 800 && c.querySelector('.wc-tile');
+    if (tile) setTimeout(function () { tile.click(); }, 500);
+    else { c.classList.add('card-flash'); setTimeout(function () { c.classList.remove('card-flash'); }, 2200); }
+  }, 700);
+})();

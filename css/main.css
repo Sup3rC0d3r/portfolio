@@ -1088,3 +1088,7 @@ header img#logo { width:5.8em; }
   .m-home .m-label { display:block; background:#396890; color:#fff; font-family:'Oswald',sans-serif; font-weight:500; font-size:1.45em; line-height:1.15; padding:.4em .6em .45em; border-bottom:4px solid #ffa800; box-shadow:0 4px 12px rgba(31,58,82,.18); margin-bottom:12px !important; margin-left:12px !important; margin-right:12px !important; }
   .m-home .m-label .hl { color:#ffa800; }
 }
+
+/* Footer "Learn more" link + the card it points to */
+.footer a.foot-more { color:#ffa800; font-weight:700; white-space:nowrap; }
+.card-flash { outline:4px solid #ffa800; outline-offset:4px; transition:outline-color .4s; }
