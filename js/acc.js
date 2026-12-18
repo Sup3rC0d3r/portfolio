@@ -31,7 +31,7 @@
     star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'
   };
   var MAP = [[/designer, builder/i, 'spark'], [/education/i, 'cap'], [/community/i, 'people'], [/personal/i, 'mountain'],
-    [/lowdown/i, 'list'], [/change lives/i, 'heart'], [/instructional/i, 'cap'], [/communications/i, 'mega'],
+    [/lowdown/i, 'list'], [/change lives|transformative/i, 'heart'], [/instructional/i, 'cap'], [/communications/i, 'mega'],
     [/video/i, 'video'], [/branding/i, 'palette'], [/technology|ai strategy/i, 'chip'], [/web design/i, 'code'],
     [/^tools/i, 'tools'], [/^skills/i, 'star']];
   function icon($h) {
