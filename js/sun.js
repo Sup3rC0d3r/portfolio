@@ -223,16 +223,23 @@
       } catch (e) {}
     },
     start: function () {
+      // A little "zoom": two slightly detuned tones whose pitch rises with the ball's speed.
       try { if (!live() || bed) return;
-        var len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0), last = 0;
-        for (var i = 0; i < len; i++) { last = (last + .04 * (Math.random() * 2 - 1)) / 1.04; d[i] = last * 3.2; }   // brown noise
-        bed = ac.createBufferSource(); bed.buffer = buf; bed.loop = true;
-        var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 320;
+        var o1 = ac.createOscillator(), o2 = ac.createOscillator(), lp = ac.createBiquadFilter();
+        o1.type = 'triangle'; o2.type = 'sawtooth'; o1.frequency.value = 300; o2.frequency.value = 302;
+        var g2 = ac.createGain(); g2.gain.value = .25;
+        lp.type = 'lowpass'; lp.frequency.value = 1800;
         bedGain = ac.createGain(); bedGain.gain.value = 0;
-        bed.connect(lp); lp.connect(bedGain); bedGain.connect(ac.destination); bed.start();
+        o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(bedGain); bedGain.connect(ac.destination);
+        o1.start(); o2.start(); bed = { o1: o1, o2: o2, stop: function (t) { o1.stop(t); o2.stop(t); } };
       } catch (e) {}
     },
-    roll: function (lvl) { try { if (bedGain) bedGain.gain.setTargetAtTime(lvl * .22, ac.currentTime, .04); } catch (e) {} },
+    roll: function (lvl) {
+      try { if (!bedGain) return; var t = ac.currentTime, f = 320 + lvl * 560;
+        bedGain.gain.setTargetAtTime(lvl > .02 ? .025 + lvl * .05 : 0, t, .04);
+        bed.o1.frequency.setTargetAtTime(f, t, .06); bed.o2.frequency.setTargetAtTime(f * 1.008, t, .06);
+      } catch (e) {}
+    },
     stop: function () { try { if (bed) { bedGain.gain.setTargetAtTime(0, ac.currentTime, .03); bed.stop(ac.currentTime + .2); } } catch (e) {} bed = bedGain = null; }
   };
   function live() { return ac && ac.state !== 'closed'; }
@@ -245,6 +252,15 @@
     try { if (actx()) pick(ac.currentTime + .02); } catch (e) {}
   }
 
+  // Desktop: play it once on its own the first time someone visits the site.
+  // (Browsers keep it silent until the visitor has clicked somewhere.)
+  try {
+    if (window.innerWidth > 800 && !localStorage.getItem('sunSeen')) {
+      localStorage.setItem('sunSeen', '1');
+      window.addEventListener('load', function () { setTimeout(run, 1200); });
+      if (document.readyState === 'complete') setTimeout(run, 1200);
+    }
+  } catch (e) {}
   logo.addEventListener('mouseenter', run);
   logo.addEventListener('click', run);
 })();

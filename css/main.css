@@ -598,7 +598,7 @@ header img#logo { width:4.6em; }
   nav.section.group { position:relative; }
   .menu-toggle { display:flex; align-items:center; gap:.6em; width:100%; min-height:52px; padding:0 18px; border:0; background:#396890; color:#fff; font-family:'Oswald',sans-serif; font-size:1.25em; letter-spacing:.03em; cursor:pointer; text-align:left; }
   .menu-toggle .mt-here { font-family:'Nunito Sans',sans-serif; font-size:.68em; color:#ffd27a; letter-spacing:0; }
-  .menu-toggle .mt-here:not(:empty)::before { content:"· "; color:#9fc0d8; }
+  .menu-toggle .mt-here:not(:empty)::before { content:none; }
   .menu-toggle .mt-icon { margin-left:auto; width:26px; height:18px; position:relative; }
   .menu-toggle .mt-icon i { position:absolute; left:0; width:100%; height:3px; background:#ffa800; border-radius:2px; transition:transform .25s ease, opacity .2s ease, top .25s ease; }
   .menu-toggle .mt-icon i:nth-child(1) { top:0; } .menu-toggle .mt-icon i:nth-child(2) { top:7.5px; } .menu-toggle .mt-icon i:nth-child(3) { top:15px; }
@@ -839,4 +839,10 @@ header img#logo { width:5.8em; }
   .acc.open .acc-btn::after { transform:translateY(.1em) rotate(-135deg); }
   .acc-body { display:none; padding:.2em 0 1em; }
   .acc.open .acc-body { display:block; }
+}
+@media only screen and (max-width:800px) {
+  .side-panel.acc-wrap > .acc:first-of-type { margin-top:1.4em; }
+  .side-panel .acc-body > .side-facts { margin-top:0; }
+  .acc-card .acc-btn { padding:.2em 0 .35em; }
+  .acc-card .acc-body { padding:.1em 0 .4em; }
 }

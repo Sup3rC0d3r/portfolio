@@ -54,7 +54,7 @@ $(function () {
   if (!$foot.length) return;
   var items = [
     ['index.html', 'Start', 'Here', 'images/logo-ridge.svg', ' sm-logo'],
-    ['about.html', 'Who I', 'Am', 'images/profile-2025.jpg'],
+    ['about.html', 'Who', 'I Am', 'images/profile-2025.jpg'],
     ['resume.html', 'What I', 'Do', 'images/idea-media.png'],
     ['demos.html#learning', 'Learning', 'Experiences', 'images/HUD.png'],
     ['demos.html#communications', 'Branding &amp; Visual', 'Design', 'images/comms/card-kristel-brand.jpg'],
