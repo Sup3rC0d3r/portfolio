@@ -753,3 +753,9 @@ header img#logo { width:5.8em; }
 }
 @media only screen and (min-width:801px) and (max-width:1200px) { #siteHeader .sub br.hb { display:none; } }
 @media only screen and (max-width:650px) { #siteHeader .sub { display:none; } }
+/* Header: name scaled to logo height (subtitle size kept) */
+#siteHeader { font-size:3.3em; }
+#siteHeader .sub { font-size:.307em; }
+@media only screen and (max-width:800px) { #siteHeader { font-size:2.7em; } #siteHeader .sub { font-size:.33em; } }
+@media only screen and (max-width:650px) { #siteHeader { font-size:2.3em; } }
+@media only screen and (min-width:801px) and (max-width:1100px) { #siteHeader { font-size:2.8em; } #siteHeader .sub { font-size:.33em; letter-spacing:.06em; } }
