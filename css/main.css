@@ -815,3 +815,4 @@ header img#logo { width:5.8em; }
 @media only screen and (max-width:800px) { #siteHeader .sub { transform:rotate(-1.2deg); box-shadow:5px 5px 0 #ffa800; margin-top:.35em; margin-bottom:.3em; } }
 #siteHeader .sub, #siteHeader .sub[class] { transform:none !important; }
 .demo .para { display:block; margin-top:1em; }
+.site-story b { color:#1f3a52; font-weight:800; } .site-story .para { margin-top:.75em; }
