@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="css/load.css?v=20261219e" type="text/css">
+  <title>By the Numbers | McCrorey Media</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo-badge.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <style>
+    .connect-wrap { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:center; background:#fff; margin:1.6%; padding:40px 44px; box-sizing:border-box; }
+    .connect-pitch h2 { font-family:'Oswald',sans-serif; font-size:2.6em; line-height:1.12; color:#1f3a52; margin:0 0 .4em; }
+    .connect-pitch h2 .hl { color:#ffa800; font:inherit; }
+    .connect-pitch p { font-size:1.1em; line-height:1.7; margin:0 0 1em; max-width:46ch; }
+    .big-li { display:inline-flex; align-items:center; gap:.6em; margin-top:.6em; background:#0a66c2; color:#fff !important; text-decoration:none; font-family:'Nunito Sans',sans-serif; font-weight:800; font-size:1.35em; padding:.85em 1.5em; border-radius:6px; box-shadow:0 8px 22px rgba(10,102,194,.35); position:relative; transition:transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .big-li svg { width:1.4em; height:1.4em; }
+    .big-li:hover, .big-li:focus-visible { background:#004182; transform:translateY(-3px); box-shadow:0 14px 30px rgba(10,102,194,.45); }
+    .big-li:focus-visible { outline:3px solid #ffa800; outline-offset:4px; }
+    .li-note { display:block; margin-top:1em; font-size:.95em; color:#4a5866; }
+    /* profile preview card */
+    .li-card { display:block; color:inherit !important; text-decoration:none; border:1px solid #d9dee4; border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 10px 30px rgba(31,58,82,.14); transition:transform .25s ease, box-shadow .25s ease; max-width:520px; justify-self:center; width:100%; }
+    .li-card:hover, .li-card:focus-visible { transform:translateY(-4px) rotate(-.4deg); box-shadow:0 18px 40px rgba(31,58,82,.22); }
+    .li-bar { display:flex; align-items:center; gap:6px; background:#eef1f4; padding:8px 12px; font-size:.78em; color:#5b6875; border-bottom:1px solid #d9dee4; }
+    .li-bar i { width:9px; height:9px; border-radius:50%; background:#e0645c; display:inline-block; }
+    .li-bar i:nth-child(2) { background:#e8b54a; } .li-bar i:nth-child(3) { background:#5fbf6a; }
+    .li-bar span { margin-left:8px; background:#fff; border-radius:4px; padding:3px 10px; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .li-cover { height:110px; background:linear-gradient(120deg,#1f3a52 0%,#396890 60%,#65b7a7 100%); position:relative; }
+    .li-cover::after { content:""; position:absolute; right:22px; bottom:16px; width:70px; height:6px; background:#ffa800; }
+    .li-body { padding:0 24px 22px; position:relative; }
+    .li-photo { width:120px; height:120px; border-radius:50%; border:5px solid #fff !important; object-fit:cover; margin-top:-62px; display:block; box-shadow:0 4px 12px rgba(0,0,0,.18); }
+    .li-name { font-family:'Nunito Sans',sans-serif; font-weight:800; font-size:1.5em; color:#1d2430; margin:.4em 0 .1em; display:flex; align-items:center; gap:.4em; }
+    .li-name svg { width:.9em; height:.9em; color:#0a66c2; }
+    .li-head { margin:0 0 .3em; font-size:1em; color:#1d2430; }
+    .li-loc { margin:0 0 .9em; font-size:.88em; color:#5b6875; }
+    .li-chips { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 1em; padding:0; list-style:none; }
+    .li-chips li { font-size:.8em; border:1px solid #c9d3dc; border-radius:999px; padding:.25em .8em; color:#1f3a52; }
+    .li-cta { display:inline-block; background:#0a66c2; color:#fff; border-radius:999px; padding:.45em 1.2em; font-weight:700; font-size:.92em; }
+    .stats-title { font-family:'Oswald',sans-serif; color:#1f3a52; font-size:1.8em; margin:1.2em 1.6% .2em; }
+    .stats-title .hl { color:#ffa800; font:inherit; }
+    .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:1.6%; }
+    .stat { position:relative; overflow:hidden; background:#fff; border-top:6px solid #396890; padding:1.1em 1.3em 1.5em; box-shadow:0 4px 14px rgba(31,58,82,.10); transition:transform .25s ease, box-shadow .25s ease; }
+    .stat:hover { transform:translateY(-4px); box-shadow:0 12px 28px rgba(31,58,82,.18); }
+    .stat b { display:block; font-family:'Oswald',sans-serif; font-weight:700; font-size:3.6em; line-height:1; color:#396890; margin-bottom:.15em; font-variant-numeric:tabular-nums; transform-origin:left center; }
+    .stat b .sfx { font:inherit !important; line-height:inherit !important; color:#ffa800; }
+    .stat::after { content:""; position:absolute; left:0; bottom:0; height:6px; width:100%; background:#ffa800; transform:scaleX(0); transform-origin:left; transition:transform 1.8s cubic-bezier(.2,.7,.2,1); }
+    .stat.counted::after { transform:scaleX(1); }
+    .stat.counted b { animation:statPop .5s cubic-bezier(.3,1.6,.5,1) 1.45s; }
+    @keyframes statPop { 45% { transform:scale(1.18); } }
+    .connect-end { text-align:center; background:#fff; margin:1.6%; padding:34px 24px 40px; }
+    .connect-end p { font-family:'Oswald',sans-serif; font-size:1.9em; color:#1f3a52; margin:0 auto .6em; max-width:none; }
+    .connect-end p .hl { color:#ffa800; font:inherit; }
+    @media only screen and (max-width:900px) { .connect-wrap { grid-template-columns:1fr; padding:28px 22px; } .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media only screen and (max-width:650px) { .connect-pitch h2 { font-size:2em; } .stats { grid-template-columns:1fr; } .big-li { font-size:1.15em; } }
+    @media (prefers-reduced-motion: reduce) { .stat, .stat::after, .li-card { transition:none; } .stat.counted b { animation:none; } }
+  </style>
+</head>
+
+<body class="numbers-page">
+  <div id="container">
+
+    <!-- Site Header -->
+    <header>
+        <img id="logo" alt="McCrorey Media logo" class="floatleft" src="images/logo-ridge.svg">
+        <div class="header-text">
+            <h1 id="siteHeader"><span class="name">McCrorey <span class="gold">Media</span></span><span class="sub">Learning Experience Designer, Multimedia Storyteller,<br class="hb"> Communications Strategist, and Technology Guru</span></h1>
+        </div>
+    </header>
+
+    <!-- Nav Bar -->
+    <nav class="section group"></nav>
+
+    <main id="main">
+<!-- Page Header -->
+    <h1 id="pageHeader">By the <span class="hl">Numbers.</span></h1>
+
+    <h2 class="stats-title">My <span class="hl">career</span></h2>
+    <div class="stats">
+      <div class="stat"><b data-count="25" data-suffix="+">25+</b>years designing and building digital media experiences across platforms, mediums, and channels for healthcare, manufacturing, nonprofits, government, and campaigns</div>
+      <div class="stat"><b data-count="15" data-suffix="+">15+</b>years designing and building interactive learning</div>
+      <div class="stat"><b data-count="150" data-suffix="+">150+</b>digital learning and communication experiences created for healthcare, manufacturing, education, nonprofits, and government</div>
+      <div class="stat"><b data-count="100" data-suffix="+">100+</b>in-person and online learning solutions for healthcare, manufacturing, nonprofits, and government</div>
+    </div>
+
+    <h2 class="stats-title">My <span class="hl">impact</span></h2>
+    <div class="stats">
+      <div class="stat"><b data-count="4178">4,178</b>professional caregivers trained on a new statewide orientation within 12 months, and the caregivers who took it responded with overwhelmingly positive feedback</div>
+      <div class="stat"><b data-count="20" data-prefix="+" data-suffix="%">+20%</b>growth in BCAT 16 membership after the rebrand and the revamped IRL experience I led and promoted as communications director</div>
+      <div class="stat"><b data-count="35" data-prefix="+" data-suffix="%">+35%</b>more member participation at BCAT 16. As the new brand showed up on merch, on screen, and around the station, more members stepped in to take classes and make their own shows</div>
+      <div class="stat"><b data-count="78">78</b>votes away from victory. Kristel Porter's campaign brand propelled her to a close second-place finish against an incumbent with far more name recognition and money</div>
+      <div class="stat"><b data-count="125">125</b>people at the Sunday Assembly (Minneapolis) launch I promoted as media director and event coordinator for the local chapter</div>
+    </div>
+
+    <h2 class="stats-title">Craft and <span class="hl">grit</span></h2>
+    <div class="stats">
+      <div class="stat"><b data-count="100" data-suffix="%">100%</b>hand-coded from the ground up. I built this portfolio line by line in HTML, CSS, and JavaScript, with no templates and no site builder.</div>
+      <div class="stat"><b data-count="50" data-suffix="K">50K</b>my first trail ultramarathon in 2026. That&#39;s more than 31 miles in the woods. I finish what I start.</div>
+    </div>
+
+    <script>
+    (function () {
+      var stats = document.querySelectorAll('.stat b[data-count]');
+      if (!stats.length) return;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function render(el, n) {
+        var pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '';
+        el.innerHTML = (pre ? '<span class="sfx">' + pre + '</span>' : '') + Math.round(n).toLocaleString('en-US') + (suf ? '<span class="sfx">' + suf + '</span>' : '');
+      }
+      function run(el) {
+        var end = +el.getAttribute('data-count'), dur = 1800, t0 = null;
+        el.parentNode.classList.add('counted');
+        if (reduce) { render(el, end); return; }
+        function tick(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / dur, 1); render(el, end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); }
+        requestAnimationFrame(tick);
+      }
+      stats.forEach(function (el) { render(el, +el.getAttribute('data-count')); });
+      if (!('IntersectionObserver' in window)) { stats.forEach(function (el) { el.parentNode.classList.add('counted'); }); return; }
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); e.target.querySelectorAll('b[data-count]').forEach(run); } });
+      }, { threshold: .4 });
+      stats.forEach(function (el) { render(el, 0); });
+      document.querySelectorAll('.stats').forEach(function (row) { io.observe(row); });
+    })();
+    </script>
+
+    </main>
+    <!-- Footer -->
+    <div class="section group">
+      <footer class="col span_3_of_3 footer">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img class="footer-logo" src="images/logo-ridge-white.svg" alt="" aria-hidden="true">
+            <div>
+              <h3>McCrorey Media</h3>
+              <p>Learning Experience Designer, Multimedia Storyteller, and Communications Strategist</p>
+            </div>
+          </div>
+          <a class="linkedin-btn" href="https://www.linkedin.com/in/mattmccrorey" target="_blank" rel="noopener" aria-label="Connect with Matthew McCrorey on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Connect on LinkedIn</a>
+        </div>
+        <div class="footer-bottom">
+          <p>I built this portfolio from scratch with HTML5, CSS, JavaScript, the <a href="http://www.responsivegridsystem.com">Responsive Grid System</a>, <a href="https://github.com/tsvensen/equalize.js/">Equalize.js</a>, blood, sweat, and a love of learning.</p>
+          <p>&copy; 2026 Matthew McCrorey</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+
+  <!--Load Javascript -->
+  <script src="js/jquery-3.2.1.min.js" type="text/javascript"></script>
+  <script src="js/load.js?v=20261218k" type="text/javascript"></script>
+
+
+
+</body>
+
+</html>

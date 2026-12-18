@@ -10,6 +10,7 @@ $("nav").load("nav.html", function () {
     'demos.html#videos': '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 2l4 4 4-4"/><path d="M10 10l5 2.5-5 2.5z"/>',
     'demos.html#web': '<path d="M8 8l-5 4 5 4"/><path d="M16 8l5 4-5 4"/><path d="M14 5l-4 14"/>',
     'demos.html#writing': '<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/>',
+    'numbers.html': '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
     'connect.html': '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6"/><path d="M8 7.5v.01"/><path d="M12 17v-6"/><path d="M12 13.5c0-1.5 1-2.5 2.5-2.5S17 12 17 13.5V17"/>'
   };
   $menu.find('a').each(function () { var d = ICONS[$(this).attr('href')]; if (!d || $(this).find('.mi').length) return; var svg = '<svg class="mi" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; var $s = $(this).children('span'); ($s.length ? $s : $(this)).prepend(svg); });

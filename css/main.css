@@ -934,3 +934,8 @@ header img#logo { width:5.8em; }
   body:not(:has(.work-group)) .see-more .sm-tile[href="demos.html#learning"] { grid-column:1 / -1; aspect-ratio:2 / 1; }
 }
 .see-more-btn .sm-txt, .see-more-btn .sm-ext { font-family:'Oswald',sans-serif; }
+/* By the Numbers: its own menu item and page on phones; stat rows elsewhere hide on phones */
+@media only screen and (min-width:801px) { #menu li.numbers { display:none !important; } }
+@media only screen and (max-width:800px) {
+  body:not(.numbers-page) .stats, body:not(.numbers-page) .stats-title { display:none !important; }
+}
