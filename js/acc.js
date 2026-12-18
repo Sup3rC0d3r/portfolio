@@ -119,3 +119,27 @@
     });
   }
 })();
+
+// Phone/browser Back closes an open popup (card popup, gallery lightbox, script dialogs) instead of leaving the page.
+(function () {
+  function openOnes() {
+    return [].slice.call(document.querySelectorAll('dialog[open], .lightbox.open'));
+  }
+  var depth = 0, skip = 0, t = null;
+  function sync() {
+    var n = openOnes().length;
+    if (n > depth) { while (depth < n) { history.pushState({ popup: true }, ''); depth++; } }
+    else if (n < depth) { var k = depth - n; depth = n; skip += k; history.go(-k); }
+  }
+  new MutationObserver(function () { clearTimeout(t); t = setTimeout(sync, 150); })
+    .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open', 'class'] });
+  window.addEventListener('popstate', function () {
+    if (skip > 0) { skip--; return; }
+    var all = openOnes();
+    if (!all.length) { depth = 0; return; }
+    depth = Math.max(0, depth - 1);
+    var top = all[all.length - 1];
+    if (top.tagName === 'DIALOG') top.close();
+    else { var c = top.querySelector('.lightbox-close'); if (c) c.click(); else top.classList.remove('open'); }
+  });
+})();
