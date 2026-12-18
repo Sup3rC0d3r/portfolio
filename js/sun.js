@@ -67,7 +67,7 @@
         if (!labelHit && x + r > window.innerWidth && vx > 0) { x = window.innerWidth - r; sfx.thud(vx); vx = -vx * 0.85; wallHit = true; squash(true); }
         // Rolling back left across the first card, bounce off the block label (or the left edge on Start Here).
         if (wallHit && !labelHit && vx < 0) {
-          var lab = document.querySelector('#pageHeader'), lb = lab && lab.getBoundingClientRect();
+          var lab = document.querySelector('#pageHeader:not(.ph-top)'), lb = lab && lab.getBoundingClientRect();
           if (lb && lb.width && x - r <= lb.right && x > lb.left && y + r > lb.top + 2 && y - r < lb.bottom) {
             x = lb.right + r; sfx.thud(vx); vx = Math.max(-vx * 0.85, 260); labelHit = true; squash(false);
           } else if (!lb && x - r <= 12) { x = 12 + r; sfx.thud(vx); vx = Math.max(-vx * 0.85, 260); labelHit = true; squash(false); }

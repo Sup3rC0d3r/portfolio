@@ -105,3 +105,15 @@ $(function () {
   $(window).on('resize hashchange', function () { setTimeout(fill, 60); });
   $(document).on('click', '.picker-list [role="option"]', function () { setTimeout(fill, 60); });
 });
+
+// Phones: the page's block label sits full width right under the menu bar (not on Start Here or the work page's section labels)
+(function () {
+  var $ph = $('#pageHeader').not('.group-title'), $hd = $('#container > header').first();
+  if (!$ph.length || !$hd.length) return;
+  var $mark = $('<span class="ph-home" hidden></span>').insertBefore($ph);
+  function place() {
+    if (window.innerWidth <= 800) { if (!$ph.hasClass('ph-top')) $ph.addClass('ph-top').insertBefore($hd); }
+    else if ($ph.hasClass('ph-top')) { $ph.removeClass('ph-top').insertAfter($mark); }
+  }
+  place(); $(window).on('resize', place);
+})();
