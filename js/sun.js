@@ -213,10 +213,12 @@
   // and a soft rumble while it rolls.
   function mobile0() { return window.innerWidth <= 800; }
   var bed, bedGain;
+  // He kept only the ending ditty: whistle, thuds and rumble are switched off.
+  var SFX_ON = false;
   var sfx = {
-    whistle: function () { try { if (live()) tone(ac.currentTime, 1250, .45, 'sine', .022, 380); } catch (e) {} },
+    whistle: function () { try { if (SFX_ON && live()) tone(ac.currentTime, 1250, .45, 'sine', .022, 380); } catch (e) {} },
     thud: function (v) {
-      try { if (!live()) return; v = Math.abs(v); if (v < 60) return;
+      try { if (!SFX_ON || !live()) return; v = Math.abs(v); if (v < 60) return;
         var t = ac.currentTime, vol = Math.min(.16, .02 + v / 9000);
         tone(t, 150 + Math.min(v, 1500) * .06, .16, 'sine', vol, 50);
         tone(t, 1400, .025, 'triangle', vol * .25);
