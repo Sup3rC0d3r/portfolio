@@ -14,6 +14,8 @@ $("nav").load("nav.html", function () {
     'connect.html': '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6"/><path d="M8 7.5v.01"/><path d="M12 17v-6"/><path d="M12 13.5c0-1.5 1-2.5 2.5-2.5S17 12 17 13.5V17"/>'
   };
   $menu.find('a').each(function () { var d = ICONS[$(this).attr('href')]; if (!d || $(this).find('.mi').length) return; var svg = '<svg class="mi" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; var $s = $(this).children('span'); ($s.length ? $s : $(this)).prepend(svg); });
+  // phones call the connect item "Let's Connect"; desktop keeps "Connect With Me"
+  $menu.find('li.connect a').contents().filter(function () { return this.nodeType === 3 && $.trim(this.nodeValue); }).replaceWith('<span class="lbl-d">Connect With Me</span><span class="lbl-m">Let\'s Connect</span>');
   // "My Work" picture menu: click/tap toggles it (hover and keyboard focus open it on desktop through CSS)
   var $work = $menu.find('li.work'), $wb = $work.find('.work-btn');
   function setWork(open) { $work.toggleClass('open', open); $wb.attr('aria-expanded', open ? 'true' : 'false'); }

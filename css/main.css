@@ -1059,3 +1059,12 @@ header img#logo { width:5.8em; }
 @keyframes fl-wiggle { 0%,70%,100% { transform:rotate(-2deg); } 74% { transform:rotate(3deg) scale(1.05); } 78% { transform:rotate(-5deg) scale(1.05); } 82% { transform:rotate(3deg) scale(1.05); } 86% { transform:rotate(-4deg); } 90% { transform:rotate(-2deg); } }
 .site-story .fun-label:hover, .site-story .fun-label:focus-visible { background:#65b7a7; color:#fff; animation-play-state:paused; }
 @media (prefers-reduced-motion: reduce) { .site-story .fun-label { animation:none; } }
+
+/* Phones: Let's Connect sits right under What I Do in the menu (his call) */
+.lbl-m { display:none; }
+@media only screen and (max-width:800px) {
+  nav ul#menu { display:flex !important; flex-direction:column; }
+  #menu > li { order:5; }
+  #menu > li.home { order:1; } #menu > li.about { order:2; } #menu > li.demos { order:3; } #menu > li.connect { order:4; }
+  .lbl-d { display:none; } .lbl-m { display:inline; }
+}
