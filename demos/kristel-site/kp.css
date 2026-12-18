@@ -414,3 +414,9 @@ h1, h2, h3, .band, .hero h1, .copy h3, .press .pr-t, .ic-t, .s-name, .join-lead,
 .copy .callout .cite::before { content:""; display:inline-block; width:22px; height:2px; background:var(--gold); vertical-align:middle; margin-right:10px; }
 @media (min-width:1000px){ .sec > .copy > .callout { margin-right:-60px; } }
 @media (max-width:860px){ .copy .callout, .copy .pull { padding:20px 18px 18px 22px; } .copy .callout::before, .copy .pull::before { font-size:72px; right:10px; } }
+
+/* issue tabs: the open section's button turns white */
+.hero-btns.tabs .btn[aria-current="true"] { background:#fff; color:var(--red-d); box-shadow:0 0 0 3px var(--gold), 0 6px 16px rgba(0,0,0,.3); }
+.hero-btns.tabs .btn[aria-current="true"] .ar circle { fill:var(--gold); }
+.hero-btns.tabs .btn[aria-current="true"] .ar path { stroke:#fff; }
+main > .sec[hidden] { display:none; }

@@ -44,4 +44,33 @@
       if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
     });
   });
+  // issue pages: hero buttons work as tabs; each shows its section(s), one at a time
+  var tabs = document.querySelector('.hero-btns.tabs');
+  if (tabs) {
+    var btns = [].slice.call(tabs.querySelectorAll('a[href^="#"]'));
+    var secs = [].slice.call(document.querySelectorAll('main > .sec'));
+    var starts = btns.map(function (b) { return document.getElementById(b.getAttribute('href').slice(1)); });
+    var groupOf = {}, cur = null;
+    secs.forEach(function (s) {
+      var i = starts.indexOf(s); if (i > -1) cur = i;
+      if (cur !== null) { groupOf[cur] = groupOf[cur] || []; groupOf[cur].push(s); }
+    });
+    var show = function (i, scroll) {
+      btns.forEach(function (b, k) {
+        if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+        (groupOf[k] || []).forEach(function (s) { s.hidden = k !== i; });
+      });
+      if (scroll && starts[i]) starts[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    btns.forEach(function (b, i) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault(); show(i, true);
+        if (history.replaceState) history.replaceState(null, '', b.getAttribute('href'));
+      });
+    });
+    var fromHash = starts.findIndex(function (s) { return s && '#' + s.id === location.hash; });
+    var def = tabs.getAttribute('data-default');
+    var di = def ? starts.findIndex(function (s) { return s && s.id === def; }) : 0;
+    show(fromHash > -1 ? fromHash : (di > -1 ? di : 0), fromHash > -1);
+  }
 })();
