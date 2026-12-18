@@ -85,6 +85,15 @@
       $m.parent().append($h.addClass('wc-title'));
       $c.addClass('wc-card');
     });
+    // Two tiles per row like Start Here; an odd one out spans the full row (no gaps)
+    $('.work-group').each(function () {
+      var $cards = $(this).find('.wc-card');
+      if (!$cards.length) return;
+      var $grid = $('<div class="wc-grid"></div>').insertBefore($cards.first().closest('.section.group, .comms-grid'));
+      $cards.each(function () { $grid.append(this); });
+      if ($cards.length % 2) $cards.first().addClass('wc-wide');
+      $(this).find('.section.group, .comms-grid').filter(function () { return !$(this).children().length || !$.trim($(this).text()) && !$(this).find('img, iframe').length; }).remove();
+    });
     // Tapping a card's picture opens it in a popup: picture + title, full description, and its button
     var $pop = $('<dialog class="card-pop" aria-label="Project details"><button type="button" class="cp-close" aria-label="Close">&times;</button><div class="cp-inner"></div></dialog>').appendTo('body');
     function closePop() { if ($pop[0].open) $pop[0].close(); $('body').removeClass('cp-lock'); }
