@@ -25,7 +25,7 @@
 
     var cta = document.querySelector('#menu li.connect > a');
     var mobile = window.innerWidth <= 800, back = false;
-    var g = 2600, vx = 0, vy = -260, phase = 'drop', bounces = 0, gutter = false, scale = 1, last = performance.now();
+    var g = 2600, vx = 0, vy = -260, phase = mobile ? 'mslope' : 'drop', mt = 0, py0 = y, bounces = 0, gutter = false, scale = 1, last = performance.now();
     function squash(right) {
       if (ball.animate) ball.animate([{ borderRadius: '50%' }, { borderRadius: right ? '42% 58% 58% 42% / 50%' : '58% 42% 42% 58% / 50%' }, { borderRadius: '50%' }], { duration: 140 });
     }
@@ -35,6 +35,33 @@
     function step(now) {
       var dt = Math.min((now - last) / 1000, 0.033); last = now;
       var nr = nav.getBoundingClientRect(), floor = nr.top - r;
+      if (phase === 'mslope') {
+        // Phones: roll down the logo's right slope, gathering speed.
+        var k0 = lr.width / 100, path = [[74, 22], [72, 26.5], [109.5, 76]];
+        mt += dt; var u = Math.min(mt / .6, 1), e = u * u;
+        var segA = 2.4 / 61.4, q;          // share of path length on the short first leg
+        if (e < segA) { q = e / segA; x = lr.left + (74 + (72 - 74) * q) * k0; y = lr.top + (22 + 4.5 * q) * k0; }
+        else { q = (e - segA) / (1 - segA); x = lr.left + (72 + 37.5 * q) * k0; y = lr.top + (26.5 + 49.5 * q) * k0; }
+        if (u >= 1) { phase = 'mfree'; vx = 170; vy = 300; }
+        py0 = y; place(); requestAnimationFrame(step); return;
+      }
+      if (phase === 'mfree') {
+        // Phones: free physics. Land on the label, roll right, bounce off the
+        // screen edge, drop to the menu, roll left across it and off the screen.
+        vy += g * dt; x += vx * dt; y += vy * dt;
+        var plats = [document.querySelector('#siteHeader .sub'), nav].map(function (el) { return el.getBoundingClientRect(); });
+        plats.forEach(function (pl) {
+          if (vy > 0 && x >= pl.left && x <= pl.right && y + r >= pl.top && py0 + r <= pl.top + 2) {
+            y = pl.top - r;
+            if (vy > 220) { vy = -vy * 0.32; squash(false); } else vy = 0;
+            if (Math.abs(vx) < 230) vx = vx < 0 ? -230 : 230;   // keep it rolling
+          }
+        });
+        if (x + r > window.innerWidth && vx > 0) { x = window.innerWidth - r; vx = -vx * 0.85; squash(true); }
+        py0 = y;
+        if (x + r < 0 || y - r > window.innerHeight) return home();
+        place(); requestAnimationFrame(step); return;
+      }
       if (phase === 'drop') {
         vy += g * dt; y += vy * dt; x += vx * dt;
         if (y >= floor && x < nr.right) {
