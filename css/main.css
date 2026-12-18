@@ -729,3 +729,7 @@ header img#logo { width:4.6em; }
 @media only screen and (max-width:650px) { .work-group .intro-center p.intro-def { font-size:16px; } }
 .side-panel .side-li-top { margin-top:1em; }
 @media only screen and (max-width:650px) { #siteHeader .sub br.hb { display:none; } }
+
+/* Keyboard focus: gold ring on every button and link */
+a:focus-visible, button:focus-visible, .button:focus-visible, [role="button"]:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid #ffa800 !important; outline-offset:3px; }
+#menu > li > a:focus-visible, #menu .work-btn:focus-visible { outline-offset:-3px; }
