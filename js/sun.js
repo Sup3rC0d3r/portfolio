@@ -67,29 +67,41 @@
       var sky = (r + 6 - L.top) / k;                   // apex of the big bounce: just under the top of the screen
       function P(X, Y, sc) { return 'translate(' + (L.left + X * k) + 'px,' + (L.top + Y * k) + 'px) scale(' + (sc || 1) + ')'; }
       ball.style.opacity = 1; scale = 1;
-      var anim = ball.animate([
-        { transform: P(midX, top), easing: 'cubic-bezier(.45,0,.9,.6)' },   // fall in from above the screen
-        { transform: P(-8, 72), offset: .18, easing: 'cubic-bezier(.2,.7,.4,1)' }, // hit the lower slope (touching the line)
-        { transform: P(6, sky), offset: .36, easing: 'cubic-bezier(.6,0,.8,.4)' },  // huge bounce, almost to the top of the screen
-        { transform: P(20, 24.5), offset: .52, easing: 'cubic-bezier(.2,.7,.4,1)' }, // land on the first peak
-        { transform: P(33, 2), offset: .6, easing: 'cubic-bezier(.6,0,.8,.4)' },
-        { transform: P(46, 14.5), offset: .68, easing: 'cubic-bezier(.2,.7,.4,1)' }, // land on the second (tallest) peak
-        { transform: P(61, -4), offset: .7, easing: 'cubic-bezier(.6,0,.8,.4)' },
-        { transform: P(74, 22), offset: .78, easing: 'cubic-bezier(.2,.7,.4,1)' },  // land in place...
-        { transform: P(74, 6), offset: .84, easing: 'cubic-bezier(.6,0,.8,.4)' },   // ...then a few settling bounces
-        { transform: P(74, 22), offset: .89, easing: 'cubic-bezier(.2,.7,.4,1)' },
-        { transform: P(74, 13), offset: .925, easing: 'cubic-bezier(.6,0,.8,.4)' },
-        { transform: P(74, 22), offset: .955, easing: 'cubic-bezier(.2,.7,.4,1)' },
-        { transform: P(74, 18), offset: .975, easing: 'cubic-bezier(.6,0,.8,.4)' },
-        { transform: P(74, 22) }
-      ], { duration: 2900, fill: 'forwards' });
-      anim.onfinish = function () {
+      // Each hop is a true projectile arc under one constant gravity: we give the
+      // take-off point, the landing point and how high it peaks, and solve for timing.
+      var G = 2400;
+      function X(u) { return L.left + u * k; } function Y(u) { return L.top + u * k; }
+      var pts = [                       // [landing x, landing y, apex y] in logo units
+        [-8, 72, top],                  // fall in from above, hit the lower slope
+        [20, 24.5, sky],                // huge bounce almost to the top of the screen, land on the first peak
+        [46, 14.5, 2],                  // hop to the second (tallest) peak
+        [74, 22, -4],                   // hop home
+        [74, 22, 8], [74, 22, 15], [74, 22, 19.5]   // settling bounces
+      ];
+      var segs = [], px = X(midX), py = Y(top), T = 0;
+      pts.forEach(function (q) {
+        var x1 = X(q[0]), y1 = Y(q[1]), ya = Math.min(Y(q[2]), py, y1);
+        var t1 = Math.sqrt(2 * (py - ya) / G), t2 = Math.sqrt(2 * (y1 - ya) / G);
+        segs.push({ x0: px, x1: x1, ya: ya, t1: t1, d: t1 + t2, s: T });
+        T += t1 + t2; px = x1; py = y1;
+      });
+      var t0 = performance.now(), seg = 0;
+      (function fly(now) {
+        var t = (now - t0) / 1000;
+        while (seg < segs.length - 1 && t > segs[seg].s + segs[seg].d) seg++;
+        var g1 = segs[seg], u = Math.min(t - g1.s, g1.d);
+        x = g1.x0 + (g1.x1 - g1.x0) * (u / g1.d);
+        y = g1.ya + 0.5 * G * (u - g1.t1) * (u - g1.t1);
+        place();
+        if (t < T) requestAnimationFrame(fly); else done();
+      })(t0);
+      function done() {
         logo.setAttribute('src', SRC);
         if (cta) cta.classList.remove('sun-over');
         rays(L.left + 74 * k, L.top + 22 * k, r);
         ditty();
         setTimeout(function () { ball.remove(); busy = false; }, 60);
-      };
+      }
     }
     requestAnimationFrame(step);
   }
