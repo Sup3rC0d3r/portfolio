@@ -99,7 +99,8 @@
     function closePop() { if ($pop[0].open) $pop[0].close(); $('body').removeClass('cp-lock'); }
     $pop.on('click', '.cp-close', closePop);
     $pop.on('click', function (e) { if (e.target === this) closePop(); });
-    $pop.on('close', function () { $('body').removeClass('cp-lock'); });
+    $pop.on('close', function () { $('body').removeClass('cp-lock'); if (lastTile && !goingOut) { var f = $(lastTile).find('a, button, [tabindex]').first()[0] || lastTile; try { f.focus({ preventScroll: true }); setTimeout(function () { if (document.activeElement === document.body) f.focus({ preventScroll: true }); }, 400); } catch (e) {} } goingOut = false; });
+    var lastTile = null, goingOut = false;
     document.addEventListener('click', function (e) {
       if (window.innerWidth > 800) return;
       var tile = e.target.closest && e.target.closest('.wc-card .wc-tile');
@@ -109,12 +110,13 @@
       setTimeout(function () { tile.classList.remove('pressed'); tile._opening = false; openPop(tile); }, 220);
     }, true);
     function openPop(tile) {
+      lastTile = tile;
       var $c = $(tile).closest('.wc-card'), $in = $pop.find('.cp-inner').empty();
       var $t = $(tile).clone(); $t.find('[id]').removeAttr('id'); $t.find('a, button').attr('tabindex', '-1');
       $in.append($t);
       $c.find('p.demo').first().clone().removeAttr('id').addClass('cp-desc').appendTo($in);
       var $orig = $c.find('.button').first();
-      function go() { closePop(); setTimeout(function () { if ($orig.length) { $orig[0].click(); return; } var el = $(tile).find('a, .yt-lite, .video-frame').first()[0]; if (!el) return; tile._bypass = true; el.click(); tile._bypass = false; }, 50); }
+      function go() { goingOut = true; closePop(); setTimeout(function () { if ($orig.length) { $orig[0].click(); return; } var el = $(tile).find('a, .yt-lite, .video-frame').first()[0]; if (!el) return; tile._bypass = true; el.click(); tile._bypass = false; }, 50); }
       if ($orig.length) $('<button type="button" class="button cp-go"></button>').text($.trim($orig.text())).on('click', go).appendTo($in);
       $t.attr({ role: 'button', tabindex: '0', 'aria-label': 'Open ' + $.trim($c.find('h2').first().text()) }).on('click', go);
       $('body').addClass('cp-lock'); $pop[0].showModal(); $pop.find('.cp-inner').scrollTop(0);
@@ -175,3 +177,16 @@ $(document).on('click', '.fun-label', function () {
     else { c.classList.add('card-flash'); setTimeout(function () { c.classList.remove('card-flash'); }, 2200); }
   }, 700);
 })();
+
+// Keep keyboard focus inside an open gallery/video popup (Tab cycles its buttons)
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Tab') return;
+  var boxes = document.querySelectorAll('.lightbox.open'); if (!boxes.length) return;
+  var box = boxes[boxes.length - 1];
+  var f = Array.prototype.filter.call(box.querySelectorAll('button, a[href], iframe, [tabindex]:not([tabindex="-1"])'), function (el) { return el.offsetParent !== null; });
+  if (!f.length) return;
+  var first = f[0], last = f[f.length - 1];
+  if (!box.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+  else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
