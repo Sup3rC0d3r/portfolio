@@ -74,13 +74,15 @@
         { transform: P(20, 24.5), offset: .52, easing: 'cubic-bezier(.2,.7,.4,1)' }, // land on the first peak
         { transform: P(33, 2), offset: .6, easing: 'cubic-bezier(.6,0,.8,.4)' },
         { transform: P(46, 14.5), offset: .68, easing: 'cubic-bezier(.2,.7,.4,1)' }, // land on the second (tallest) peak
-        { transform: P(61, -4), offset: .77, easing: 'cubic-bezier(.6,0,.8,.4)' },
-        { transform: P(74, 22), offset: .87, easing: 'ease-out' },       // land in place
-        { transform: P(74, 14), offset: .93, easing: 'ease-in' },        // extra bounce at home
-        { transform: P(74, 22), offset: .97, easing: 'ease-out' },
-        { transform: P(74, 20), offset: .985, easing: 'ease-in' },
+        { transform: P(61, -4), offset: .7, easing: 'cubic-bezier(.6,0,.8,.4)' },
+        { transform: P(74, 22), offset: .78, easing: 'cubic-bezier(.2,.7,.4,1)' },  // land in place...
+        { transform: P(74, 6), offset: .84, easing: 'cubic-bezier(.6,0,.8,.4)' },   // ...then a few settling bounces
+        { transform: P(74, 22), offset: .89, easing: 'cubic-bezier(.2,.7,.4,1)' },
+        { transform: P(74, 13), offset: .925, easing: 'cubic-bezier(.6,0,.8,.4)' },
+        { transform: P(74, 22), offset: .955, easing: 'cubic-bezier(.2,.7,.4,1)' },
+        { transform: P(74, 18), offset: .975, easing: 'cubic-bezier(.6,0,.8,.4)' },
         { transform: P(74, 22) }
-      ], { duration: 2500, fill: 'forwards' });
+      ], { duration: 2900, fill: 'forwards' });
       anim.onfinish = function () {
         logo.setAttribute('src', SRC);
         if (cta) cta.classList.remove('sun-over');
