@@ -826,3 +826,4 @@ header img#logo { width:5.8em; }
   body { padding-top:52px; }
   nav.open ul#menu { max-height:calc(100vh - 52px); overflow-y:auto; }
 }
+@media only screen and (max-width:800px) { html { scroll-padding-top:64px; } }
