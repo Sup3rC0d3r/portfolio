@@ -21,9 +21,27 @@
     b.addEventListener('click', function () {
       var f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-id') + '?autoplay=1&playsinline=1&rel=0';
-      f.title = 'A message from Kristel';
+      f.title = (b.getAttribute('aria-label') || 'Video').replace('Play video: ', '');
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
       b.replaceWith(f);
+    });
+  });
+  // supporters slider: arrows, dots, swipe, arrow keys
+  document.querySelectorAll('.slider').forEach(function (sl) {
+    var slides = sl.querySelectorAll('.slide'), dots = sl.querySelectorAll('.dot'), cur = 0, x0 = null;
+    function show(i) {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.hidden = k !== cur; });
+      dots.forEach(function (d, k) { if (k === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    }
+    sl.querySelector('.s-prev').addEventListener('click', function () { show(cur - 1); });
+    sl.querySelector('.s-next').addEventListener('click', function () { show(cur + 1); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.getAttribute('data-i')); }); });
+    sl.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+    sl.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    sl.addEventListener('touchend', function (e) {
+      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
     });
   });
 })();
