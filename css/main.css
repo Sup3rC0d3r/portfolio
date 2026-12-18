@@ -846,3 +846,15 @@ header img#logo { width:5.8em; }
   .acc-card .acc-btn { padding:.2em 0 .35em; }
   .acc-card .acc-body { padding:.1em 0 .4em; }
 }
+/* Phones: Who I Am / What I Do dropdowns as solid blue boxes with an icon and a thin gold base line */
+@media only screen and (max-width:800px) {
+  .m-hide, .side-panel .mainPhoto { display:none !important; }
+  .acc-wrap .acc, .acc-wrap .acc:last-child { border:0 !important; margin:0 0 6px; }
+  .acc-wrap .acc-btn { justify-content:flex-start; background:#396890; color:#fff; padding:.7em .85em; border-bottom:2px solid #ffa800; }
+  .acc-wrap .acc-btn::after { margin-left:auto; }
+  .acc-ic { flex:none; width:1.05em; height:1.05em; margin-right:.2em; fill:none; stroke:#ffa800; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .acc-wrap .acc-body { padding:1em .4em .5em; }
+  .side-panel.acc-wrap > .acc:first-of-type { margin-top:0; }
+}
+.acc-ic { display:none; }
+@media only screen and (max-width:800px) { .acc-ic { display:block; } .acc-wrap .acc-btn { gap:.55em; } }

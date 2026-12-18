@@ -14,6 +14,32 @@
     $(this).attr('aria-expanded', $a.hasClass('open'));
   });
 
+  // Line icons shown left of each section title (phones).
+  var I = {
+    spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/>',
+    cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/>',
+    people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14.5c2.5.3 4 2 4 4.5"/>',
+    mountain: '<path d="M2 20l7-12 4 6 3-4 6 10z"/><circle cx="17" cy="5" r="2"/>',
+    list: '<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+    heart: '<path d="M12 20s-7.5-4.5-9-9.5C2 6.5 6 4 9 5.5c1.3.6 2.2 1.6 3 2.7.8-1.1 1.7-2.1 3-2.7 3-1.5 7 1 6 5-1.5 5-9 9.5-9 9.5z"/>',
+    mega: '<path d="M3 10v4h4l7 5V5L7 10z"/><path d="M17.5 8.5a5 5 0 0 1 0 7"/>',
+    video: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 2l4 4 4-4"/><path d="M10 10l5 2.5-5 2.5z"/>',
+    palette: '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',
+    chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M10 10h4v4h-4z"/>',
+    code: '<path d="M8 8l-5 4 5 4"/><path d="M16 8l5 4-5 4"/><path d="M14 5l-4 14"/>',
+    tools: '<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5"/><path d="M14.5 6.5L17 4"/>',
+    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'
+  };
+  var MAP = [[/designer, builder/i, 'spark'], [/education/i, 'cap'], [/community/i, 'people'], [/personal/i, 'mountain'],
+    [/lowdown/i, 'list'], [/change lives/i, 'heart'], [/instructional/i, 'cap'], [/communications/i, 'mega'],
+    [/video/i, 'video'], [/branding/i, 'palette'], [/technology|ai strategy/i, 'chip'], [/web design/i, 'code'],
+    [/^tools/i, 'tools'], [/^skills/i, 'star']];
+  function icon($h) {
+    var t = $.trim($h.text()), k = null;
+    MAP.some(function (m) { if (m[0].test(t)) { k = m[1]; return true; } });
+    if (k) $h.find('.acc-btn').prepend('<svg class="acc-ic" viewBox="0 0 24 24" aria-hidden="true">' + I[k] + '</svg>');
+  }
+
   var page = location.pathname.split('/').pop();
   if (/^(about|resume)\.html$/.test(page)) {
     var $col = $('.about-copy').length ? $('.about-copy') : $('main .col.span_2_of_3').first();
@@ -23,9 +49,15 @@
     $('.side-panel > h2.side-name').each(function () {
       var $h = $(this);
       if ($h.next().is('.side-role')) return;
+      if (/at a glance/i.test($h.text())) { $h.add($h.next('ul')).addClass('m-hide'); return; }
       make($h, $h.nextUntil('h2, .side-linkedin'), 'acc-side');
     });
     $('.side-panel').addClass('acc-wrap');
+    $col.add('.side-panel').find('.acc > h2').each(function () { icon($(this)); });
+    // Phones: one list of dropdowns. The sidebar sections join the end of the main list.
+    if (window.innerWidth <= 800) {
+      $('.side-panel .acc-side').appendTo($col);
+    }
   }
   // Learning Experiences cards: the title opens the description and the demo button (phones only,
   // because desktop card layout lines the buttons up along the bottom of each row).
