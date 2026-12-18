@@ -1077,3 +1077,8 @@ header img#logo { width:5.8em; }
   body > .see-more, #container > .see-more { margin-left:-8px !important; margin-right:-8px !important; }
   .footer .linkedin-btn { display:none !important; }
 }
+@media only screen and (max-width:800px) {
+  main .see-more:not(.acc-more), #container .see-more:not(.acc-more) { margin-left:12px !important; margin-right:12px !important; }
+  body > .see-more:not(.acc-more) { margin-left:4px !important; margin-right:4px !important; }
+  body.acc-page .acc-wrap .see-more.acc-more .see-more-panel, .see-more.acc-more .see-more-panel { padding:12px !important; background:none !important; }
+}
