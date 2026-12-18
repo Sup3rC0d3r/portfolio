@@ -85,6 +85,25 @@
       $m.parent().append($h.addClass('wc-title'));
       $c.addClass('wc-card');
     });
+    // Tapping a card's picture opens it in a popup: picture + title, full description, and its button
+    var $pop = $('<dialog class="card-pop" aria-label="Project details"><button type="button" class="cp-close" aria-label="Close">&times;</button><div class="cp-inner"></div></dialog>').appendTo('body');
+    function closePop() { if ($pop[0].open) $pop[0].close(); $('body').removeClass('cp-lock'); }
+    $pop.on('click', '.cp-close', closePop);
+    $pop.on('click', function (e) { if (e.target === this) closePop(); });
+    $pop.on('close', function () { $('body').removeClass('cp-lock'); });
+    document.addEventListener('click', function (e) {
+      if (window.innerWidth > 800) return;
+      var tile = e.target.closest && e.target.closest('.wc-card .wc-tile');
+      if (!tile || $pop[0].contains(tile)) return;
+      e.preventDefault(); e.stopPropagation();
+      var $c = $(tile).closest('.wc-card'), $in = $pop.find('.cp-inner').empty();
+      var $t = $(tile).clone(); $t.find('[id]').removeAttr('id'); $t.find('a, button').attr('tabindex', '-1');
+      $in.append($t);
+      $c.find('p.demo').first().clone().removeAttr('id').addClass('cp-desc').appendTo($in);
+      var $orig = $c.find('.button').first();
+      if ($orig.length) $('<button type="button" class="button cp-go"></button>').text($.trim($orig.text())).on('click', function () { closePop(); setTimeout(function () { $orig[0].click(); }, 50); }).appendTo($in);
+      $('body').addClass('cp-lock'); $pop[0].showModal(); $pop.find('.cp-inner').scrollTop(0);
+    }, true);
     $(document).on('click', '.lm-btn', function () {
       var $l = $(this).closest('.learn-more').toggleClass('open');
       $(this).attr('aria-expanded', $l.hasClass('open'));
