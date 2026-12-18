@@ -1099,3 +1099,7 @@ header img#logo { width:5.8em; }
   .see-more .sm-grid { gap:12px !important; }
   .see-more-panel, body.acc-page .acc-wrap .see-more-panel, body.acc-page .acc-wrap .see-more.acc-more .see-more-panel, .see-more.acc-more .see-more-panel { padding:0 !important; }
 }
+/* Phones: thin gold line just inside the blue tile border (his call) */
+@media only screen and (max-width:800px) {
+  .m-tile::after, .wc-grid .wc-tile::after, .see-more .sm-tile::after { content:""; position:absolute; inset:0; border:2px solid #396890; box-shadow:inset 0 0 0 2px #ffa800; pointer-events:none; z-index:3; }
+}
