@@ -914,3 +914,9 @@ header img#logo { width:5.8em; }
   .m-home .m-label { margin:40px 4px 18px; }
   .m-home .m-label:first-of-type { margin-top:12px; }
 }
+/* Phones: dropdown list sits right under the intro card */
+@media only screen and (max-width:800px) {
+  body.acc-page main .col:has(> .about-copy), body.acc-page main .col.acc-wrap { border-top:0 !important; padding-top:0 !important; margin-top:0 !important; }
+  body.acc-page main .col:has(> .side-panel) { padding-bottom:18px; margin-bottom:0 !important; }
+  body.acc-page .side-panel .m-face[src*="idea-media"] { object-position:50% 30%; }
+}

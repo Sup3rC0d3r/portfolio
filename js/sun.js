@@ -13,7 +13,7 @@
     var nav = document.querySelector('nav');
     if (!nav) return;
     busy = true;
-    actx(); sfx.start(); if (!mobile0()) sfx.whistle();
+    actx(); if (!mobile0()) sfx.whistle();   // no rolling sound (his call)
     var lr = logo.getBoundingClientRect(), s = lr.width / 100;
     var r = 11 * s, x = lr.left + 74 * s, y = lr.top + 22 * s;   // sun centre in viewport px
     var homeX = x, homeY = y;
