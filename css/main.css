@@ -867,3 +867,19 @@ header img#logo { width:5.8em; }
   body.acc-page .acc-wrap .acc-body { padding-left:18px; padding-right:18px; }
   body.acc-page .side-panel .side-role { display:none; }
 }
+/* Who I Am: phone-only extras */
+.m-only, .side-panel .m-face { display:none; }
+@media only screen and (max-width:800px) {
+  .m-only { display:list-item; }
+  header #siteHeader .sub { display:none !important; }
+  body.acc-page .side-panel .side-linkedin { display:none !important; }
+  body.acc-page main .col:has(> .side-panel):not(:has(.m-face)) { display:none; }
+  body.acc-page .side-panel { flex-direction:row; align-items:center; gap:16px; }
+  body.acc-page .side-panel .m-face { display:block; width:92px; height:92px; border-radius:50%; object-fit:cover; border:4px solid #ffa800; flex:none; margin:0; }
+  body.acc-page .side-panel .side-name { margin:0; }
+  body.acc-page .acc-wrap .see-more { width:auto; margin:0 0 6px; text-align:left; }
+  body.acc-page .acc-wrap .see-more-btn, body.acc-page .acc-wrap .see-more-btn:hover { justify-content:flex-start; gap:.55em; padding:.7em .85em; font-size:1.3em; letter-spacing:0; border-bottom:2px solid #ffa800; box-shadow:none; }
+  body.acc-page .acc-wrap .see-more-btn .sm-caret { margin-left:auto; margin-right:.35em; width:.5em; height:.5em; border-width:3px; }
+  body.acc-page .acc-wrap .see-more-panel { margin-top:0; padding:14px 12px; }
+}
+@media only screen and (max-width:800px) { .footer-brand p { display:none; } }

@@ -57,6 +57,13 @@
     // Phones: one list of dropdowns. The sidebar sections join the end of the main list.
     if (window.innerWidth <= 800) {
       $('.side-panel .acc-side').appendTo($col);
+      // The "See more" dropdown (built by nav.js) joins the end of the same list.
+      (function grab(tries) {
+        var $sm = $('.see-more').first();
+        if (!$sm.length) { if (tries < 40) setTimeout(function () { grab(tries + 1); }, 100); return; }
+        $sm.addClass('acc-more').css({ width: '', marginLeft: '', marginRight: '' }).appendTo($col);
+        $sm.find('.see-more-btn').prepend('<svg class="acc-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>');
+      })(0);
     }
   }
   // Learning Experiences cards: the title opens the description and the demo button (phones only,

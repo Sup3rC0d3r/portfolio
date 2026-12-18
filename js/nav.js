@@ -72,7 +72,7 @@ $(function () {
   html += '<a class="sm-tile sm-li" href="connect.html"><span>Connect <b>With Me</b></span></a></div></div></div>';
   var $sm = $(html).insertBefore($foot), $b = $sm.find('.see-more-btn'), $p = $sm.find('.see-more-panel');
   var $f = $('footer.footer').first();
-  function fit() { var pl = $sm.parent().offset().left; $sm.css({ width: $f.outerWidth() + 'px', marginLeft: ($f.offset().left - pl) + 'px', marginRight: 0 }); }
+  function fit() { if ($sm.hasClass('acc-more')) { $sm.css({ width: '', marginLeft: '', marginRight: '' }); return; } var pl = $sm.parent().offset().left; $sm.css({ width: $f.outerWidth() + 'px', marginLeft: ($f.offset().left - pl) + 'px', marginRight: 0 }); }
   fit(); $(window).on('resize load', fit);
   $b.on('click', function () {
     var open = $b.attr('aria-expanded') !== 'true';
