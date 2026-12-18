@@ -901,3 +901,9 @@ header img#logo { width:5.8em; }
   body.acc-page .side-panel .m-role { grid-column:2; }
   body.acc-page .side-panel .m-desc { display:block; grid-column:1 / -1; margin:.6em 0 0; line-height:1.6; }
 }
+/* Phones: Start Here ends with the work tiles; footer LinkedIn button spans the footer */
+@media only screen and (max-width:800px) {
+  .m-home .m-tile.li { display:none !important; }
+  body:has(.m-home) .see-more { display:none !important; }
+  .footer .linkedin-btn { display:flex; width:100%; justify-content:center; box-sizing:border-box; }
+}
