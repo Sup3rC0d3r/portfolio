@@ -33,8 +33,17 @@ $("nav").load("nav.html", function () {
       if (page === here && (!hh || hh === hash || (here === 'demos.html' && !hash && hh === '#learning'))) $(this).attr('aria-current', 'page').parent().addClass('current');
     });
     $menu.find('li.work').toggleClass('current', $menu.find('.wt[aria-current]').length > 0);
-    // no page label in the phone menu bar: each page already has its block label (his call)
     $btn.find('.mt-here').text('');
+    // phones: the menu bar shows the page's block label instead of "Menu" (his call); Start Here keeps "Menu"
+    $('.in-bar').removeClass('in-bar');
+    var $lab = $('#pageHeader').not('.group-title');
+    if (!$lab.length) {
+      var id = (location.hash || '').slice(1), $g = id ? $('.work-group#' + id) : $();
+      if (!$g.length || $g.is('[hidden]')) $g = $('.work-group').not('[hidden]').first();
+      $lab = $g.children('h1.group-title').first();
+    }
+    if ($lab.length) { $lab.addClass('in-bar'); $btn.find('.mt-label').html($lab.html()).addClass('mt-page'); }
+    else $btn.find('.mt-label').text('Menu').removeClass('mt-page');
   }
   mark();
   // equalize sets inline heights on the nav; clear them so the phone menu can open fully
@@ -105,15 +114,3 @@ $(function () {
   $(window).on('resize hashchange', function () { setTimeout(fill, 60); });
   $(document).on('click', '.picker-list [role="option"]', function () { setTimeout(fill, 60); });
 });
-
-// Phones: the page's block label sits full width right under the menu bar (not on Start Here or the work page's section labels)
-(function () {
-  var $ph = $('#pageHeader').not('.group-title'), $hd = $('#container > header').first();
-  if (!$ph.length || !$hd.length) return;
-  var $mark = $('<span class="ph-home" hidden></span>').insertBefore($ph);
-  function place() {
-    if (window.innerWidth <= 800) { if (!$ph.hasClass('ph-top')) $ph.addClass('ph-top').insertBefore($hd); }
-    else if ($ph.hasClass('ph-top')) { $ph.removeClass('ph-top').insertAfter($mark); }
-  }
-  place(); $(window).on('resize', place);
-})();
