@@ -33,9 +33,8 @@ $("nav").load("nav.html", function () {
       if (page === here && (!hh || hh === hash || (here === 'demos.html' && !hash && hh === '#learning'))) $(this).attr('aria-current', 'page').parent().addClass('current');
     });
     $menu.find('li.work').toggleClass('current', $menu.find('.wt[aria-current]').length > 0);
-    var cur = $menu.find('a[aria-current]').first();
-    // no page label on the home page (his call)
-    $btn.find('.mt-here').text(here === 'index.html' || here === '' || /index\.html/.test(cur.attr('href') || '') ? '' : $.trim(cur.text()));
+    // no page label in the phone menu bar: each page already has its block label (his call)
+    $btn.find('.mt-here').text('');
   }
   mark();
   // equalize sets inline heights on the nav; clear them so the phone menu can open fully
