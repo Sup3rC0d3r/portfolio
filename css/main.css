@@ -1107,3 +1107,8 @@ header img#logo { width:5.8em; }
   .card-pop .wc-tile { pointer-events:auto !important; cursor:pointer; }
   .card-pop .wc-tile * { pointer-events:none !important; }
 }
+/* Phones: "Let's Connect" in the menu is a bright blue button (his call) */
+@media only screen and (max-width:800px) {
+  #menu li.connect > a, #menu li.connect.current > a { background:#1a8cff !important; color:#fff !important; box-shadow:none !important; }
+  #menu li.connect > a:active { background:#0a6fd6 !important; }
+}
