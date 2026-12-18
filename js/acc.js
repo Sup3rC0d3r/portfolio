@@ -66,17 +66,28 @@
       })(0);
     }
   }
-  // Work page cards (phones): each card becomes a blue dropdown with a thumbnail of its image;
-  // opening it shows the full image, the description and the buttons.
+  // Work page cards (phones): the card stays as is, but its description folds into
+  // a "Learn more" dropdown at the bottom of the card (his call).
   if (page === 'demos.html' && window.innerWidth <= 800) {
+    $('.work-group .col p.demo').each(function (k) {
+      var $p = $(this), $box = $p.parent(), id = 'lm-' + k;
+      var $lm = $('<div class="learn-more"><button type="button" class="lm-btn" aria-expanded="false" aria-controls="' + id + '">Learn more<span class="lm-caret" aria-hidden="true"></span></button><div class="lm-body" id="' + id + '"></div></div>');
+      $box.append($lm); $lm.find('.lm-body').append($p);
+    });
+    // Tiles like Start Here: title laid over the bottom of the card image, second half in gold
     $('.work-group .col').each(function () {
-      var $c = $(this), $h = $c.find('h2').first();
-      if (!$h.length) return;
-      var src = $c.find('img').first().attr('src');
-      $c.prepend($h);                       // title first, everything else folds under it
-      make($h, $h.nextAll(), 'acc-card');
-      $c.addClass('acc-wrap work-acc');
-      if (src) $h.find('.acc-btn').prepend('<img class="acc-thumb" src="' + src + '" alt="" loading="lazy">');
+      var $c = $(this), $h = $c.find('h2').first(), $m = $c.children('a:has(img)').first();
+      if (!$m.length) $m = $c.children('.video-frame').first();
+      if (!$h.length || !$m.length) return;
+      $m.wrap('<div class="wc-tile"></div>');
+      var t = $h.text().split('|');
+      if (t.length > 1) $h.html($('<span>').text($.trim(t[0])).html() + ' <b>' + $('<span>').text($.trim(t.slice(1).join('|'))).html() + '</b>');
+      $m.parent().append($h.addClass('wc-title'));
+      $c.addClass('wc-card');
+    });
+    $(document).on('click', '.lm-btn', function () {
+      var $l = $(this).closest('.learn-more').toggleClass('open');
+      $(this).attr('aria-expanded', $l.hasClass('open'));
     });
   }
 })();
