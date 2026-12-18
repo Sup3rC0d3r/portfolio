@@ -733,3 +733,9 @@ header img#logo { width:4.6em; }
 a:focus-visible, button:focus-visible, .button:focus-visible, [role="button"]:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .picker-btn:focus-visible, .see-more-btn:focus-visible, .linkedin-btn:focus-visible, .work-panel .wt:focus-visible { outline:3px solid #ffa800 !important; outline-offset:0 !important; }
 #menu > li > a:focus-visible, #menu .work-btn:focus-visible { outline-offset:-3px !important; }
 @media (min-width:801px) { #menu .work-panel a.wt:focus-visible { outline:none !important; } }
+
+/* Header option E: gold rule under the name instead of a vertical bar */
+header .header-text { border-left:0; padding-left:12px; }
+#siteHeader .sub { margin-top:.5em; }
+#siteHeader .sub::before { content:""; display:block; width:4.4em; height:4px; background:#ffa800; margin:0 0 .75em; border-radius:2px; }
+@media only screen and (max-width:650px) { #siteHeader .sub::before { height:3px; width:5em; margin-bottom:.65em; } }
