@@ -44,7 +44,7 @@
       if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
     });
   });
-  // issue pages: hero buttons work as tabs; each shows its section(s), one at a time
+  // issue pages: hero buttons work as tabs; each shows its section(s) in place, one at a time, with no scrolling
   var tabs = document.querySelector('.hero-btns.tabs');
   if (tabs) {
     var btns = [].slice.call(tabs.querySelectorAll('a[href^="#"]'));
@@ -55,22 +55,45 @@
       var i = starts.indexOf(s); if (i > -1) cur = i;
       if (cur !== null) { groupOf[cur] = groupOf[cur] || []; groupOf[cur].push(s); }
     });
+    // phones get one dropdown in place of the button stack
+    var pick = document.createElement('label'), sel = document.createElement('select');
+    pick.className = 'tab-pick'; pick.appendChild(document.createTextNode('Choose a section'));
+    btns.forEach(function (b, k) { var o = document.createElement('option'); o.value = k; o.textContent = b.textContent.trim(); sel.appendChild(o); });
+    pick.appendChild(sel); tabs.parentNode.insertBefore(pick, tabs.nextSibling); tabs.classList.add('has-pick');
+    sel.addEventListener('change', function () {
+      show(+sel.value);
+      if (history.replaceState) history.replaceState(null, '', btns[+sel.value].getAttribute('href'));
+    });
     var show = function (i, scroll) {
+      sel.value = i;
       btns.forEach(function (b, k) {
         if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
         (groupOf[k] || []).forEach(function (s) { s.hidden = k !== i; });
       });
-      if (scroll && starts[i]) starts[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     btns.forEach(function (b, i) {
       b.addEventListener('click', function (e) {
-        e.preventDefault(); show(i, true);
+        e.preventDefault(); show(i);
         if (history.replaceState) history.replaceState(null, '', b.getAttribute('href'));
       });
     });
     var fromHash = starts.findIndex(function (s) { return s && '#' + s.id === location.hash; });
     var def = tabs.getAttribute('data-default');
     var di = def ? starts.findIndex(function (s) { return s && s.id === def; }) : 0;
-    show(fromHash > -1 ? fromHash : (di > -1 ? di : 0), fromHash > -1);
+    show(fromHash > -1 ? fromHash : (di > -1 ? di : 0));
   }
+  // press: show the first six, the rest behind one button
+  document.querySelectorAll('.press').forEach(function (ul) {
+    var items = [].slice.call(ul.children), keep = 6;
+    if (items.length <= keep + 1) return;
+    items.slice(keep).forEach(function (li) { li.hidden = true; });
+    var wrap = document.createElement('p'), b = document.createElement('button');
+    wrap.className = 'press-more'; b.type = 'button'; b.className = 'btn';
+    b.textContent = 'Show all ' + items.length + ' press items';
+    b.addEventListener('click', function () {
+      items.forEach(function (li) { li.hidden = false; });
+      wrap.remove(); var a = items[keep].querySelector('a'); if (a) a.focus();
+    });
+    wrap.appendChild(b); ul.parentNode.insertBefore(wrap, ul.nextSibling);
+  });
 })();
