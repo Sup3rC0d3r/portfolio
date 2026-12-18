@@ -64,22 +64,18 @@
       var L = logo.getBoundingClientRect(), k = L.width / 100;
       var midX = -(L.left / 2) / k;                    // halfway between the screen edge and the logo, in logo units
       var top = -(L.top + 3 * r) / k;                  // just above the top of the screen
+      var sky = (r + 6 - L.top) / k;                   // apex of the big bounce: just under the top of the screen
       function P(X, Y, sc) { return 'translate(' + (L.left + X * k) + 'px,' + (L.top + Y * k) + 'px) scale(' + (sc || 1) + ')'; }
       ball.style.opacity = 1; scale = 1;
       var anim = ball.animate([
         { transform: P(midX, top), easing: 'cubic-bezier(.45,0,.9,.6)' },   // fall in from above the screen
-        { transform: P(-8, 72), offset: .2, easing: 'cubic-bezier(.2,.7,.4,1)' }, // hit the lower slope (touching the line)
-        { transform: P(-5, 30), offset: .3, easing: 'cubic-bezier(.6,0,.8,.4)' },  // big, high bounce
-        { transform: P(-3, 59), offset: .39, easing: 'cubic-bezier(.2,.7,.4,1)' }, // land further up the slope
-        { transform: P(3, 32), offset: .45, easing: 'cubic-bezier(.6,0,.8,.4)' },  // smaller bounce
-        { transform: P(4, 41), offset: .5, easing: 'ease-out' },
-        { transform: P(20, 24.5), offset: .57, easing: 'ease-out' },     // up onto the first peak
-        { transform: P(33, 8), offset: .62, easing: 'ease-in' },         // hop
-        { transform: P(46, 14.5), offset: .67, easing: 'ease-out' },     // tallest peak
-        { transform: P(59, 4), offset: .72, easing: 'ease-in' },         // hop
-        { transform: P(71, 26.5), offset: .78, easing: 'ease-out' },     // last peak
-        { transform: P(73, 10), offset: .84, easing: 'ease-in' },        // hop up to home
-        { transform: P(74, 22), offset: .89, easing: 'ease-out' },
+        { transform: P(-8, 72), offset: .18, easing: 'cubic-bezier(.2,.7,.4,1)' }, // hit the lower slope (touching the line)
+        { transform: P(6, sky), offset: .36, easing: 'cubic-bezier(.6,0,.8,.4)' },  // huge bounce, almost to the top of the screen
+        { transform: P(20, 24.5), offset: .52, easing: 'cubic-bezier(.2,.7,.4,1)' }, // land on the first peak
+        { transform: P(33, 2), offset: .6, easing: 'cubic-bezier(.6,0,.8,.4)' },
+        { transform: P(46, 14.5), offset: .68, easing: 'cubic-bezier(.2,.7,.4,1)' }, // land on the second (tallest) peak
+        { transform: P(61, -4), offset: .77, easing: 'cubic-bezier(.6,0,.8,.4)' },
+        { transform: P(74, 22), offset: .87, easing: 'ease-out' },       // land in place
         { transform: P(74, 14), offset: .93, easing: 'ease-in' },        // extra bounce at home
         { transform: P(74, 22), offset: .97, easing: 'ease-out' },
         { transform: P(74, 20), offset: .985, easing: 'ease-in' },
