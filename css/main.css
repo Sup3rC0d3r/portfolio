@@ -891,3 +891,13 @@ header img#logo { width:5.8em; }
   body.acc-page .side-panel .side-name { align-self:end; }
   body.acc-page .side-panel .m-role { display:block; align-self:start; margin:0; color:#396890; font-weight:700; font-size:.95em; line-height:1.4; }
 }
+/* Phones: "Hi, I'm Matthew" moves from Start Here to Who I Am */
+.side-panel .m-hi, .side-panel .m-desc { display:none; }
+@media only screen and (max-width:800px) {
+  .m-home .m-hero { display:none !important; }
+  body.acc-page .side-panel:has(.m-hi) .side-name { display:none; }
+  body.acc-page .side-panel .m-hi { display:block; grid-column:2; align-self:end; margin:0; font-family:'Oswald',sans-serif; color:#1f3a52; font-size:1.6em; line-height:1.15; }
+  body.acc-page .side-panel .m-hi .hl { color:#ffa800; font:inherit; }
+  body.acc-page .side-panel .m-role { grid-column:2; }
+  body.acc-page .side-panel .m-desc { display:block; grid-column:1 / -1; margin:.6em 0 0; line-height:1.6; }
+}
