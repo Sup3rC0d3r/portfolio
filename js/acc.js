@@ -143,3 +143,11 @@
     else { var c = top.querySelector('.lightbox-close'); if (c) c.click(); else top.classList.remove('open'); }
   });
 })();
+
+// "Hover over the site logo" button: scroll up and play the logo animation.
+$(document).on('click', '.fun-label', function () {
+  var pop = document.querySelector('dialog.card-pop[open]'), wait = pop ? 350 : 0;
+  if (pop) pop.close();
+  setTimeout(function () { window.scrollTo({ top: 0, behavior: 'smooth' }); }, wait);
+  setTimeout(function () { if (window.sunRun) window.sunRun(); }, wait + 650);
+});

@@ -265,4 +265,5 @@
   } catch (e) {}
   logo.addEventListener('mouseenter', run);
   logo.addEventListener('click', run);
+  window.sunRun = run;
 })();
