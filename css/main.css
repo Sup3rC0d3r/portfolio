@@ -985,3 +985,15 @@ header img#logo { width:5.8em; }
   .m-home .m-tiles.m-end .m-tile.li { min-height:110px; flex-direction:column; gap:8px; font-size:1.05em; }
   .m-home .m-tiles.m-end .m-tile.li svg { width:30px; height:30px; }
 }
+
+/* Phones: main runs full screen width with no side margin on every page (his call) */
+@media only screen and (max-width:800px) {
+  main, main#main { margin-left:-8px !important; margin-right:-8px !important; width:auto !important; max-width:none !important; padding-left:0 !important; padding-right:0 !important; }
+  main .section.group, main .work-group, main .m-home { margin-left:0 !important; margin-right:0 !important; }
+  main .section.group > .col { margin-left:0 !important; margin-right:0 !important; width:100% !important; box-sizing:border-box; }
+}
+@media only screen and (max-width:800px) {
+  main .connect-wrap, main .stats, main .comms-grid { margin-left:0 !important; margin-right:0 !important; }
+  main .stats-title { margin-left:18px !important; margin-right:18px !important; }
+  .m-home .m-label { margin-left:18px !important; margin-right:18px !important; }
+}
