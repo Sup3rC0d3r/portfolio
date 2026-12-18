@@ -1129,3 +1129,5 @@ header img#logo { width:5.8em; }
   dialog.script-box:not(.press-box) .paper { max-height:100dvh !important; height:100dvh; box-sizing:border-box; padding:68px 16px 28px !important; overscroll-behavior:contain; }
   dialog.script-box .x { position:fixed !important; top:12px !important; right:16px !important; }
 }
+/* Phones: videos play inside the card popup */
+.card-pop .cp-video { display:block; width:100%; aspect-ratio:16/9; height:auto; border:0; background:#000; }

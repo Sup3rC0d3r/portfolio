@@ -99,7 +99,7 @@
     function closePop() { if ($pop[0].open) $pop[0].close(); $('body').removeClass('cp-lock'); }
     $pop.on('click', '.cp-close', closePop);
     $pop.on('click', function (e) { if (e.target === this) closePop(); });
-    $pop.on('close', function () { $('body').removeClass('cp-lock'); if (lastTile && !goingOut) { var f = $(lastTile).find('a, button, [tabindex]').first()[0] || lastTile; try { f.focus({ preventScroll: true }); setTimeout(function () { if (document.activeElement === document.body) f.focus({ preventScroll: true }); }, 400); } catch (e) {} } goingOut = false; });
+    $pop.on('close', function () { $('body').removeClass('cp-lock'); $pop.find('.cp-video').remove(); if (lastTile && !goingOut) { var f = $(lastTile).find('a, button, [tabindex]').first()[0] || lastTile; try { f.focus({ preventScroll: true }); setTimeout(function () { if (document.activeElement === document.body) f.focus({ preventScroll: true }); }, 400); } catch (e) {} } goingOut = false; });
     var lastTile = null, goingOut = false;
     document.addEventListener('click', function (e) {
       if (window.innerWidth > 800) return;
@@ -116,7 +116,42 @@
       $in.append($t);
       $c.find('p.demo').first().clone().removeAttr('id').addClass('cp-desc').appendTo($in);
       var $orig = $c.find('.button').first();
-      function go() { goingOut = true; closePop(); setTimeout(function () { if ($orig.length) { $orig[0].click(); return; } var el = $(tile).find('a, .yt-lite, .video-frame').first()[0]; if (!el) return; tile._bypass = true; el.click(); tile._bypass = false; }, 50); }
+      function ytSrc() {
+        var y = $c.find('.yt-lite')[0];
+        if (y) return y.getAttribute('data-list') ? 'https://www.youtube-nocookie.com/embed/videoseries?list=' + y.getAttribute('data-list') : 'https://www.youtube-nocookie.com/embed/' + y.getAttribute('data-yt');
+        var h = $orig.attr('href') || $(tile).find('a[href]').attr('href') || '', m;
+        if ((m = h.match(/youtube\.com\/playlist\?list=([\w-]+)/))) return 'https://www.youtube-nocookie.com/embed/videoseries?list=' + m[1];
+        if ((m = h.match(/(?:youtu\.be\/|[?&]v=)([\w-]{6,})/))) return 'https://www.youtube-nocookie.com/embed/' + m[1];
+        return null;
+      }
+      function go() {
+        // Videos play right here in the popup, in the page (no YouTube app, no full screen)
+        var yt = ytSrc();
+        if (yt) {
+          var f = document.createElement('iframe');
+          f.src = yt + (yt.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&playsinline=1';
+          f.title = $.trim($c.find('h2').first().text()) || 'Video';
+          f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+          f.allowFullscreen = true; f.className = 'cp-video';
+          $t.replaceWith(f); $in.find('.cp-go').remove(); return;
+        }
+        var lh = ($orig.attr('href') || $(tile).find('a[href]').attr('href') || '');
+        if (/\.(mp4|webm|m4v)(\?|$)/i.test(lh)) {
+          var v = document.createElement('video');
+          v.src = lh; v.controls = true; v.autoplay = true; v.setAttribute('playsinline', ''); v.className = 'cp-video';
+          $t.replaceWith(v); $in.find('.cp-go').remove(); try { v.play(); } catch (e) {} return;
+        }
+        // A link to a demo or site: go straight there; the popup stays until the new page loads
+        var link = $orig.length ? $orig[0] : $(tile).find('a[href]')[0];
+        if (link && link.tagName === 'A' && link.getAttribute('href') && link.getAttribute('href').charAt(0) !== '#' && !link.hasAttribute('data-open') && !/\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(link.getAttribute('href'))) {
+          goingOut = true;
+          if (link.target === '_blank') window.open(link.href, '_blank', 'noopener'); else location.href = link.href;
+          return;
+        }
+        // Anything else (gallery, script, press release): close the popup, then open it
+        goingOut = true; closePop();
+        setTimeout(function () { if ($orig.length) { $orig[0].click(); return; } var el = $(tile).find('a, .yt-lite, .video-frame').first()[0]; if (!el) return; tile._bypass = true; el.click(); tile._bypass = false; }, 50);
+      }
       if ($orig.length) $('<button type="button" class="button cp-go"></button>').text($.trim($orig.text())).on('click', go).appendTo($in);
       $t.attr({ role: 'button', tabindex: '0', 'aria-label': 'Open ' + $.trim($c.find('h2').first().text()) }).on('click', go);
       $('body').addClass('cp-lock'); $pop[0].showModal(); $pop.find('.cp-inner').scrollTop(0);
