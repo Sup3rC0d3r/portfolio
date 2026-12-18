@@ -24,6 +24,7 @@
     logo.setAttribute('src', NOSUN);
 
     var cta = document.querySelector('#menu li.connect > a');
+    var mobile = window.innerWidth <= 800, back = false;
     var g = 2600, vx = 0, vy = -260, phase = 'drop', bounces = 0, gutter = false, scale = 1, last = performance.now();
     function squash(right) {
       if (ball.animate) ball.animate([{ borderRadius: '50%' }, { borderRadius: right ? '42% 58% 58% 42% / 50%' : '58% 42% 42% 58% / 50%' }, { borderRadius: '50%' }], { duration: 140 });
@@ -42,15 +43,21 @@
           else { vy = 0; phase = 'roll'; }
         }
       } else if (phase === 'roll') {
-        vx = Math.min(vx + 420 * dt, 650); x += vx * dt; y = floor;
+        if (!back) vx = Math.min(vx + 420 * dt, 650); else vx = Math.max(vx - 300 * dt, -560);
+        x += vx * dt; y = floor;
         if (cta && x + r > cta.getBoundingClientRect().left) cta.classList.add('sun-over');   // stays gold until the sun is home
-        if (x > nr.right) { phase = 'fall'; gutter = window.innerWidth - nr.right > 2 * r + 12; }
+        if (mobile && !back && x + r >= nr.right) {           // phones: bump the edge and roll back across the menu
+          x = nr.right - r; vx = -vx * 0.8; back = true; squash(true);
+        }
+        if (!back && x > nr.right) { phase = 'fall'; gutter = window.innerWidth - nr.right > 2 * r + 12; }
+        if (back && x < nr.left) { phase = 'fall'; gutter = false; }   // off the left end
       } else if (phase === 'fall') {
         // Off the menu: ping-pong between the screen edge and the page container,
         // losing momentum each hit, while gravity pulls it down toward the chasm.
         vy = Math.min(vy + 1400 * dt, 520); x += vx * dt; y += vy * dt;
         var wallR = window.innerWidth - r, wallL = (gutter && y > nr.top) ? nr.right + r : r;
-        if (x > wallR && vx > 0) { x = wallR; vx = -vx * 0.72; squash(true); }
+        if (back) { if (x + r < 0 || y - r > window.innerHeight) return home(); }   // phones: sail off the left side
+        else if (x > wallR && vx > 0) { x = wallR; vx = -vx * 0.72; squash(true); }
         else if (x < wallL && vx < 0) { x = wallL; vx = -vx * 0.72; squash(false); }
         if (Math.abs(vx) < 70 || y > window.innerHeight * 0.85) scale = Math.max(scale - 0.9 * dt, 0.05);
         if (scale <= 0.06 || y - r > window.innerHeight) return home();
