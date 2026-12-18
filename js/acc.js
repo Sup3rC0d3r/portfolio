@@ -48,7 +48,7 @@
     // Sidebar sections (At a glance, Tools, Skills, The Lowdown); the name heading stays put.
     $('.side-panel > h2.side-name').each(function () {
       var $h = $(this);
-      if ($h.next().is('.side-role')) return;
+      if ($h.next().is('.side-role, .m-role')) return;
       if (/at a glance/i.test($h.text())) { $h.add($h.next('ul')).addClass('m-hide'); return; }
       make($h, $h.nextUntil('h2, .side-linkedin'), 'acc-side');
     });

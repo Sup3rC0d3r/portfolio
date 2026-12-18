@@ -883,3 +883,11 @@ header img#logo { width:5.8em; }
   body.acc-page .acc-wrap .see-more-panel { margin-top:0; padding:14px 12px; }
 }
 @media only screen and (max-width:800px) { .footer-brand p { display:none; } }
+/* Who I Am, phones: his title beside the face circle */
+.side-panel .m-role { display:none; }
+@media only screen and (max-width:800px) {
+  body.acc-page .side-panel:has(.m-face) { display:grid; grid-template-columns:92px 1fr; column-gap:16px; row-gap:.35em; align-items:center; }
+  body.acc-page .side-panel .m-face { grid-row:1 / span 2; }
+  body.acc-page .side-panel .side-name { align-self:end; }
+  body.acc-page .side-panel .m-role { display:block; align-self:start; margin:0; color:#396890; font-weight:700; font-size:.95em; line-height:1.4; }
+}
