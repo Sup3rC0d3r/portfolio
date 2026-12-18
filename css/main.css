@@ -920,3 +920,6 @@ header img#logo { width:5.8em; }
   body.acc-page main .col:has(> .side-panel) { padding-bottom:18px; margin-bottom:0 !important; }
   body.acc-page .side-panel .m-face[src*="idea-media"] { object-position:50% 30%; }
 }
+@media only screen and (max-width:800px) {
+  .acc-wrap .acc, .acc-wrap .acc:last-child, body.acc-page .acc-wrap .see-more { margin:0 !important; }
+}
