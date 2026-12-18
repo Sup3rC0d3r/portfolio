@@ -958,3 +958,8 @@ header img#logo { width:5.8em; }
   .lightbox.grid .merch-grid { max-height:calc(100vh - 80px) !important; max-height:calc(100dvh - 80px) !important; }
   .lightbox.grid .lightbox-close { top:12px; z-index:5; }
 }
+
+/* Phones: 20% less space above and below the logo + name (his call) */
+@media only screen and (max-width:800px) {
+  #container > header { margin-top:25.6px !important; margin-bottom:20.5px !important; }
+}
