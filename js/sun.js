@@ -57,30 +57,76 @@
       requestAnimationFrame(step);
     }
     function home() {
-      // Climb back home: roll up the first slope from the left, hop peak to peak
-      // along the ridge line, then settle into place. Points are logo (viewBox) units.
+      // Roll in from off screen along the ground, climb the ridge peak to peak,
+      // settle into place, then burst rays and play a little chiptune.
       var L = logo.getBoundingClientRect(), k = L.width / 100;
+      var off = -(L.left + 3 * r) / k;                 // just past the left edge of the screen, in logo units
       function P(X, Y, sc) { return 'translate(' + (L.left + X * k) + 'px,' + (L.top + Y * k) + 'px) scale(' + (sc || 1) + ')'; }
       ball.style.opacity = 1; scale = 1;
       var anim = ball.animate([
-        { transform: P(-6, 68, .5), opacity: 0, easing: 'ease-out' },
-        { transform: P(4, 68), opacity: 1, offset: .08, easing: 'ease-in-out' },
-        { transform: P(20, 24.5), offset: .3, easing: 'ease-out' },   // up the first slope
-        { transform: P(33, 8), offset: .41, easing: 'ease-in' },      // hop
-        { transform: P(46, 14.5), offset: .52, easing: 'ease-out' },  // tallest peak
-        { transform: P(59, 4), offset: .64, easing: 'ease-in' },      // hop
-        { transform: P(71, 26.5), offset: .76, easing: 'ease-out' },  // last peak
-        { transform: P(73, 15), offset: .87, easing: 'ease-in' },     // little settle hop
-        { transform: P(74, 22), offset: .95, easing: 'ease-out' },
-        { transform: P(74, 21) , offset: .975, easing: 'ease-in' },
+        { transform: P(off, 68), easing: 'ease-out' },
+        { transform: P(4, 68), offset: .3, easing: 'ease-in-out' },     // roll in along the ground
+        { transform: P(20, 24.5), offset: .44, easing: 'ease-out' },   // up the first slope
+        { transform: P(33, 8), offset: .52, easing: 'ease-in' },       // hop
+        { transform: P(46, 14.5), offset: .6, easing: 'ease-out' },    // tallest peak
+        { transform: P(59, 4), offset: .68, easing: 'ease-in' },       // hop
+        { transform: P(71, 26.5), offset: .77, easing: 'ease-out' },   // last peak
+        { transform: P(73, 15), offset: .86, easing: 'ease-in' },      // little settle hop
+        { transform: P(74, 22), offset: .94, easing: 'ease-out' },
+        { transform: P(74, 21), offset: .97, easing: 'ease-in' },
         { transform: P(74, 22) }
-      ], { duration: 1400, fill: 'forwards' });
+      ], { duration: 2000, fill: 'forwards' });
       anim.onfinish = function () {
         logo.setAttribute('src', SRC);
+        rays(L.left + 74 * k, L.top + 22 * k, r);
+        ditty();
         setTimeout(function () { ball.remove(); busy = false; }, 60);
       };
     }
     requestAnimationFrame(step);
+  }
+
+  // Playful sunburst: short gold rays shoot out from the sun and fade.
+  function rays(cx, cy, r) {
+    var wrap = document.createElement('div');
+    wrap.style.cssText = 'position:fixed;left:' + cx + 'px;top:' + cy + 'px;width:0;height:0;z-index:9999;pointer-events:none;';
+    for (var i = 0; i < 10; i++) {
+      var ray = document.createElement('span'), a = i * 36;
+      ray.style.cssText = 'position:absolute;left:' + (-r * .14) + 'px;top:0;width:' + (r * .28) + 'px;height:' + (r * 1.3) +
+        'px;border-radius:' + r + 'px;background:#ffa800;transform-origin:50% 0;';
+      wrap.appendChild(ray);
+      ray.animate([
+        { transform: 'rotate(' + a + 'deg) translateY(' + r * 1.05 + 'px) scaleY(.2)', opacity: 0 },
+        { transform: 'rotate(' + a + 'deg) translateY(' + r * 1.5 + 'px) scaleY(1)', opacity: 1, offset: .35 },
+        { transform: 'rotate(' + (a + 12) + 'deg) translateY(' + r * 2.6 + 'px) scaleY(.4)', opacity: 0 }
+      ], { duration: 900, delay: (i % 2) * 70, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+    }
+    document.body.appendChild(wrap);
+    setTimeout(function () { wrap.remove(); }, 1000);
+  }
+
+  // Tiny 8-bit "you made it" jingle. Browsers only allow sound after the visitor
+  // has clicked or tapped somewhere on the page, so a hover alone may play silently.
+  var ac;
+  function ditty() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      ac = ac || new AC();
+      if (ac.state === 'suspended') ac.resume();
+      var t = ac.currentTime + .02, notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+      var lens = [.08, .08, .08, .14, .07, .22];
+      notes.forEach(function (f, i) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'square'; o.frequency.value = f;
+        g.gain.setValueAtTime(.0001, t);
+        g.gain.exponentialRampToValueAtTime(.05, t + .01);
+        g.gain.exponentialRampToValueAtTime(.0001, t + lens[i]);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t); o.stop(t + lens[i] + .02);
+        t += lens[i] * .9;
+      });
+    } catch (e) {}
   }
   logo.addEventListener('mouseenter', run);
   logo.addEventListener('click', run);
