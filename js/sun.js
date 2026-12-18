@@ -26,7 +26,8 @@
     var cta = document.querySelector('#menu li.connect > a');
     var mobile = window.innerWidth <= 800, back = false;
     // Phones: what the sun can land on (the menu is pinned to the top, out of reach).
-    var PLATS = '#siteHeader .sub, .m-hero, .m-home a, main .col, main .sectionBG, main .feature';
+    var PLATS = '#siteHeader .sub, .m-hero, .m-home a, main .col, main .sectionBG, main .feature, main .connect-wrap';
+    var wallHit = false, labelHit = false;   // phones: right-wall bounce, then the page label bounce
     var g = 2600, vx = 0, vy = -260, phase = mobile ? 'mslope' : 'drop', mt = 0, py0 = y, bounces = 0, gutter = false, scale = 1, last = performance.now();
     function squash(right) {
       if (ball.animate) ball.animate([{ borderRadius: '50%' }, { borderRadius: right ? '42% 58% 58% 42% / 50%' : '58% 42% 42% 58% / 50%' }, { borderRadius: '50%' }], { duration: 140 });
@@ -49,7 +50,7 @@
       }
       if (phase === 'mfree') {
         // Phones: free physics. Land on the label, roll right, bounce off the
-        // screen edge, drop onto a card below, roll left and off the screen.
+        // screen edge, drop onto the first card, roll left into its label, bounce back and roll off the right side.
         vy += g * dt; x += vx * dt; y += vy * dt;
         var plats = [].slice.call(document.querySelectorAll(PLATS)).map(function (el) { return el.getBoundingClientRect(); })
           .filter(function (pl) { return pl.width > 0 && pl.height > 0; });
@@ -60,9 +61,17 @@
             if (Math.abs(vx) < 230) vx = vx < 0 ? -230 : 230;   // keep it rolling
           }
         });
-        if (x + r > window.innerWidth && vx > 0) { x = window.innerWidth - r; vx = -vx * 0.85; squash(true); }
+        // Bounce off the right screen edge once; after the label bounce, let it sail off.
+        if (!labelHit && x + r > window.innerWidth && vx > 0) { x = window.innerWidth - r; vx = -vx * 0.85; wallHit = true; squash(true); }
+        // Rolling back left across the first card, bounce off the block label (or the left edge on Start Here).
+        if (wallHit && !labelHit && vx < 0) {
+          var lab = document.querySelector('#pageHeader'), lb = lab && lab.getBoundingClientRect();
+          if (lb && lb.width && x - r <= lb.right && x > lb.left && y + r > lb.top + 2 && y - r < lb.bottom) {
+            x = lb.right + r; vx = Math.max(-vx * 0.85, 260); labelHit = true; squash(false);
+          } else if (!lb && x - r <= 12) { x = 12 + r; vx = Math.max(-vx * 0.85, 260); labelHit = true; squash(false); }
+        }
         py0 = y;
-        if (x + r < 0 || y - r > window.innerHeight) return home();
+        if (x + r < 0 || x - r > window.innerWidth || y - r > window.innerHeight) return home();
         place(); requestAnimationFrame(step); return;
       }
       if (phase === 'drop') {
