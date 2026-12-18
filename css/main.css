@@ -747,7 +747,7 @@ header img#logo { width:5.8em; }
 /* Header: subtitle beside name on wide screens, hidden on phones */
 @media only screen and (min-width:801px) {
   #siteHeader { display:flex; align-items:center; }
-  #siteHeader .gold { margin-left:.22em; }
+
   #siteHeader .sub { margin:0 0 0 .9em; padding:.15em 0 .15em .9em; border-left:4px solid #ffa800; }
   #siteHeader .sub::before { display:none; }
 }
@@ -782,3 +782,16 @@ header img#logo { width:5.8em; }
   #siteHeader .sub { flex:1; }
 }
 @media only screen and (min-width:801px) { header { margin-right:1.6%; } }
+/* Phones/small tablets: subtitle on its own row under logo + name */
+@media only screen and (max-width:800px) {
+  header { flex-wrap:wrap; }
+  header .header-text, #siteHeader { display:contents; }
+  #siteHeader .name { line-height:1; font-family:'Oswald',sans-serif; font-weight:500; white-space:nowrap; }
+  #siteHeader .sub { display:block !important; flex:0 0 100%; box-sizing:border-box; margin:.2em 0 0; font-size:.36em; }
+}
+@media only screen and (max-width:650px) { #siteHeader .sub { display:block !important; font-size:.4em; } }
+@media only screen and (max-width:800px) {
+  header { margin-right:1.6%; }
+  header img#logo { margin-left:16px; }
+  #siteHeader .sub { margin-left:16px; flex-basis:calc(100% - 16px); }
+}
