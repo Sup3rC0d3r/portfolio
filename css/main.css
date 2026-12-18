@@ -1100,9 +1100,9 @@ header img#logo { width:5.8em; }
 }
 /* Phones: tile cards get a slight shadow, no border; on press they pop and fade in a green border (his call) */
 @media only screen and (max-width:800px) {
-  .m-tile, .wc-grid .wc-tile, .see-more .sm-tile { box-shadow:0 3px 10px rgba(31,58,82,.22) !important; transition:transform .18s ease, box-shadow .18s ease; -webkit-tap-highlight-color:transparent; }
+  .m-tile, .wc-grid .wc-tile, .see-more .sm-tile { box-shadow:0 5px 16px rgba(31,58,82,.34) !important; transition:transform .18s ease, box-shadow .18s ease; -webkit-tap-highlight-color:transparent; }
   .m-tile::after, .wc-grid .wc-tile::after, .see-more .sm-tile::after { content:""; position:absolute; inset:0; border:3px solid #65b7a7; opacity:0; transition:opacity .2s ease; pointer-events:none; z-index:3; }
-  .m-tile:active, .wc-grid .wc-tile:active, .see-more .sm-tile:active, .m-tile.pressed, .wc-grid .wc-tile.pressed, .see-more .sm-tile.pressed { transform:scale(1.04); box-shadow:0 8px 20px rgba(31,58,82,.32) !important; z-index:2; }
+  .m-tile:active, .wc-grid .wc-tile:active, .see-more .sm-tile:active, .m-tile.pressed, .wc-grid .wc-tile.pressed, .see-more .sm-tile.pressed { transform:scale(1.04); box-shadow:0 10px 24px rgba(31,58,82,.42) !important; z-index:2; }
   .m-tile:active::after, .wc-grid .wc-tile:active::after, .see-more .sm-tile:active::after, .m-tile.pressed::after, .wc-grid .wc-tile.pressed::after, .see-more .sm-tile.pressed::after { opacity:1; }
   .card-pop .wc-tile { pointer-events:auto !important; cursor:pointer; }
   .card-pop .wc-tile * { pointer-events:none !important; }
@@ -1111,4 +1111,9 @@ header img#logo { width:5.8em; }
 @media only screen and (max-width:800px) {
   #menu li.connect > a, #menu li.connect.current > a { background:#1a8cff !important; color:#fff !important; box-shadow:none !important; }
   #menu li.connect > a:active { background:#0a6fd6 !important; }
+}
+/* Phones: small "open" icon overlay, top right of each picture tile (his call) */
+@media only screen and (max-width:800px) {
+  .m-tile:not(.num):not(.li)::before, .wc-grid .wc-tile:not(:has(iframe))::before, .see-more .sm-tile::before { content:""; position:absolute; top:8px; right:8px; width:30px; height:30px; border-radius:50%; background:rgba(16,32,48,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6'/%3E%3Cpath d='M20 4l-8 8'/%3E%3Cpath d='M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E") center / 16px no-repeat; box-shadow:0 2px 6px rgba(0,0,0,.3); pointer-events:none; z-index:4; }
+  .card-pop .wc-tile::before { display:none !important; }
 }
