@@ -5,3 +5,4 @@ $.getScript('js/contact.js');
 $.getScript('js/analytics.js');
 
 $.getScript('js/sun.js');
+$.getScript('js/acc.js');

@@ -827,3 +827,16 @@ header img#logo { width:5.8em; }
   nav.open ul#menu { max-height:calc(100vh - 52px); overflow-y:auto; }
 }
 @media only screen and (max-width:800px) { html { scroll-padding-top:64px; } }
+/* Who I Am / What I Do: section dropdowns on phones (js/acc.js) */
+.acc-btn { all:inherit; display:inline; margin:0; padding:0; }
+.about-copy .acc:not(:first-child) h2 { margin-top:1.8em; }
+@media only screen and (max-width:800px) {
+  .acc-wrap .acc { border-top:2px solid #d6dee6; }
+  .acc-wrap .acc:last-child { border-bottom:2px solid #d6dee6; }
+  .acc-wrap .acc h2 { margin:0 !important; }
+  .acc-btn { display:flex; width:100%; box-sizing:border-box; justify-content:space-between; align-items:center; gap:.8em; padding:.75em .1em; cursor:pointer; }
+  .acc-btn::after { content:''; flex:none; width:.5em; height:.5em; margin:0 .35em -.1em 0; border-right:3px solid #ffa800; border-bottom:3px solid #ffa800; transform:translateY(-.2em) rotate(45deg); transition:transform .2s; }
+  .acc.open .acc-btn::after { transform:translateY(.1em) rotate(-135deg); }
+  .acc-body { display:none; padding:.2em 0 1em; }
+  .acc.open .acc-body { display:block; }
+}
