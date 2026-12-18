@@ -25,6 +25,8 @@
 
     var cta = document.querySelector('#menu li.connect > a');
     var mobile = window.innerWidth <= 800, back = false;
+    // Phones: what the sun can land on (the menu is pinned to the top, out of reach).
+    var PLATS = '#siteHeader .sub, .m-hero, .m-home a, main .col, main .sectionBG, main .feature';
     var g = 2600, vx = 0, vy = -260, phase = mobile ? 'mslope' : 'drop', mt = 0, py0 = y, bounces = 0, gutter = false, scale = 1, last = performance.now();
     function squash(right) {
       if (ball.animate) ball.animate([{ borderRadius: '50%' }, { borderRadius: right ? '42% 58% 58% 42% / 50%' : '58% 42% 42% 58% / 50%' }, { borderRadius: '50%' }], { duration: 140 });
@@ -47,9 +49,10 @@
       }
       if (phase === 'mfree') {
         // Phones: free physics. Land on the label, roll right, bounce off the
-        // screen edge, drop to the menu, roll left across it and off the screen.
+        // screen edge, drop onto a card below, roll left and off the screen.
         vy += g * dt; x += vx * dt; y += vy * dt;
-        var plats = [document.querySelector('#siteHeader .sub'), nav].map(function (el) { return el.getBoundingClientRect(); });
+        var plats = [].slice.call(document.querySelectorAll(PLATS)).map(function (el) { return el.getBoundingClientRect(); })
+          .filter(function (pl) { return pl.width > 0 && pl.height > 0; });
         plats.forEach(function (pl) {
           if (vy > 0 && x >= pl.left && x <= pl.right && y + r >= pl.top && py0 + r <= pl.top + 2) {
             y = pl.top - r;

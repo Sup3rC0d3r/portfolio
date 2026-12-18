@@ -820,3 +820,9 @@ header img#logo { width:5.8em; }
 /* Sun easter egg: Connect With Me lifts and turns gold while the sun rolls over it */
 #menu li.connect > a { transition:background-color .15s, color .15s, transform .15s, box-shadow .15s; }
 #menu li.connect > a.sun-over { background:#ffa800 !important; color:#fff !important; box-shadow:none !important; }
+/* Phones: the menu bar floats fixed at the very top of the screen */
+@media only screen and (max-width:800px) {
+  nav.section.group { position:fixed !important; top:0; left:0; right:0; width:100% !important; margin:0 !important; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,.18); }
+  body { padding-top:52px; }
+  nav.open ul#menu { max-height:calc(100vh - 52px); overflow-y:auto; }
+}
