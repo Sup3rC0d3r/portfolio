@@ -931,7 +931,7 @@ header img#logo { width:5.8em; }
 }
 @media only screen and (max-width:800px) {
   .sm-ext { font:inherit; }
-  body:not(:has(.work-group)) .see-more .sm-tile[href="demos.html#learning"] { grid-column:1 / -1; aspect-ratio:2 / 1; }
+  .see-more .sm-tile[href="demos.html#learning"] { grid-column:1 / -1; aspect-ratio:2 / 1; }
 }
 .see-more-btn .sm-txt, .see-more-btn .sm-ext { font-family:'Oswald',sans-serif; }
 /* By the Numbers: its own menu item and page on phones; stat rows elsewhere hide on phones */
@@ -1092,3 +1092,10 @@ header img#logo { width:5.8em; }
 /* Footer "Learn more" link + the card it points to */
 .footer a.foot-more { color:#ffa800; font-weight:700; white-space:nowrap; }
 .card-flash { outline:4px solid #ffa800; outline-offset:4px; transition:outline-color .4s; }
+
+/* Phones: thin blue border on tile cards; See more tiles get gaps between them but none at the dropdown edge (his call) */
+@media only screen and (max-width:800px) {
+  .m-tile, .wc-grid .wc-tile, .see-more .sm-tile { outline:2px solid #396890; outline-offset:-2px; }
+  .see-more .sm-grid { gap:12px !important; }
+  .see-more-panel, body.acc-page .acc-wrap .see-more-panel, body.acc-page .acc-wrap .see-more.acc-more .see-more-panel, .see-more.acc-more .see-more-panel { padding:0 !important; }
+}
