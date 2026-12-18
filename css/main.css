@@ -1049,3 +1049,9 @@ header img#logo { width:5.8em; }
   .card-pop .wc-tile img { width:100% !important; height:100% !important; object-fit:cover; }
   .card-pop .wc-tile h2.wc-title { font-size:1.3em !important; }
 }
+
+/* Phones: small side margin for tile cards (his call) */
+@media only screen and (max-width:800px) {
+  .wc-grid, .m-home .m-tiles { margin-left:12px !important; margin-right:12px !important; gap:12px !important; }
+  .wc-grid .col.wc-card { display:block !important; }
+}
