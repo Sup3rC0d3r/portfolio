@@ -393,3 +393,24 @@ a.btn:active { transform:none; }
 }
 @media (prefers-reduced-motion:reduce){ *, *::before, *::after { transition:none !important; } }
 @media (max-width:480px){ .social { gap:8px; flex-wrap:nowrap; } .social a { padding:7px 12px 7px 9px; font-size:14px; gap:6px; } .social a svg { width:18px; height:18px; } .follow { font-size:22px; } }
+
+/* v4: one font system site-wide
+   Enriqueta = all headings (bold italic) and all reading text; Open Sans = menu, buttons, form labels, small labels */
+body, .copy, .hero p, .press .pr-d, .yesand .q, .ic-d, .s-quote, .join-lead, .form-note { font-family:Enriqueta, Georgia, serif; }
+h1, h2, h3, .band, .hero h1, .copy h3, .press .pr-t, .ic-t, .s-name, .join-lead, .follow, .yesand .a { font-family:Enriqueta, Georgia, serif; font-weight:700; font-style:italic; }
+.copy h3, .ic-t, .press .pr-t { color:var(--red); }
+.s-name { font-size:27px; }
+.yesand .q { font-size:16px; font-weight:400; color:#4a3d30; }
+.nav, .btn, .ribbon, .join-form label, .join-form .chk, .pr-src, .ic-go, .paid, .social a, .yt-title, .hashtag, .s-role, .menu-btn { font-family:'Open Sans', Arial, sans-serif; }
+.copy p.sig { font-weight:700; font-style:italic; }
+.copy .lead-in { font-family:Enriqueta, Georgia, serif; }
+
+/* callouts: one style for every highlighted quote */
+.copy .callout, .copy .pull { position:relative; margin:2em 0; padding:26px 28px 22px 34px; background:#fbf4e6; border-left:6px solid var(--red); border-radius:0 var(--radius) var(--radius) 0; box-shadow:var(--shadow-s); }
+.copy .callout::before, .copy .pull::before { content:"\201C"; position:absolute; right:18px; top:2px; font:700 96px/1 Enriqueta, Georgia, serif; color:var(--gold); opacity:.55; pointer-events:none; }
+.copy .callout p { margin:0; font:italic 700 clamp(21px, 2.2vw, 25px)/1.4 Enriqueta, Georgia, serif; color:var(--red-d); padding-right:30px; }
+.copy .pull { font:italic 700 clamp(20px, 2vw, 23px)/1.45 Enriqueta, Georgia, serif; color:var(--red-d); }
+.copy .callout .cite { display:block; margin-top:12px; font:700 13px 'Open Sans', Arial, sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-d); }
+.copy .callout .cite::before { content:""; display:inline-block; width:22px; height:2px; background:var(--gold); vertical-align:middle; margin-right:10px; }
+@media (min-width:1000px){ .sec > .copy > .callout { margin-right:-60px; } }
+@media (max-width:860px){ .copy .callout, .copy .pull { padding:20px 18px 18px 22px; } .copy .callout::before, .copy .pull::before { font-size:72px; right:10px; } }
