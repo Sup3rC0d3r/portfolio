@@ -817,3 +817,6 @@ header img#logo { width:5.8em; }
 .demo .para { display:block; margin-top:1em; }
 .site-story b { color:#1f3a52; font-weight:800; } .site-story .para { margin-top:.75em; }
 .site-story b.fun-label { display:inline-block; background:#396890; color:#fff; font-family:'Oswald',sans-serif; font-weight:500; font-size:1.15em; padding:.05em .5em .12em; margin:.2em 0 .3em .3em; transform:rotate(-2deg); box-shadow:5px 5px 0 #ffa800; }
+/* Sun easter egg: Connect With Me lifts and turns gold while the sun rolls over it */
+#menu li.connect > a { transition:background-color .15s, color .15s, transform .15s, box-shadow .15s; }
+#menu li.connect > a.sun-over { background:#ffa800 !important; color:#fff !important; box-shadow:0 4px 0 #c98400 !important; transform:translateY(-3px); }

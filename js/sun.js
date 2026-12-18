@@ -23,6 +23,7 @@
     document.body.appendChild(ball);
     logo.setAttribute('src', NOSUN);
 
+    var cta = document.querySelector('#menu li.connect > a');
     var g = 2600, vx = 0, vy = -260, phase = 'drop', bounces = 0, gutter = false, scale = 1, last = performance.now();
     function squash(right) {
       if (ball.animate) ball.animate([{ borderRadius: '50%' }, { borderRadius: right ? '42% 58% 58% 42% / 50%' : '58% 42% 42% 58% / 50%' }, { borderRadius: '50%' }], { duration: 140 });
@@ -42,7 +43,8 @@
         }
       } else if (phase === 'roll') {
         vx = Math.min(vx + 420 * dt, 650); x += vx * dt; y = floor;
-        if (x > nr.right) { phase = 'fall'; gutter = window.innerWidth - nr.right > 2 * r + 12; }
+        if (cta) { var cr = cta.getBoundingClientRect(); cta.classList.toggle('sun-over', x + r > cr.left && x - r < cr.right); }
+        if (x > nr.right) { if (cta) cta.classList.remove('sun-over'); phase = 'fall'; gutter = window.innerWidth - nr.right > 2 * r + 12; }
       } else if (phase === 'fall') {
         // Off the menu: ping-pong between the screen edge and the page container,
         // losing momentum each hit, while gravity pulls it down toward the chasm.
