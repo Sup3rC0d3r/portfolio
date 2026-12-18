@@ -108,29 +108,44 @@
     setTimeout(function () { wrap.remove(); }, 1000);
   }
 
-  // Tiny 8-bit "you made it" jingle. Browsers only allow sound after the visitor
-  // has clicked or tapped somewhere on the page, so a hover alone may play silently.
+  // Little 8-bit "you made it" sounds; one is picked at random each page load.
+  // Browsers only allow sound after the visitor has clicked or tapped somewhere
+  // on the page, so a hover alone may play silently.
   var ac;
-  function ditty() {
+  function actx() {
     var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    try {
-      ac = ac || new AC();
-      if (ac.state === 'suspended') ac.resume();
-      var t = ac.currentTime + .02, notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
-      var lens = [.08, .08, .08, .14, .07, .22];
-      notes.forEach(function (f, i) {
-        var o = ac.createOscillator(), g = ac.createGain();
-        o.type = 'square'; o.frequency.value = f;
-        g.gain.setValueAtTime(.0001, t);
-        g.gain.exponentialRampToValueAtTime(.05, t + .01);
-        g.gain.exponentialRampToValueAtTime(.0001, t + lens[i]);
-        o.connect(g); g.connect(ac.destination);
-        o.start(t); o.stop(t + lens[i] + .02);
-        t += lens[i] * .9;
-      });
-    } catch (e) {}
+    if (!AC) return null;
+    ac = ac || new AC();
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
   }
+  function tone(t, f, len, type, vol, f2) {
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'square'; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + len);
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || .05, t + .01);
+    g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + len + .03);
+    return o;
+  }
+  var SOUNDS = [
+    function coin(t) { var n = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5], l = [.08, .08, .08, .14, .07, .22];
+      n.forEach(function (f, i) { tone(t, f, l[i]); t += l[i] * .9; }); },
+    function powerUp(t) { var o = tone(t, 220, .55, 'square', .045, 1760), lfo = ac.createOscillator(), lg = ac.createGain();
+      lfo.frequency.value = 28; lg.gain.value = 40; lfo.connect(lg); lg.connect(o.frequency); lfo.start(t); lfo.stop(t + .6);
+      tone(t + .5, 1760, .18, 'triangle', .06); },
+    function fanfare(t) { var n = [392, 523.25, 659.25, 783.99, 659.25, 783.99], l = [.1, .1, .1, .18, .09, .4];
+      n.forEach(function (f, i) { tone(t, f, l[i], 'square', .045); tone(t, f / 2, l[i], 'triangle', .05); t += l[i]; }); },
+    function sparkle(t) { [1046.5, 1318.5, 1568, 2093, 2637].forEach(function (f, i) { var s = t + i * .07;
+      tone(s, f, .6, 'sine', .07); tone(s + .18, f, .5, 'sine', .025); }); },
+    function boop(t) { tone(t, 140, .28, 'sine', .12, 520); tone(t + .3, 880, .09, 'square', .045); tone(t + .4, 1318.5, .2, 'square', .045); }
+  ];
+  var pick = SOUNDS[Math.floor(Math.random() * SOUNDS.length)];
+  function ditty() {
+    try { if (actx()) pick(ac.currentTime + .02); } catch (e) {}
+  }
+
   logo.addEventListener('mouseenter', run);
   logo.addEventListener('click', run);
 })();
