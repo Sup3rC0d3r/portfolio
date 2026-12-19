@@ -49,7 +49,7 @@
     $('.side-panel > h2.side-name').each(function () {
       var $h = $(this);
       if ($h.next().is('.side-role, .m-role')) return;
-      if (/at a glance/i.test($h.text())) { $h.add($h.next('ul')).addClass('m-hide'); return; }
+      if (/at a glance|lowdown/i.test($h.text())) { $h.add($h.next('ul')).addClass('m-hide'); return; }   // phones skip At a glance and The Lowdown (his call)
       make($h, $h.nextUntil('h2, .side-linkedin'), 'acc-side');
     });
     $('.side-panel').addClass('acc-wrap');
