@@ -8,11 +8,10 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag('js', new Date());
-  // Content group = which version of the site they saw (see js/audience.js)
-  var opts = { content_group: media ? 'Communications version' : 'Learning version' };
-  // Arrived through mccroreymedia.com: shows as its own traffic source
-  if (tag === 'media') { opts.campaign_source = 'mccroreymedia.com'; opts.campaign_medium = 'referral'; }
-  gtag('config', ID, opts);
+  gtag('config', ID);
+  // Visitors who get the communications-first version (see js/audience.js) also send this event on
+  // every page, so they can be told apart in Analytics. (Extra settings on 'config' are ignored by Google.)
+  if (media) gtag('event', 'communications_version_view', { arrived_from: 'mccroreymedia.com' });
 
   function load() {
     var s = document.createElement('script');
