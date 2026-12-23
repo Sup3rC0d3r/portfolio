@@ -4,8 +4,13 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <link rel="stylesheet" href="css/load.css?v=20261220p" type="text/css">
+    <link rel="preload" href="fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/oswald-500.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/normalize.css" type="text/css">
+    <link rel="stylesheet" href="css/responsiveGrid.css" type="text/css">
+    <link rel="stylesheet" href="css/main.css?v=20261223b" type="text/css">
 	  <title>McCrorey Media | Learning Experience Designer, Multimedia Storyteller, and Communications Strategist</title>
+    <meta name="description" content="Matthew McCrorey designs digital learning and multimedia experiences: eLearning courses, video, branding, visual design, websites, and communications strategy.">
     <link rel="icon" type="image/svg+xml" href="images/logo-badge.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -31,20 +36,20 @@
     <main id="main">
     <!-- Phone-only Start Here: short intro and tap tiles -->
     <section class="m-home" aria-label="Start here">
-      <div class="m-hero"><img src="images/profile-2025.jpg" alt="Matthew McCrorey" loading="lazy" decoding="async">
+      <div class="m-hero"><img src="images/web/profile-2025-560.webp" srcset="images/web/profile-2025-560.webp 560w, images/web/profile-2025-900.webp 900w" sizes="92px" width="900" height="675" alt="Matthew McCrorey" loading="lazy" decoding="async">
         <div><h2>Hi, I'm <span class="hl">Matthew.</span></h2><p>I design learning and tell stories through courses, video, branding, websites, and campaigns.</p></div></div>
       <h2 class="m-label">Get to know <span class="hl">me</span></h2>
       <div class="m-tiles">
-        <a class="m-tile" href="about.html"><img src="images/profile-2025.jpg" alt="" loading="lazy"><span>Who I <b>Am</b></span></a>
-        <a class="m-tile" href="resume.html"><img src="images/idea-media.png" alt="" loading="lazy"><span>What I <b>Do</b></span></a>
+        <a class="m-tile" href="about.html"><picture><source media="(min-width: 651px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="images/web/profile-2025-560.webp" srcset="images/web/profile-2025-560.webp 560w, images/web/profile-2025-900.webp 900w" sizes="67vw" width="900" height="675" alt=""></picture><span>Who I <b>Am</b></span></a>
+        <a class="m-tile" href="resume.html"><picture><source media="(min-width: 651px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="images/web/idea-media-560.webp" srcset="images/web/idea-media-560.webp 560w, images/web/idea-media-800.webp 800w" sizes="67vw" width="800" height="600" alt=""></picture><span>What I <b>Do</b></span></a>
       </div>
       <h2 class="m-label">Explore my <span class="hl">work</span></h2>
       <div class="m-tiles">
-        <a class="m-tile wide" href="demos.html#learning"><img src="images/HUD.png" alt="" loading="lazy"><span>Learning <b>Experiences</b></span></a>
-        <a class="m-tile" href="demos.html#communications"><img src="images/comms/card-kristel-brand.jpg" alt="" loading="lazy"><span>Branding &amp; Visual <b>Design</b></span></a>
-        <a class="m-tile" href="demos.html#videos"><img src="images/comms/northside-poster.jpg" alt="" loading="lazy"><span>Video <b>Production</b></span></a>
-        <a class="m-tile" href="demos.html#web"><img src="images/comms/card-website.jpg" alt="" loading="lazy"><span>Web <b>Design</b></span></a>
-        <a class="m-tile" href="demos.html#writing"><img src="images/comms/card-press.jpg" alt="" loading="lazy"><span>Writing &amp; <b>Copy</b></span></a>
+        <a class="m-tile wide" href="demos.html#learning"><picture><source media="(min-width: 651px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img fetchpriority="high" src="images/web/HUD-560.webp" srcset="images/web/HUD-560.webp 560w, images/web/HUD-800.webp 800w" sizes="100vw" width="800" height="600" alt=""></picture><span>Learning <b>Experiences</b></span></a>
+        <a class="m-tile" href="demos.html#communications"><img src="images/web/card-kristel-brand-560.webp" srcset="images/web/card-kristel-brand-560.webp 560w, images/web/card-kristel-brand-900.webp 900w, images/web/card-kristel-brand-1200.webp 1200w" sizes="67vw" width="1200" height="900" alt="" loading="lazy"><span>Branding &amp; Visual <b>Design</b></span></a>
+        <a class="m-tile" href="demos.html#videos"><img src="images/web/northside-poster-560.webp" srcset="images/web/northside-poster-560.webp 560w, images/web/northside-poster-900.webp 900w, images/web/northside-poster-1280.webp 1280w" sizes="82vw" width="1280" height="720" alt="" loading="lazy"><span>Video <b>Production</b></span></a>
+        <a class="m-tile" href="demos.html#web"><img src="images/web/card-website-560.webp" srcset="images/web/card-website-560.webp 560w, images/web/card-website-900.webp 900w, images/web/card-website-1200.webp 1200w" sizes="67vw" width="1200" height="900" alt="" loading="lazy"><span>Web <b>Design</b></span></a>
+        <a class="m-tile" href="demos.html#writing"><img src="images/web/card-press-560.webp" srcset="images/web/card-press-560.webp 560w, images/web/card-press-900.webp 900w, images/web/card-press-1200.webp 1200w" sizes="67vw" width="1200" height="900" alt="" loading="lazy"><span>Writing &amp; <b>Copy</b></span></a>
       </div>
       <div class="m-tiles m-end">
         <a class="m-tile num" href="numbers.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span class="nt">By the <b>Numbers</b></span></a>
@@ -58,11 +63,11 @@
             <div class="col span_1_of_2">
                 <h1>Who I <span class="hl">Am.</span></h1>
             <div class="imageWrap">
-                <a href="about.html"><img class="mainPhoto" src="images/profile-2025.jpg" alt="Black-and-white portrait of Matthew McCrorey smiling, in glasses and a dark shirt" loading="lazy" decoding="async"></a>
+                <a href="about.html"><img class="mainPhoto" src="images/web/profile-2025-900.webp" srcset="images/web/profile-2025-560.webp 560w, images/web/profile-2025-900.webp 900w" sizes="(min-width: 1220px) 595px, 50vw" width="900" height="675" alt="Black-and-white portrait of Matthew McCrorey smiling, in glasses and a dark shirt" loading="lazy" decoding="async"></a>
             </div>
                 <p>I'm Matthew. I design digital learning and multimedia experiences that engage and transform. I build eLearning courses, video, visual design, and social media content, and I help organizations develop a strategy that brings it all together.</p>
                 
-                <a class="button" href="about.html"> Learn more </a>
+                <a class="button" href="about.html" aria-label="Learn more about me"> Learn more </a>
                 <p></p>
 
             </div>
@@ -70,10 +75,10 @@
             <!-- Main Content -->
             <div class="col span_1_of_2">
                 <h1>What I <span class="hl">Do.</span></h1>
-                <a href="resume.html"><img src="images/idea-media.png" alt="Illustration of a light bulb with a brain inside, powered by cords from video, audio, design, web, and writing icons" class="mainPhoto" loading="lazy" decoding="async"></a>
+                <a href="resume.html"><img src="images/web/idea-media-800.webp" srcset="images/web/idea-media-560.webp 560w, images/web/idea-media-800.webp 800w" sizes="(min-width: 1220px) 595px, 50vw" width="800" height="600" alt="Illustration of a light bulb with a brain inside, powered by cords from video, audio, design, web, and writing icons" class="mainPhoto" loading="lazy" decoding="async"></a>
                 <p>Every project starts with people: what they need to know, feel, and do. From there, I shape the message, choose the right mix of media and channels, and measure what works. The result is learning that sticks and campaigns that move people to act.</p>
                 
-                <a class="button" href="resume.html"> Learn more </a>
+                <a class="button" href="resume.html" aria-label="Learn more about what I do"> Learn more </a>
                 <p> </p>
             </div>
         </div>
@@ -86,7 +91,7 @@
         <div class="section group two-up">
             <div class="col span_1_of_2">
                 <h1>Learning <span class="hl">Experiences.</span></h1>
-                <a href="demos.html#learning"><img src="images/HUD.png" alt="Interactive ATV heads-up display from an Articulate Storyline lesson" class="mainPhoto" loading="lazy" decoding="async"></a>
+                <a href="demos.html#learning"><img src="images/web/HUD-800.webp" srcset="images/web/HUD-560.webp 560w, images/web/HUD-800.webp 800w" sizes="(min-width: 1220px) 595px, 50vw" width="800" height="600" alt="Interactive ATV heads-up display from an Articulate Storyline lesson" class="mainPhoto" loading="lazy" decoding="async"></a>
                 <p>Explore the digital learning experiences I've built throughout my career. Learning products include eLearning courses, training videos, interactive and story-driven media, software simulations, presentations, and guidebooks.</p>
                 
                 <a class="button" href="demos.html#learning"> See my learning work </a>
@@ -96,7 +101,7 @@
 
             <div class="col span_1_of_2">
                 <h1>Branding &amp; Visual <span class="hl">Design.</span></h1>
-                <a href="demos.html#communications"><img src="images/comms/card-kristel-brand.jpg" alt="Kristel Porter campaign branding: website, lawn sign, and sticker" class="mainPhoto" loading="lazy" decoding="async"></a>
+                <a href="demos.html#communications"><img src="images/web/card-kristel-brand-900.webp" srcset="images/web/card-kristel-brand-560.webp 560w, images/web/card-kristel-brand-900.webp 900w, images/web/card-kristel-brand-1200.webp 1200w" sizes="(min-width: 1220px) 595px, 50vw" width="1200" height="900" alt="Kristel Porter campaign branding: website, lawn sign, and sticker" class="mainPhoto" loading="lazy" decoding="async"></a>
                 <p>Discover the brands and visual designs I've created for organizations, campaigns, and causes. My design work includes websites, logos, rebrands, campaign materials, merch, social media graphics, posters, newsletters, and more.</p>
                 <a class="button" href="demos.html#communications"> See my design work </a>
             </div>
@@ -104,14 +109,14 @@
         <div class="section group two-up">
             <div class="col span_1_of_2">
                 <h1>Video <span class="hl">Production.</span></h1>
-                <a href="demos.html#videos"><img src="images/comms/northside-poster.jpg" alt="Still from the Unapologetically Northside campaign video" class="mainPhoto" loading="lazy" decoding="async"></a>
+                <a href="demos.html#videos"><img src="images/web/northside-poster-900.webp" srcset="images/web/northside-poster-560.webp 560w, images/web/northside-poster-900.webp 900w, images/web/northside-poster-1280.webp 1280w" sizes="(min-width: 1220px) 595px, 50vw" width="1280" height="720" alt="Still from the Unapologetically Northside campaign video" class="mainPhoto" loading="lazy" decoding="async"></a>
                 <p>Campaign videos, mini-docs, and instructional series. I write, produce, and direct stories worth watching and sharing.</p>
                 <a class="button" href="demos.html#videos"> See my video work </a>
             </div>
 
             <div class="col span_1_of_2">
                 <h1>Web <span class="hl">Design.</span></h1>
-                <a href="demos.html#web"><img src="images/comms/card-website.jpg" alt="This portfolio site shown in a desktop browser and on a phone" class="mainPhoto" loading="lazy" decoding="async"></a>
+                <a href="demos.html#web"><img src="images/web/card-website-900.webp" srcset="images/web/card-website-560.webp 560w, images/web/card-website-900.webp 900w, images/web/card-website-1200.webp 1200w" sizes="(min-width: 1220px) 595px, 50vw" width="1200" height="900" alt="This portfolio site shown in a desktop browser and on a phone" class="mainPhoto" loading="lazy" decoding="async"></a>
                 <p>Websites that engage on every screen, from a mobile-friendly campaign site to this portfolio, built by hand and enhanced with AI.</p>
                 <a class="button" href="demos.html#web"> See my web work </a>
             </div>
@@ -133,7 +138,7 @@
           <a class="linkedin-btn" href="https://www.linkedin.com/in/mattmccrorey" target="_blank" rel="noopener" aria-label="Connect with Matthew McCrorey on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Connect on LinkedIn</a>
         </div>
         <div class="footer-bottom">
-          <p>I built this portfolio from scratch with HTML5, CSS, JavaScript, the <a href="http://www.responsivegridsystem.com">Responsive Grid System</a>, <a href="https://github.com/tsvensen/equalize.js/">Equalize.js</a>, blood, sweat, and a love of learning. <a class="foot-more" href="demos.html?card=site#web">Learn more</a></p>
+          <p>I built this portfolio from scratch with HTML5, CSS, JavaScript, the <a href="http://www.responsivegridsystem.com">Responsive Grid System</a>, <a href="https://github.com/tsvensen/equalize.js/">Equalize.js</a>, blood, sweat, and a love of learning. <a class="foot-more" href="demos.html?card=site#web" aria-label="Learn more about how I built this site">Learn more</a></p>
           <p>&copy; 2026 Matthew McCrorey · <a href="https://us.cloudlogin.co/filemanager/#/www/wemakelearning.com">Admin</a></p>
         </div>
       </footer>
@@ -169,7 +174,7 @@
 
      <!--Load Javascript -->
       <script src="js/jquery-3.2.1.min.js" type="text/javascript"></script>
-      <script src="js/load.js?v=20261218k" type="text/javascript"></script>
+      <script src="js/load.js?v=20261223b" type="text/javascript"></script>
 
   </body>
 </html>
