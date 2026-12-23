@@ -1,5 +1,6 @@
 $("nav").load("nav.html", function () {
   var $nav = $(this), $menu = $nav.find('#menu');
+  if (window.siteAudience) siteAudience.reorder($menu.find('.wt'));   // visitors from mccroreymedia.com (audience.js)
   // small line icons for each menu item
   var ICONS = {
     'index.html': '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
@@ -84,6 +85,7 @@ $(function () {
   });
   html += '<a class="sm-tile sm-li" href="connect.html"><span>Connect <b>With Me</b></span></a></div></div></div>';
   var $sm = $(html).insertBefore($foot), $b = $sm.find('.see-more-btn'), $p = $sm.find('.see-more-panel');
+  if (window.siteAudience) siteAudience.reorder($sm.find('.sm-tile'));
   var $f = $('footer.footer').first();
   function fit() { if ($sm.hasClass('acc-more')) { $sm.css({ width: '', marginLeft: '', marginRight: '' }); return; } var pl = $sm.parent().offset().left; $sm.css({ width: $f.outerWidth() + 'px', marginLeft: ($f.offset().left - pl) + 'px', marginRight: 0 }); }
   fit(); $(window).on('resize load', fit);
