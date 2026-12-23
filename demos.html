@@ -11,7 +11,7 @@
     <link rel="preload" href="fonts/oswald-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/normalize.css" type="text/css">
     <link rel="stylesheet" href="css/responsiveGrid.css" type="text/css">
-    <link rel="stylesheet" href="css/main.css?v=20261223c" type="text/css">
+    <link rel="stylesheet" href="css/main.css?v=20261223f" type="text/css">
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <title>Learning Experiences &amp; Communication | McCrorey Media</title>
     <meta name="description" content="Work samples by Matthew McCrorey: eLearning courses, branding and visual design, video production, web design, and writing.">
@@ -665,20 +665,21 @@
       var img = box.querySelector('figure.single img'), cap = box.querySelector('figcaption'), closeBtn = box.querySelector('.lightbox-close');
       var backBtn = box.querySelector('.lightbox-back'), grid = box.querySelector('.merch-grid'), list = grid.querySelector('ul');
       var galleries = {
-        // 12 photos; each page load shows a random 6 (pickBcat below)
+        // 13 photos; each page load shows a random 6 (pickBcat below)
         bcat: [
           { thumb: 'images/web/bcat-studio-tv-560.webp', src: 'images/web/bcat-studio-tv-1400.webp', alt: 'Two people in a studio interview on a TV, beside a wall sign with the BCAT 16 logo and motto', title: 'In the studio' },
           { thumb: 'images/web/bcat-living-room-560.webp', src: 'images/web/bcat-living-room-1400.webp', alt: 'Viewer on a couch watching a TV that shows the BCAT 16 logo and motto on blue', title: 'On screen at home' },
           { thumb: 'images/web/bcat-park-shoot-560.webp', src: 'images/web/bcat-park-shoot-1400.webp', alt: 'Young camera operator filming in a park, wearing a white BCAT 16 cap', title: 'Cap' },
           { thumb: 'images/web/bcat-camera-case-560.webp', src: 'images/web/bcat-camera-case-1400.webp', alt: 'Crew member packing a camera case with BCAT 16 stickers on the case and a notebook', title: 'Stickers' },
           { thumb: 'images/web/bcat-market-tote-560.webp', src: 'images/web/bcat-market-tote-1400.webp', alt: 'Person with a camera at a farmers market, carrying a BCAT 16 tote bag', title: 'Tote bag' },
-          { thumb: 'images/web/bcat-street-fair-560.webp', src: 'images/web/bcat-street-fair-1400.webp', alt: 'Camera operator in a green hijab filming a street fair in a white BCAT 16 long-sleeve shirt', title: 'Long-sleeve shirt' },
+          { thumb: 'images/web/bcat-street-fair-560.webp', src: 'images/web/bcat-street-fair-1400.webp', alt: 'Camera operator in a green hijab filming a street fair in a white BCAT 16 long-sleeve shirt', title: 'Long-sleeve shirt', alike: 'fair' },
           { thumb: 'images/web/bcat-studio-camera-560.webp', src: 'images/web/bcat-studio-camera-1400.webp', alt: 'Studio camera operator in a navy BCAT 16 T-shirt', title: 'T-shirt' },
-          { thumb: 'images/web/bcat-neighborhood-shoot-560.webp', src: 'images/web/bcat-neighborhood-shoot-1400.webp', alt: 'Camera operator filming a street fair in a white BCAT 16 long-sleeve shirt', title: 'On location' },
+          { thumb: 'images/web/bcat-neighborhood-shoot-560.webp', src: 'images/web/bcat-neighborhood-shoot-1400.webp', alt: 'Camera operator filming a street fair in a white BCAT 16 long-sleeve shirt', title: 'On location', alike: 'fair' },
           { thumb: 'images/web/bcat-crew-lunch-560.webp', src: 'images/web/bcat-crew-lunch-1400.webp', alt: 'Two crew members laughing over lunch in BCAT 16 shirts', title: 'Crew shirts' },
           { thumb: 'images/web/bcat-mug-edit-desk-560.webp', src: 'images/web/bcat-mug-edit-desk-1400.webp', alt: 'White BCAT 16 mug on a video editing desk', title: 'Mug' },
           { thumb: 'images/web/bcat-edit-session-560.webp', src: 'images/web/bcat-edit-session-1400.webp', alt: 'Teen and mentor editing video together in BCAT 16 shirts', title: 'Editing session' },
-          { thumb: 'images/web/bcat-beanie-strap-560.webp', src: 'images/web/bcat-beanie-strap-1400.webp', alt: 'Camera operator outdoors with the BCAT 16 logo on a beanie and camera strap', title: 'Beanie and strap' }
+          { thumb: 'images/web/bcat-beanie-strap-560.webp', src: 'images/web/bcat-beanie-strap-1400.webp', alt: 'Camera operator outdoors with the BCAT 16 logo on a beanie and camera strap', title: 'Beanie and strap', alike: 'beanie' },
+          { thumb: 'images/web/bcat-camera-strap-560.webp', src: 'images/web/bcat-camera-strap-1400.webp', alt: 'Camera operator at an outdoor market with the BCAT 16 logo on a beanie and a camera strap', title: 'Camera strap', alike: 'beanie' }
         ]
      ,
         logos: [],
@@ -697,11 +698,11 @@
           { src: 'images/comms/ig-7.jpg', alt: 'Thank-you post for doorknockers, with a QR code to request a yard sign', title: 'Doorknocker thank-you' }
         ]
       };
-      // Pick 6 at random once per page load. The two street-fair shots look alike, so never both.
+      // Pick 6 at random once per page load. Photos that share an `alike` tag never show together.
       galleries.bcat = (function pickBcat(all) {
         for (var i = all.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = all[i]; all[i] = all[j]; all[j] = t; }
-        var fair = false;
-        return all.filter(function (it) { if (!/street-fair|neighborhood-shoot/.test(it.src)) return true; var keep = !fair; fair = true; return keep; }).slice(0, 6);
+        var used = {};
+        return all.filter(function (it) { if (!it.alike) return true; var ok = !used[it.alike]; used[it.alike] = true; return ok; }).slice(0, 6);
       })(galleries.bcat);
       var titles = { bcat: 'BCAT 16: Logo and Merch', instagram: 'Northsiders for Kristel: |Instagram posts', kristel: 'Kristel Porter: campaign branding', logos: 'Logo Design' };
       var subs = { logos: 'Before &amp; After<small>Hover over a logo pair to see its story</small>' };

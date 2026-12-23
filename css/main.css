@@ -959,7 +959,6 @@ header img#logo { width:5.8em; }
   .lm-body p.demo { margin:0 !important; }
   .work-group .col .button { position:static !important; }
 }
-}
 
 /* Phones: popup title + gallery start below the close button */
 @media only screen and (max-width:800px) {
