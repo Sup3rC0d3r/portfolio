@@ -1136,3 +1136,12 @@ header img#logo { width:5.8em; }
   dialog.script-box:not(.press-box) .paper { max-height:100dvh !important; height:100dvh; box-sizing:border-box; padding:68px 16px 28px !important; overscroll-behavior:contain; }
   dialog.script-box .x { position:fixed !important; top:12px !important; right:16px !important; }
 }
+
+/* Hold space for things JavaScript fills in, so pages do not jump while loading */
+@media only screen and (min-width:801px) { nav.section.group { min-height:47.4px; } }
+@media only screen and (min-width:1100px) { nav.section.group { min-height:49.4px; } }
+@media only screen and (max-width:800px) {
+  h1#pageHeader:not(.group-title) { display:none !important; }   /* the menu bar shows this label */
+  h1#pageHeader:not(.group-title) + .section > .col { border-top:0 !important; }
+  .acc-wait .about-copy, .acc-wait main .col.span_2_of_3, .acc-wait .side-facts { visibility:hidden; }
+}
