@@ -65,6 +65,7 @@
         $sm.find('.see-more-btn').prepend('<svg class="acc-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>');
       })(0);
     }
+    document.documentElement.classList.remove('acc-wait');   // set in the page head; hides the list until it is built
   }
   // Work page cards (phones): the card stays as is, but its description folds into
   // a "Learn more" dropdown at the bottom of the card (his call).
@@ -112,7 +113,7 @@
     function openPop(tile) {
       lastTile = tile;
       var $c = $(tile).closest('.wc-card'), $in = $pop.find('.cp-inner').empty();
-      var $t = $(tile).clone(); $t.find('[id]').removeAttr('id'); $t.find('a, button').attr('tabindex', '-1');
+      var $t = $(tile).clone(); $t.find('[id]').removeAttr('id'); $t.find('a, button').attr('tabindex', '-1'); $t.find('img[srcset]').attr('sizes', '100vw');
       $in.append($t);
       $c.find('p.demo').first().clone().removeAttr('id').addClass('cp-desc').appendTo($in);
       var $orig = $c.find('.button').first();
