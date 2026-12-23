@@ -11,7 +11,7 @@
     <link rel="preload" href="fonts/oswald-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/normalize.css" type="text/css">
     <link rel="stylesheet" href="css/responsiveGrid.css" type="text/css">
-    <link rel="stylesheet" href="css/main.css?v=20261223c" type="text/css">
+    <link rel="stylesheet" href="css/main.css?v=20261223f" type="text/css">
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <title>Learning Experiences &amp; Communication | McCrorey Media</title>
     <meta name="description" content="Work samples by Matthew McCrorey: eLearning courses, branding and visual design, video production, web design, and writing.">
@@ -127,7 +127,6 @@
       .merch-compare.no-old .old, .merch-compare.no-old .arrow { display:none; }
       .merch-grid ul { list-style:none; margin:0; padding:10px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
       .merch-grid li.wide { grid-column:span 2; grid-row:span 2; }
-      .merch-grid[data-g="bcat"] li:nth-child(6) { grid-column:2; } .merch-grid[data-g="bcat"] li:nth-child(7) { grid-column:3; }
       .merch-compare[hidden] { display:none; }
       .merch-grid[data-g="kristel"] button img { object-fit:contain; box-shadow:none; }
       .merch-compare .new img:not(.new-logo) { border-radius:6px; }
@@ -218,18 +217,16 @@
       .merch-compare .cmp-item { margin-bottom:10px; }
       /* BCAT popup: logo + story on the left, merch on the right */
       @media (min-width:901px){
-        .merch-grid[data-g="bcat"] { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr); column-gap:34px; align-items:start; }
+        .merch-grid[data-g="bcat"] { grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr); column-gap:34px; align-items:start; }
         .lightbox.grid .merch-grid[data-g="bcat"] { display:grid; }
         .merch-grid[data-g="bcat"] > h2, .merch-grid[data-g="bcat"] > .grid-sub { grid-column:1 / -1; }
         .merch-grid[data-g="bcat"] > .merch-compare { grid-column:1; position:sticky; top:0; }
         .merch-grid[data-g="bcat"] > ul { grid-column:2; grid-template-columns:repeat(3,1fr); padding-top:0; }
-        .merch-grid[data-g="bcat"] li.wide { grid-column:1 / -1; grid-row:auto; }
-        .merch-grid[data-g="bcat"] li.wide button img { aspect-ratio:16/9; }
-        .merch-grid[data-g="bcat"] li:nth-child(6), .merch-grid[data-g="bcat"] li:nth-child(7) { grid-column:auto; }
         .merch-grid[data-g="bcat"] > .merch-compare { position:static; align-self:stretch; display:flex; flex-direction:column; }
         .merch-grid[data-g="bcat"] > .merch-compare .inline-story { flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:26px 28px; }
         .merch-grid[data-g="bcat"] > .merch-compare .inline-story > div { margin-bottom:0; }
       }
+      .merch-grid[data-g="bcat"] button img { aspect-ratio:4/5; }
       .merch-grid[data-g="bcat"] .merch-compare img { height:min(22vh,200px); }
       .merch-compare .inline-story { display:block; width:auto; margin:14px 0 0; padding:16px 20px; background:#1d2a3a; border-top:5px solid #ffa800; text-align:left; -webkit-user-select:text; user-select:text; }
       .merch-compare .inline-story * { -webkit-user-select:text; user-select:text; }
@@ -281,7 +278,7 @@
       .story-text p { margin:0; line-height:1.55; color:#e9eef3; max-width:none; }
       @media (max-width:760px){ .story-text { grid-template-columns:1fr; } .story-panel { padding:20px 18px 22px; } .story-logos .cmp-row { gap:16px !important; } }
       @media (prefers-reduced-motion: reduce){ .story-panel, .story-text > div, .merch-compare .cmp-item { transition:none !important; } .story-box.in .story-logos .cmp-row { animation:none; opacity:1; } }
-      @media (max-width:800px){ .merch-grid ul { grid-template-columns:repeat(2,1fr); } .merch-grid li.wide { grid-row:span 1; } .merch-grid[data-g="bcat"] li:nth-child(6), .merch-grid[data-g="bcat"] li:nth-child(7) { grid-column:auto; } }
+      @media (max-width:800px){ .merch-grid ul { grid-template-columns:repeat(2,1fr); } .merch-grid li.wide { grid-row:span 1; } }
       .lightbox-close { position: absolute; top: 12px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #1d2430; font-size: 26px; line-height: 44px; cursor: pointer; padding: 0; }
     </style>
   </head>
@@ -668,14 +665,21 @@
       var img = box.querySelector('figure.single img'), cap = box.querySelector('figcaption'), closeBtn = box.querySelector('.lightbox-close');
       var backBtn = box.querySelector('.lightbox-back'), grid = box.querySelector('.merch-grid'), list = grid.querySelector('ul');
       var galleries = {
+        // 13 photos; each page load shows a random 6 (pickBcat below)
         bcat: [
-          { wide: true, src: 'images/comms/bcat-tv-close.jpg', alt: 'TV screen showing the BCAT 16 logo with the motto Made Locally. Watched Globally.', title: 'On-air station ID' },
-          { src: 'images/comms/bcat-mic.jpg', alt: 'Reporter microphone with a blue BCAT 16 mic flag', title: 'Mic flag' },
-          { src: 'images/comms/bcat-shirt.jpg', alt: 'Navy T-shirt with the BCAT 16 logo and motto', title: 'T-shirt' },
-          { src: 'images/comms/bcat-mug.jpg', alt: 'White mug with the BCAT 16 logo and motto', title: 'Mug' },
-          { src: 'images/comms/bcat-tote.jpg', alt: 'Canvas tote bag with the BCAT 16 logo and motto', title: 'Tote bag' },
-          { src: 'images/comms/bcat-pin.jpg', alt: 'Blue button pin with the BCAT 16 logo', title: 'Button pin' },
-          { src: 'images/comms/bcat-sticker.jpg', alt: 'Orange die-cut sticker with the BCAT 16 logo', title: 'Sticker' }
+          { thumb: 'images/web/bcat-studio-tv-560.webp', src: 'images/web/bcat-studio-tv-1400.webp', alt: 'Two people in a studio interview on a TV, beside a wall sign with the BCAT 16 logo and motto', title: 'In the studio' },
+          { thumb: 'images/web/bcat-living-room-560.webp', src: 'images/web/bcat-living-room-1400.webp', alt: 'Viewer on a couch watching a TV that shows the BCAT 16 logo and motto on blue', title: 'On screen at home' },
+          { thumb: 'images/web/bcat-park-shoot-560.webp', src: 'images/web/bcat-park-shoot-1400.webp', alt: 'Young camera operator filming in a park, wearing a white BCAT 16 cap', title: 'Cap' },
+          { thumb: 'images/web/bcat-camera-case-560.webp', src: 'images/web/bcat-camera-case-1400.webp', alt: 'Crew member packing a camera case with BCAT 16 stickers on the case and a notebook', title: 'Stickers' },
+          { thumb: 'images/web/bcat-market-tote-560.webp', src: 'images/web/bcat-market-tote-1400.webp', alt: 'Person with a camera at a farmers market, carrying a BCAT 16 tote bag', title: 'Tote bag' },
+          { thumb: 'images/web/bcat-street-fair-560.webp', src: 'images/web/bcat-street-fair-1400.webp', alt: 'Camera operator in a green hijab filming a street fair in a white BCAT 16 long-sleeve shirt', title: 'Long-sleeve shirt', alike: 'fair' },
+          { thumb: 'images/web/bcat-studio-camera-560.webp', src: 'images/web/bcat-studio-camera-1400.webp', alt: 'Studio camera operator in a navy BCAT 16 T-shirt', title: 'T-shirt' },
+          { thumb: 'images/web/bcat-neighborhood-shoot-560.webp', src: 'images/web/bcat-neighborhood-shoot-1400.webp', alt: 'Camera operator filming a street fair in a white BCAT 16 long-sleeve shirt', title: 'On location', alike: 'fair' },
+          { thumb: 'images/web/bcat-crew-lunch-560.webp', src: 'images/web/bcat-crew-lunch-1400.webp', alt: 'Two crew members laughing over lunch in BCAT 16 shirts', title: 'Crew shirts' },
+          { thumb: 'images/web/bcat-mug-edit-desk-560.webp', src: 'images/web/bcat-mug-edit-desk-1400.webp', alt: 'White BCAT 16 mug on a video editing desk', title: 'Mug' },
+          { thumb: 'images/web/bcat-edit-session-560.webp', src: 'images/web/bcat-edit-session-1400.webp', alt: 'Teen and mentor editing video together in BCAT 16 shirts', title: 'Editing session' },
+          { thumb: 'images/web/bcat-beanie-strap-560.webp', src: 'images/web/bcat-beanie-strap-1400.webp', alt: 'Camera operator outdoors with the BCAT 16 logo on a beanie and camera strap', title: 'Beanie and strap', alike: 'beanie' },
+          { thumb: 'images/web/bcat-camera-strap-560.webp', src: 'images/web/bcat-camera-strap-1400.webp', alt: 'Camera operator at an outdoor market with the BCAT 16 logo on a beanie and a camera strap', title: 'Camera strap', alike: 'beanie' }
         ]
      ,
         logos: [],
@@ -694,6 +698,12 @@
           { src: 'images/comms/ig-7.jpg', alt: 'Thank-you post for doorknockers, with a QR code to request a yard sign', title: 'Doorknocker thank-you' }
         ]
       };
+      // Pick 6 at random once per page load. Photos that share an `alike` tag never show together.
+      galleries.bcat = (function pickBcat(all) {
+        for (var i = all.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = all[i]; all[i] = all[j]; all[j] = t; }
+        var used = {};
+        return all.filter(function (it) { if (!it.alike) return true; var ok = !used[it.alike]; used[it.alike] = true; return ok; }).slice(0, 6);
+      })(galleries.bcat);
       var titles = { bcat: 'BCAT 16: Logo and Merch', instagram: 'Northsiders for Kristel: |Instagram posts', kristel: 'Kristel Porter: campaign branding', logos: 'Logo Design' };
       var subs = { logos: 'Before &amp; After<small>Hover over a logo pair to see its story</small>' };
       var compares = {
@@ -734,7 +744,7 @@
         items = set; buttons = []; list.innerHTML = '';
         set.forEach(function (it, i) {
           var li = document.createElement('li'); if (it.wide) li.className = 'wide'; var b = document.createElement('button'), im = document.createElement('img'), sp = document.createElement('span');
-          b.type = 'button'; im.src = it.src; im.alt = it.alt; sp.textContent = it.title;
+          b.type = 'button'; im.src = it.thumb || it.src; im.alt = it.alt; sp.textContent = it.title;
           b.appendChild(im); b.appendChild(sp); li.appendChild(b); list.appendChild(li);
           buttons.push(b);
           b.addEventListener('click', function (e) { e.stopPropagation(); gridFocus = b; idx = i; single(it); closeBtn.focus(); });
