@@ -68,7 +68,7 @@
     var writing = document.createElement('div');
     writing.className = 'col span_1_of_2';
     writing.innerHTML = '<h1>Writing &amp; <span class="hl">Copy.</span></h1>' +
-      '<a href="demos.html#writing"><img src="images/comms/card-press.jpg" alt="Press release for the Sunday Assembly launch" class="mainPhoto" loading="lazy" decoding="async"></a>' +
+      '<a href="demos.html#writing"><img src="images/web/card-press-900.webp" srcset="images/web/card-press-560.webp 560w, images/web/card-press-900.webp 900w, images/web/card-press-1200.webp 1200w" sizes="(min-width: 1220px) 595px, 50vw" width="1200" height="900" alt="Press release for the Sunday Assembly launch" class="mainPhoto" loading="lazy" decoding="async"></a>' +
       '<p>Press releases, scripts, and campaign copy. I find the story, say it plainly, and write for the people who will read it, hear it, or share it.</p>' +
       '<a class="button" href="demos.html#writing"> See my writing </a>';
 

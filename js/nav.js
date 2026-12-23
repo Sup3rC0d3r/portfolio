@@ -68,13 +68,13 @@ $(function () {
   if (!$foot.length) return;
   var items = [
     ['index.html', 'Start', 'Here', 'images/logo-ridge.svg', ' sm-logo'],
-    ['about.html', 'Who', 'I Am', 'images/profile-2025.jpg'],
-    ['resume.html', 'What I', 'Do', 'images/idea-media.png'],
-    ['demos.html#learning', 'Learning', 'Experiences', 'images/HUD.png'],
-    ['demos.html#communications', 'Branding &amp; Visual', 'Design', 'images/comms/card-kristel-brand.jpg'],
-    ['demos.html#videos', 'Video', 'Production', 'images/comms/northside-poster.jpg'],
-    ['demos.html#web', 'Web', 'Design', 'images/comms/card-website.jpg'],
-    ['demos.html#writing', 'Writing &amp;', 'Copy', 'images/comms/card-press.jpg']
+    ['about.html', 'Who', 'I Am', 'images/web/profile-2025-560.webp'],
+    ['resume.html', 'What I', 'Do', 'images/web/idea-media-560.webp'],
+    ['demos.html#learning', 'Learning', 'Experiences', 'images/web/HUD-800.webp'],
+    ['demos.html#communications', 'Branding &amp; Visual', 'Design', 'images/web/card-kristel-brand-560.webp'],
+    ['demos.html#videos', 'Video', 'Production', 'images/web/northside-poster-560.webp'],
+    ['demos.html#web', 'Web', 'Design', 'images/web/card-website-560.webp'],
+    ['demos.html#writing', 'Writing &amp;', 'Copy', 'images/web/card-press-560.webp']
   ];
   var cur = here + (location.hash || '');
   var html = '<div class="see-more"><button type="button" class="see-more-btn" aria-expanded="false" aria-controls="seeMorePanel"><span class="sm-txt">See more<span class="sm-ext"> of my work</span></span> <span class="sm-caret" aria-hidden="true"></span></button>' +
