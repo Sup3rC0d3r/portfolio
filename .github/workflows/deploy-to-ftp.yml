@@ -43,6 +43,10 @@ jobs:
           AFTER: ${{ github.sha }}
           UPLOAD_ALL: ${{ inputs.upload_all }}
         run: |
+          # A manual run without "upload all" redeploys just the latest commit.
+          if [ "$UPLOAD_ALL" != "true" ] && [ -z "$BEFORE" ]; then
+            BEFORE=$(git rev-parse HEAD~1)
+          fi
           if [ "$UPLOAD_ALL" = "true" ] || [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
             git ls-files > "$RUNNER_TEMP/changed.txt"
           else
