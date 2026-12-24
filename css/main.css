@@ -1136,6 +1136,9 @@ header img#logo { width:5.8em; }
   dialog.script-box .x { position:fixed !important; top:12px !important; right:16px !important; }
 }
 
+/* Phones: videos play inside the card popup */
+.card-pop .cp-video { display:block; width:100%; aspect-ratio:16/9; height:auto; border:0; background:#000; }
+
 /* Hold space for things JavaScript fills in, so pages do not jump while loading */
 @media only screen and (min-width:801px) { nav.section.group { min-height:47.4px; } }
 @media only screen and (min-width:1100px) { nav.section.group { min-height:49.4px; } }

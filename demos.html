@@ -11,7 +11,7 @@
     <link rel="preload" href="fonts/oswald-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/normalize.css" type="text/css">
     <link rel="stylesheet" href="css/responsiveGrid.css" type="text/css">
-    <link rel="stylesheet" href="css/main.css?v=20261223f" type="text/css">
+    <link rel="stylesheet" href="css/main.css?v=20261224a" type="text/css">
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <title>Learning Experiences &amp; Communication | McCrorey Media</title>
     <meta name="description" content="Work samples by Matthew McCrorey: eLearning courses, branding and visual design, video production, web design, and writing.">
@@ -904,28 +904,15 @@
     document.querySelectorAll('.play-video').forEach(function (pb) {
       pb.addEventListener('click', function () { var card = pb.closest('.video-card'), yt = card.querySelector('.yt-lite'); if (yt) yt.click(); else { var fr = card.querySelector('iframe'); if (fr) fr.focus(); } });
     });
-    document.querySelectorAll('video').forEach(function (v) {
-      v.addEventListener('play', function () {
-        if (!window.matchMedia('(max-width:800px)').matches || document.fullscreenElement) return;
-        try { if (v.requestFullscreen) v.requestFullscreen(); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); } catch (e) {}
-      });
-    });
+    document.querySelectorAll('video').forEach(function (v) { v.setAttribute('playsinline', ''); });
     document.querySelectorAll('.yt-lite').forEach(function (b) {
       b.addEventListener('click', function () {
         var f = document.createElement('iframe');
-        f.src = b.getAttribute('data-list') ? 'https://www.youtube-nocookie.com/embed/videoseries?list=' + b.getAttribute('data-list') + '&autoplay=1' : 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1';
+        f.src = b.getAttribute('data-list') ? 'https://www.youtube-nocookie.com/embed/videoseries?list=' + b.getAttribute('data-list') + '&autoplay=1&playsinline=1' : 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&playsinline=1';
         f.title = b.getAttribute('data-title');
         f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-        f.allowFullscreen = true; f.allow += '; fullscreen';
-        var phone = window.matchMedia('(max-width:800px)').matches;
-        if (phone && !(f.requestFullscreen || f.webkitRequestFullscreen)) {
-          // iPhone can't put an embedded player in full screen, so open YouTube's own full-screen player
-          var id = b.getAttribute('data-yt'), l = b.getAttribute('data-list');
-          window.open(l ? 'https://www.youtube.com/playlist?list=' + l : 'https://www.youtube.com/watch?v=' + id, '_blank', 'noopener');
-          return;
-        }
+        f.allowFullscreen = true; f.allow += '; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin';
         b.replaceWith(f); f.focus();
-        if (phone) { try { (f.requestFullscreen || f.webkitRequestFullscreen).call(f); } catch (e) {} }
       });
     });
     </script>
