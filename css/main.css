@@ -959,7 +959,6 @@ header img#logo { width:5.8em; }
   .lm-body p.demo { margin:0 !important; }
   .work-group .col .button { position:static !important; }
 }
-}
 
 /* Phones: popup title + gallery start below the close button */
 @media only screen and (max-width:800px) {
@@ -1141,6 +1140,9 @@ header img#logo { width:5.8em; }
 /* All connect / LinkedIn buttons: bright blue (his call), darker blue on hover */
 .linkedin-btn, .footer .linkedin-btn, .side-panel .side-linkedin, .m-tile.li, .m-home .m-tiles.m-end .m-tile.li { background:#1a8cff !important; color:#fff !important; box-shadow:none !important; }
 .linkedin-btn:hover, .linkedin-btn:focus-visible, .footer .linkedin-btn:hover, .footer .linkedin-btn:focus-visible, .side-panel .side-linkedin:hover, .side-panel .side-linkedin:focus-visible, .m-tile.li:active { background:#0a6fd6 !important; color:#fff !important; }
+
+/* Phones: videos play inside the card popup */
+.card-pop .cp-video { display:block; width:100%; aspect-ratio:16/9; height:auto; border:0; background:#000; }
 
 /* Hold space for things JavaScript fills in, so pages do not jump while loading */
 @media only screen and (min-width:801px) { nav.section.group { min-height:47.4px; } }

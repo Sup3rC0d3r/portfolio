@@ -133,7 +133,7 @@
           f.src = yt + (yt.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&playsinline=1';
           f.title = $.trim($c.find('h2').first().text()) || 'Video';
           f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-          f.allowFullscreen = true; f.className = 'cp-video';
+          f.allowFullscreen = true; f.className = 'cp-video'; f.referrerPolicy = 'strict-origin-when-cross-origin';
           $t.replaceWith(f); $in.find('.cp-go').remove(); return;
         }
         var lh = ($orig.attr('href') || $(tile).find('a[href]').attr('href') || '');
