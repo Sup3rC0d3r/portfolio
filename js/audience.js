@@ -34,6 +34,19 @@
     history.replaceState(null, '', location.pathname + location.search + '#communications');
   }
 
+  // Phones: Branding & Visual Design becomes the big first tile on the homepage, so ask for its picture
+  // right away. Keep the two lists the same as that tile's srcset and sizes in index.html.
+  if (/\/(index\.html)?$/.test(location.pathname)) {
+    var pre = document.createElement('link'), pic = 'images/web/card-kristel-brand-';
+    pre.rel = 'preload';
+    pre.as = 'image';
+    pre.media = '(max-width: 650px)';
+    pre.setAttribute('imagesrcset', pic + '560.webp 560w, ' + pic + '900.webp 900w, ' + pic + '1200.webp 1200w');
+    pre.setAttribute('imagesizes', '67vw');
+    pre.setAttribute('fetchpriority', 'high');
+    document.head.appendChild(pre);
+  }
+
   // Keep the page hidden for the instant it takes to swap, so nobody sees it change
   root.className += ' from-media aud-wait';
   var css = document.createElement('style');
@@ -81,6 +94,7 @@
     // Phones: the picture tiles, with the first one across the full row
     var tiles = document.querySelectorAll('.m-home .m-tile[href^="demos.html#"]');
     reorder(tiles);
+    if (window.matchMedia('(max-width: 650px)').matches) all('.m-home .m-tile[href$="#communications"] img', function (i) { i.loading = 'eager'; });
     all('.m-home .m-tile[href^="demos.html#"]', function (t) { t.classList.toggle('wide', /#communications$/.test(t.getAttribute('href'))); });
   }
 
@@ -96,7 +110,12 @@
     do { next = n.nextElementSibling; to.parentNode.insertBefore(n, to); n = next; } while (n && n.tagName !== 'H2');
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  // The homepage calls this right after its content, before jQuery, so the page shows sooner.
+  // Every other page gets it once the HTML is ready. It only ever runs once.
+  var done = false;
+  function swap() {
+    if (done) return;
+    done = true;
     try {
       document.title = swapTitle(document.title);
       all('#siteHeader .sub, .footer-brand p, .side-role, .m-role, .li-head', function (el) { el.innerHTML = swapTitle(el.innerHTML); });
@@ -105,5 +124,7 @@
       home();
       whatIDo();
     } finally { ready(); }
-  });
+  }
+  window.siteAudience.swap = swap;
+  document.addEventListener('DOMContentLoaded', swap);
 })();
