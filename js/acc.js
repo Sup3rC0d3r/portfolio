@@ -54,9 +54,10 @@
     });
     $('.side-panel').addClass('acc-wrap');
     $col.add('.side-panel').find('.acc > h2').each(function () { icon($(this)); });
-    // Phones: one list of dropdowns. The sidebar sections join the end of the main list.
+    // Phones: one list of dropdowns. The Short of It opens the list on Who I Am; on
+    // What I Do the sidebar sections (Tools, Skills) join the end.
     if (window.innerWidth <= 800) {
-      $('.side-panel .acc-side').appendTo($col);
+      $('.side-panel .acc-side')[/^about/.test(page) ? 'prependTo' : 'appendTo']($col);
       // The "See more" dropdown (built by nav.js) joins the end of the same list.
       (function grab(tries) {
         var $sm = $('.see-more').first();
