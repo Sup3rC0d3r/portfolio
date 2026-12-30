@@ -11,6 +11,15 @@ Options -Indexes
   RedirectMatch 302 ^/blog\.html$ /
 </IfModule>
 
+# Link previews for mccroreymedia.com, which forwards to /?from=media.
+# Preview robots get the card in share-media.html. People always get the homepage.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{QUERY_STRING} (^|&)from=media(&|$)
+  RewriteCond %{HTTP_USER_AGENT} (LinkedInBot|facebookexternalhit|Facebot|Twitterbot|Slackbot|Discordbot|WhatsApp|TelegramBot|SkypeUriPreview) [NC]
+  RewriteRule ^(index\.html)?$ share-media.html [L]
+</IfModule>
+
 # Let browsers keep files that rarely change, so repeat visits load faster.
 # Pages are always checked again, so edits show up right away.
 # If you replace a picture, style or script, give it a new name or a new ?v= number.
