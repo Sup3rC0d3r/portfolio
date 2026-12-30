@@ -1165,3 +1165,68 @@ header img#logo { width:5.8em; }
   h1#pageHeader:not(.group-title) + .section > .col { border-top:0 !important; }
   .acc-wait .about-copy, .acc-wait main .col.span_2_of_3, .acc-wait .side-facts { visibility:hidden; }
 }
+
+/* ===== CONSISTENCY PASS =====
+   One standard for each thing that used to vary from page to page. */
+:root { --copy-lh:1.6; --measure:66ch; --ink:#2b3440; --gap-head:.55em; }
+
+/* Copy: one line height, one line length, one paragraph gap */
+.col p, .about-copy p, .stat p, .connect-pitch p, .card-pop .cp-desc, .side-panel .m-desc { line-height:var(--copy-lh); }
+.col p, .about-copy p { max-width:var(--measure); }
+.col p.demo { max-width:70ch; } /* work cards keep the full card */
+.stats-one .stat p { max-width:none; }
+.about-copy p { margin-bottom:1em; }
+.connect-pitch p { line-height:var(--copy-lh) !important; }
+.stats .stat p { line-height:1.5; }
+.card-pop .cp-desc { color:var(--ink); }
+
+/* Headings sit close to the copy they introduce, with more room above than below */
+.col h2 + p, .col h2 + p.demo, .video-text h2 + p.demo { margin-top:0; }
+.col > h2, .video-text > h2, .comms-grid > .col.span-all > h2, .comms-grid > .col.span-all.span-two > h2 { margin-bottom:var(--gap-head) !important; }
+@media only screen and (min-width:801px) {
+  .acc-wrap:not(.side-panel) .acc h2 { margin-bottom:var(--gap-head); }
+  .acc-wrap:not(.side-panel) .acc:not(:first-child) h2, .about-copy .acc:not(:first-child) h2 { margin-top:1.35em; }
+}
+
+/* Bold: one style. A blue opening phrase, weight 700, on longer copy and on fact lists */
+.side-facts li strong, .col strong { font-weight:700; }
+.card-pop strong.lp { color:#396890; font-weight:700; }
+
+/* Gold words keep the headline font everywhere, phone tiles included */
+.m-tile span b, .sm-tile span b, .m-tile.num b, .wc-tile h2.wc-title b { font-family:'Oswald',sans-serif; font-weight:500; }
+
+/* Buttons: square, same weight, as wide as the picture or panel they belong to */
+.button { font-weight:700; }
+#menu .button, #menu .button a { font-weight:300; }
+.col > .button, .video-text > .button { margin-left:0; margin-right:0; line-height:1.3; }
+.side-panel .button.side-work { width:100%; }
+.linkedin-btn, .big-li { border-radius:0 !important; font-weight:700 !important; }
+.big-li { font-size:1.15em !important; }
+.footer .linkedin-btn, .side-panel .side-linkedin { background:#0a66c2; }
+.footer .linkedin-btn:hover, .footer .linkedin-btn:focus-visible, .side-panel .side-linkedin:hover, .side-panel .side-linkedin:focus-visible { background:#004182; }
+.side-panel .side-linkedin, .side-panel .button { min-height:48px; }
+
+/* Page label sits on its card on every page */
+@media only screen and (min-width:801px) {
+  #pageHeader + .connect-wrap { margin-top:0; border-top:5px solid #396890; }
+}
+.stats .stat { border-top-width:5px; }
+/* Same headline size on every page */
+.connect-pitch h2, .intro-center .intro-big { text-wrap:balance; }
+.connect-pitch h2 { font-size:42px !important; }
+@media only screen and (max-width:650px) { .connect-pitch h2 { font-size:28px !important; } }
+.video-card .video-text .play-video, .card-pop .cp-go { font-weight:700 !important; }
+/* No single leftover word on a paragraph's last line, where the browser can help it */
+.col p, .connect-pitch p, .card-pop .cp-desc { text-wrap:pretty; }
+/* Menu, computers: Connect With Me is menu blue with a white line and the LinkedIn mark (his pick, Dec 29, 9:00 PM); phones keep the bright blue item */
+@media only screen and (min-width:801px) {
+  #menu li.connect { align-self:stretch; align-items:stretch; padding:0 !important; }
+  #menu li.connect > a { display:flex; align-items:center; height:auto; padding:0 20px 0 18px !important; background:#396890; color:#fff !important; border-left:3px solid #fff; box-shadow:none; }
+  #menu li.connect > a .lbl-d { display:flex; align-items:center; gap:9px; font-weight:700; }
+  #menu li.connect > a:hover, #menu li.connect > a:focus-visible { background:#2c5677; color:#fff !important; }
+  #menu li.connect.current > a { background:#396890; color:#ffa800 !important; box-shadow:inset 0 -4px 0 #ffa800; }
+}
+/* Number cards stay still when touched (his ask, Dec 29); the lift on hover is for a mouse only */
+@media (max-width:800px), (hover:none), (pointer:coarse) {
+  .stats .stat, .stats .stat:hover { transform:none; transition:none; box-shadow:0 4px 14px rgba(31,58,82,.10); }
+}

@@ -76,7 +76,7 @@
 
     who.querySelector('p').textContent = "I'm Matthew. I'm a communications strategist and multimedia storyteller. I create video, branding, visual design, websites, social media content, and digital learning, and I help organizations develop a strategy that brings it all together.";
     what.querySelector('p').textContent = 'Every project starts with people: what they need to know, feel, and do. From there, I shape the message, choose the right mix of media and channels, and measure what works. The result is campaigns that move people to act and learning that sticks.';
-    document.querySelector('.sectionHeader').innerHTML = 'Featured Communications <span class="hl">Work</span>';
+    document.querySelector('.sectionHeader').innerHTML = 'Featured Communications <span class="hl">Work.</span>';
 
     var writing = document.createElement('div');
     writing.className = 'col span_1_of_2';
