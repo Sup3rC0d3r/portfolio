@@ -16,6 +16,14 @@
     <link rel="icon" type="image/svg+xml" href="images/logo-badge.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <style>
+      /* sidebar title: a second-level heading that keeps its first-level look */
+      .col h2.side-title { display:inline-block; width:fit-content; justify-self:start; align-self:start; background:#396890; color:#fff; padding:.08em .4em .14em; font-size:1.9em; font-weight:500; line-height:1.15; margin:.5em 0 .4em; }
+      @media only screen and (max-width:650px) { .col h2.side-title { font-size:1.6em; } }
+      /* footer links: light on the dark blue, like the other pages */
+      .footer.col p a { color:#c9d6e2; text-decoration-color:#65b7a7; }
+      .footer.col p a:hover { color:#fff; }
+    </style>
   </head>
   <body>
       <div id="container">
@@ -30,6 +38,7 @@
     <!-- Nav Bar -->
     <nav class="section group"></nav>
 
+    <main id="main">
     <!-- Page Header -->
     <h1 id="pageHeader">Blog</h1>
 
@@ -73,7 +82,7 @@
                                 <li>See above </li>
                             </ul>
                         <h3>Solution</h3>
-                            <p>Avoid responsive projects for now<p>
+                            <p>Avoid responsive projects for now</p>
 
                         <h3> 3. Smart shape buttons are not accessible</h3>
                             <p> Smart shape buttons create a “hidden” graphic caption on top of the button in the reading order.  When you tab to the button JAWS reports “[button-text] graphic”.  Only by pushing the down arrow do you get to the button.  Very convoluted and confusing.</p>
@@ -81,8 +90,9 @@
                             <p> Do not use smart shapes.  Use graphics and buttons respectively.</p>
 
                         <h3> 4. Item accessibility issues </h3>
-                           <ul> Only buttons and graphics are in tab order
-                                <li></li>>Text cannot be controlled as part tab order, but are read in random order</li>
+                           <ul>
+                                <li>Only buttons and graphics are in tab order</li>
+                                <li>Text cannot be controlled as part tab order, but are read in random order</li>
                                 <li>Hiding elements from tab order is tricky</li>
                                 <li>Unclear how item and slide accessibility relate and can create duplicative and confusing</li>
                                 <li>Arrow and tab keys do not always work on all items.</li>
@@ -136,16 +146,17 @@
             <!-- SideBar -->
             <div class="col span_1_of_3">
                 <a href="resume.html"><img src="images/web/blog-560.webp" srcset="images/web/blog-560.webp 560w, images/web/blog-801.webp 801w" sizes="(min-width: 801px) 340px, 80vw" width="801" height="601" alt="Web Design" class=""></a>
-                <h1>Blog</h1>
+                <h2 class="side-title">Blog</h2>
 
-                <p> Read my my thoughts and ideas about learning and design. I hope you find value in my insights.  </p>
+                <p> Read my thoughts and ideas about learning and design. I hope you find value in my insights.  </p>
             </div>
         </div>
+    </main>
  <!-- Footer -->
         <div class="section group">
             <footer class="col span_3_of_3 footer">
             <h3>eLearning Solutions</h3>
-            <p>Built using <a href="http://www.responsivegridsystem.com">Responsive Grid System</a> and <a href="https://github.com/tsvensen/equalize.js/">Responsive Grid System</a> and love.
+            <p>Built using <a href="http://www.responsivegridsystem.com">Responsive Grid System</a> and <a href="https://github.com/tsvensen/equalize.js/">Equalize.js</a> and love.
             </p>
             </footer>
               </div>

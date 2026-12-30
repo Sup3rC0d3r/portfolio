@@ -30,6 +30,7 @@
     .big-li:focus-visible { outline:3px solid #ffa800; outline-offset:4px; }
     .li-note { display:block; margin-top:1em; font-size:.95em; color:#4a5866; }
     /* profile preview card */
+    .li-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
     .li-card { display:block; color:inherit !important; text-decoration:none; border:1px solid #d9dee4; border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 10px 30px rgba(31,58,82,.14); transition:transform .25s ease, box-shadow .25s ease; max-width:520px; justify-self:center; width:100%; }
     .li-card:hover, .li-card:focus-visible { transform:translateY(-4px) rotate(-.4deg); box-shadow:0 18px 40px rgba(31,58,82,.22); }
     .li-bar { display:flex; align-items:center; gap:6px; background:#eef1f4; padding:8px 12px; font-size:.78em; color:#5b6875; border-bottom:1px solid #d9dee4; }
@@ -94,7 +95,8 @@
         <span class="li-note">Opens my LinkedIn profile in a new tab.</span>
       </div>
 
-      <a class="li-card" href="https://www.linkedin.com/in/mattmccrorey" target="_blank" rel="noopener" aria-label="Preview of Matthew McCrorey's LinkedIn profile. Opens LinkedIn in a new tab.">
+      <a class="li-card" href="https://www.linkedin.com/in/mattmccrorey" target="_blank" rel="noopener">
+        <span class="li-sr">LinkedIn profile, opens in a new tab.</span>
         <div class="li-bar" aria-hidden="true"><i></i><i></i><i></i><span>linkedin.com/in/mattmccrorey</span></div>
         <div class="li-cover"></div>
         <div class="li-body">
