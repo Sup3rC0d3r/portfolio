@@ -5,7 +5,10 @@ Options -Indexes
 
 # Keep housekeeping files private.
 <IfModule mod_alias.c>
-  RedirectMatch 404 ^/(\.git|README\.md)
+  RedirectMatch 404 ^/(\.git|README\.md|archive(/|$))
+
+  # The old blog post is retired. A copy is kept in archive/. Old links go to the homepage.
+  RedirectMatch 302 ^/blog\.html$ /
 </IfModule>
 
 # Let browsers keep files that rarely change, so repeat visits load faster.
