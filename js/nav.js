@@ -1,4 +1,15 @@
-$("nav").load("nav.html", function () {
+// A browser that saved a page before Dec 23, 2026 can keep showing that old copy.
+// Every current page links main.css with a ?v= number. If this one doesn't, it's an old copy:
+// get the fresh page and reload, once per page and visit, so it can never loop.
+(function () {
+  if (document.querySelector('link[href*="main.css?v="]') || !window.fetch) return;
+  var key = 'fresh:' + location.pathname;
+  try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) { return; }
+  fetch(location.href, { cache: 'reload' }).then(function (r) { if (r.ok) location.reload(); }).catch(function () {});
+})();
+
+// the ?v= number skips a menu the browser saved earlier
+$("nav").load("nav.html?v=20261229a", function () {
   var $nav = $(this), $menu = $nav.find('#menu');
   if (window.siteAudience) siteAudience.reorder($menu.find('.wt'));   // visitors from mccroreymedia.com (audience.js)
   // small line icons for each menu item
