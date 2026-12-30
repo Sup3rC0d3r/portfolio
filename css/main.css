@@ -1137,10 +1137,9 @@ header img#logo { width:5.8em; }
 /* Wide screens: galleries leave a side gutter so the close button can step aside when the pictures scroll (js/acc.js places it) */
 @media only screen and (min-width:801px) {
   .lightbox.grid .merch-grid { width:min(1600px, calc(100vw - 152px)); }
-  .lightbox-close { margin:0; }
-  .lightbox.has-grid:not(.grid) .figure-close { display:none; }
-  .lightbox.has-grid:not(.grid) { padding-top:68px; }
-  .lightbox.has-grid:not(.grid) figure.single img { max-height:calc(100vh - 68px - 4vh - 40px); }
+  .lightbox-close { margin:0; z-index:5; }
+  .figure-close { display:none; }
+  .lightbox:not(.grid) figure.single img { max-height:calc(92vh - 44px); }
 }
 /* Every popup close button: gold with dark X, 44px tap target, clear focus ring (his call) */
 .lightbox-close, .card-pop .cp-close, .figure-close, .story-close, dialog.script-box .x { width:44px !important; height:44px !important; padding:0 !important; border:0 !important; border-radius:50% !important; background:#ffa800 !important; color:#1d2430 !important; font-size:28px !important; line-height:44px !important; font-weight:700; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,.35); cursor:pointer; }

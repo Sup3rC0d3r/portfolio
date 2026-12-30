@@ -175,10 +175,10 @@
   }
 })();
 
-// Phone/browser Back closes an open popup (card popup, gallery lightbox, script dialogs) instead of leaving the page.
+// Phone/browser Back closes an open popup (card popup, gallery lightbox, logo story, script dialogs) instead of leaving the page.
 (function () {
   function openOnes() {
-    return [].slice.call(document.querySelectorAll('dialog[open], .lightbox.open'));
+    return [].slice.call(document.querySelectorAll('dialog[open], .lightbox.open, .story-box.in'));
   }
   var depth = 0, skip = 0, t = null;
   function sync() {
@@ -195,7 +195,7 @@
     depth = Math.max(0, depth - 1);
     var top = all[all.length - 1];
     if (top.tagName === 'DIALOG') top.close();
-    else { var c = top.querySelector('.lightbox-close'); if (c) c.click(); else top.classList.remove('open'); }
+    else { var c = top.querySelector(top.classList.contains('story-box') ? '.story-close' : '.lightbox-close'); if (c) c.click(); else top.classList.remove('open'); }
   });
 })();
 
@@ -220,12 +220,16 @@ $(document).on('click', '.fun-label', function () {
 })();
 
 // Wide screens, popup close button (his call): its right edge lines up with the right edge of the images, its middle with the
-// title banner. Single photos and videos: just above the picture's corner. Phones keep the fixed top-right spot from the CSS (his call).
+// middle of the tilted title banner's right end. Single photos: inside the photo's top right corner.
+// Videos: just above the corner, clear of the player. Phones keep the fixed top-right spot from the CSS (his call).
 (function () {
   var SIZE = 44, GAP = 12, EDGE = 12;
+  // How far the middle of a banner's right end (blue plus gold shadow) sits from the banner's own middle once it is tilted.
+  // Matches rotate(-2deg) and the box-shadow offset in demos.html; the animated transform can't be read while it plays.
+  function endOffset(banner, shadow) { var a = 2 * Math.PI / 180; return shadow / 2 * Math.cos(a) - (banner.offsetWidth / 2 + shadow) * Math.sin(a); }
   function shown(el) { return el.getClientRects().length > 0; }
   // width of the picture as seen: object-fit:contain leaves empty bands inside the image box
-  function seen(im, w, h) { return im.naturalWidth && getComputedStyle(im).objectFit === 'contain' ? Math.min(w, h * im.naturalWidth / im.naturalHeight) : w; }
+  function seen(im, w, h) { var c = getComputedStyle(im); return im.naturalWidth && c.objectFit === 'contain' && !parseFloat(c.paddingRight) ? Math.min(w, h * im.naturalWidth / im.naturalHeight) : w; }
   function place(box) {
     var btn = box.querySelector('.lightbox-close'); if (!btn) return;
     if (window.innerWidth <= 800 || !box.classList.contains('open')) { btn.style.left = btn.style.top = btn.style.right = ''; return; }
@@ -243,9 +247,9 @@ $(document).on('click', '.fun-label', function () {
     });
     var vw = document.documentElement.clientWidth, left = right - SIZE, top;
     if (isGrid) {
-      // layout sizes, so the banner's entrance animation doesn't count; a tilt turns around the middle, so the middle stays true
+      // layout sizes, so the banner's entrance animation doesn't count
       var t = grid.querySelector('h2'), g = grid.getBoundingClientRect();
-      var mid = g.top + t.offsetTop - (t.offsetParent === grid ? 0 : grid.offsetTop) + t.offsetHeight / 2 - grid.scrollTop;
+      var mid = g.top + t.offsetTop - (t.offsetParent === grid ? 0 : grid.offsetTop) + t.offsetHeight / 2 - grid.scrollTop + endOffset(t, 7);
       var bannerRight = g.left + grid.clientWidth / 2 + t.offsetWidth / 2 + t.offsetHeight * .02 + 8; // + tilt and gold shadow
       if (left < bannerRight + 4) left = bannerRight + 4; // never on the banner
       top = Math.max(EDGE, mid - SIZE / 2);
@@ -256,11 +260,22 @@ $(document).on('click', '.fun-label', function () {
     } else {
       pics.forEach(function (el) { picTop = Math.min(picTop, el.getBoundingClientRect().top); });
       top = picTop - SIZE - GAP;
-      if (top < EDGE) { top = EDGE; if (picTop < EDGE + SIZE && vw - right > SIZE + GAP) left = right + GAP; }
+      if (pics[0].tagName === 'IMG') { var b = pics[0].clientLeft; left = right - b - SIZE - GAP; top = Math.max(EDGE, picTop + b + GAP); }
+      else if (top < EDGE) { top = EDGE; if (picTop < EDGE + SIZE && vw - right > SIZE + GAP) left = right + GAP; }
     }
     btn.style.right = 'auto';
     btn.style.left = Math.round(Math.min(left, vw - SIZE - 6)) + 'px'; btn.style.top = Math.round(top) + 'px';
   }
+  // The logo story's own close button, level with the end of its name banner (it scrolls with the panel)
+  function placeStory(name) {
+    var btn = name.parentNode.querySelector('.story-close');
+    btn.style.top = window.innerWidth <= 800 || !shown(name) ? '' : Math.round(name.offsetTop + name.offsetHeight / 2 + endOffset(name, 6) - SIZE / 2) + 'px';
+  }
+  [].forEach.call(document.querySelectorAll('.story-name'), function (name) {
+    var go = function () { placeStory(name); };
+    window.addEventListener('resize', go);
+    if (window.ResizeObserver) new ResizeObserver(go).observe(name);
+  });
   [].forEach.call(document.querySelectorAll('.lightbox'), function (box) {
     var go = function () { place(box); }, grid = box.querySelector('.merch-grid');
     new MutationObserver(go).observe(box, { attributes: true, attributeFilter: ['class'] });
@@ -272,6 +287,16 @@ $(document).on('click', '.fun-label', function () {
     go();
   });
 })();
+
+// Gallery popups without a scroll bar still scroll from the keyboard
+document.addEventListener('keydown', function (e) {
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+  var g = document.querySelector('.lightbox.open.grid .merch-grid'), st = document.querySelector('.story-box:not([hidden])');
+  if (!g || st || g.scrollHeight <= g.clientHeight) return;
+  var page = g.clientHeight * .85, to = { ArrowDown: 60, ArrowUp: -60, PageDown: page, PageUp: -page, Home: -g.scrollHeight, End: g.scrollHeight }[e.key];
+  if (!to) return;
+  e.preventDefault(); g.scrollBy(0, to);
+});
 
 // Keep keyboard focus inside an open gallery/video popup (Tab cycles its buttons)
 document.addEventListener('keydown', function (e) {
