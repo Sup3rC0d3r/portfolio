@@ -219,6 +219,60 @@ $(document).on('click', '.fun-label', function () {
   }, 700);
 })();
 
+// Wide screens, popup close button (his call): its right edge lines up with the right edge of the images, its middle with the
+// title banner. Single photos and videos: just above the picture's corner. Phones keep the fixed top-right spot from the CSS (his call).
+(function () {
+  var SIZE = 44, GAP = 12, EDGE = 12;
+  function shown(el) { return el.getClientRects().length > 0; }
+  // width of the picture as seen: object-fit:contain leaves empty bands inside the image box
+  function seen(im, w, h) { return im.naturalWidth && getComputedStyle(im).objectFit === 'contain' ? Math.min(w, h * im.naturalWidth / im.naturalHeight) : w; }
+  function place(box) {
+    var btn = box.querySelector('.lightbox-close'); if (!btn) return;
+    if (window.innerWidth <= 800 || !box.classList.contains('open')) { btn.style.left = btn.style.top = btn.style.right = ''; return; }
+    var grid = box.querySelector('.merch-grid'), isGrid = !!grid && box.classList.contains('grid');
+    var pics = [].filter.call(box.querySelectorAll(isGrid ? '.merch-grid li, .merch-grid .cmp-row img' : 'figure img, figure video'), shown);
+    if (!pics.length) return;
+    var right = 0, picTop = Infinity;
+    pics.forEach(function (el) {
+      var x;
+      if (el.tagName === 'LI') { // layout sizes: hovering a tile lifts and scales it
+        var tile = el.firstElementChild, im = tile.querySelector('img'), w = tile.offsetWidth, h = im.offsetHeight;
+        x = el.getBoundingClientRect().left + tile.offsetLeft - (tile.offsetParent === el ? 0 : el.offsetLeft) + w / 2 + seen(im, w, h) / 2;
+      } else { var r = el.getBoundingClientRect(); x = r.left + r.width / 2 + seen(el, r.width, r.height) / 2; }
+      right = Math.max(right, x);
+    });
+    var vw = document.documentElement.clientWidth, left = right - SIZE, top;
+    if (isGrid) {
+      // layout sizes, so the banner's entrance animation doesn't count; a tilt turns around the middle, so the middle stays true
+      var t = grid.querySelector('h2'), g = grid.getBoundingClientRect();
+      var mid = g.top + t.offsetTop - (t.offsetParent === grid ? 0 : grid.offsetTop) + t.offsetHeight / 2 - grid.scrollTop;
+      var bannerRight = g.left + grid.clientWidth / 2 + t.offsetWidth / 2 + t.offsetHeight * .02 + 8; // + tilt and gold shadow
+      if (left < bannerRight + 4) left = bannerRight + 4; // never on the banner
+      top = Math.max(EDGE, mid - SIZE / 2);
+      // scrolled: step aside before a picture slides under the button
+      if ([].some.call(grid.querySelectorAll('li, .cmp-row img, .inline-story'), function (el) {
+        var r = el.getBoundingClientRect(); return r.width && r.right > left && r.left < left + SIZE && r.top < top + SIZE + 6 && r.bottom > top;
+      })) left = right + GAP;
+    } else {
+      pics.forEach(function (el) { picTop = Math.min(picTop, el.getBoundingClientRect().top); });
+      top = picTop - SIZE - GAP;
+      if (top < EDGE) { top = EDGE; if (picTop < EDGE + SIZE && vw - right > SIZE + GAP) left = right + GAP; }
+    }
+    btn.style.right = 'auto';
+    btn.style.left = Math.round(Math.min(left, vw - SIZE - 6)) + 'px'; btn.style.top = Math.round(top) + 'px';
+  }
+  [].forEach.call(document.querySelectorAll('.lightbox'), function (box) {
+    var go = function () { place(box); }, grid = box.querySelector('.merch-grid');
+    new MutationObserver(go).observe(box, { attributes: true, attributeFilter: ['class'] });
+    box.addEventListener('load', go, true); // pictures that arrive later
+    box.addEventListener('loadedmetadata', go, true);
+    window.addEventListener('resize', go);
+    if (grid) grid.addEventListener('scroll', go, { passive: true });
+    if (window.ResizeObserver) { var ro = new ResizeObserver(go); [].forEach.call(box.querySelectorAll('.merch-grid, .merch-grid ul, figure img, figure video'), function (el) { ro.observe(el); }); }
+    go();
+  });
+})();
+
 // Keep keyboard focus inside an open gallery/video popup (Tab cycles its buttons)
 document.addEventListener('keydown', function (e) {
   if (e.key !== 'Tab') return;

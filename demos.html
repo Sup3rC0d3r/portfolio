@@ -11,7 +11,7 @@
     <link rel="preload" href="fonts/oswald-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/normalize.css" type="text/css">
     <link rel="stylesheet" href="css/responsiveGrid.css" type="text/css">
-    <link rel="stylesheet" href="css/main.css?v=20261224a" type="text/css">
+    <link rel="stylesheet" href="css/main.css?v=20261229a" type="text/css">
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <title>Learning Experiences &amp; Communication | McCrorey Media</title>
     <meta name="description" content="Work samples by Matthew McCrorey: eLearning courses, branding and visual design, video production, web design, and writing.">
@@ -85,6 +85,7 @@
       dialog.script-box::backdrop { background:rgba(18,27,38,.92); }
       dialog.script-box .paper { max-width:none; margin:0; max-height:88vh; overflow:auto; padding:3em 3.2em; }
       dialog.script-box .x { position:absolute; top:-14px; right:-14px; z-index:2; width:44px; height:44px; border-radius:50%; border:0; background:#fff; color:#1f3a52; font-size:26px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; box-shadow:0 2px 8px rgba(0,0,0,.3); }
+      dialog.press-box .x { right:max(-14px, calc(50% - 466px)); } /* beside the clipping (820px wide) */
       .title-block { text-align:center; margin:0 0 2em; }
       .clipping .np-kicker, .clipping .np-head, .clipping .np-deck { text-align:center; }
       .title-block .t { font-weight:700; font-size:1.35em; letter-spacing:.06em; text-transform:uppercase; margin:0; }
@@ -128,19 +129,19 @@
       .merch-grid ul { list-style:none; margin:0; padding:10px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
       .merch-grid li.wide { grid-column:span 2; grid-row:span 2; }
       .merch-compare[hidden] { display:none; }
-      .merch-grid[data-g="kristel"] button img { object-fit:contain; box-shadow:none; }
+      .merch-grid[data-g="kristel"] :is(button, a) img { object-fit:contain; box-shadow:none; }
       .merch-compare .new img:not(.new-logo) { border-radius:6px; }
-      .lightbox figcaption .cap-link { display:inline-block; margin-left:.6em; color:#ffa800; font-weight:700; text-decoration:underline; }
+      .merch-grid a { cursor:pointer; text-decoration:none; }
       .merch-grid[data-g="instagram"] ul, .merch-grid[data-g="kristel"] ul { display:flex; flex-wrap:wrap; justify-content:center; }
       .merch-grid[data-g="instagram"] li { flex:0 0 calc(25% - 11px); } .merch-grid[data-g="kristel"] li { flex:0 0 calc(33% - 11px); }
-      .merch-grid[data-g="instagram"] button img { aspect-ratio:1/1; }
+      .merch-grid[data-g="instagram"] :is(button, a) img { aspect-ratio:1/1; }
       @media (max-width:800px){ .merch-grid[data-g="instagram"] li, .merch-grid[data-g="kristel"] li { flex-basis:calc(50% - 7px); } }
 
-      .merch-grid button { display:block; width:100%; height:100%; padding:0; border:0; background:none; cursor:zoom-in; text-align:left; font:inherit; color:#fff; position:relative; }
-      .merch-grid button img { display:block; width:100%; height:100%; aspect-ratio:4/3; object-fit:cover; border:0; background:none; box-sizing:border-box; max-height:none; box-shadow:0 6px 18px rgba(0,0,0,.4); transition:transform .15s; }
-      .merch-grid button:hover img { outline:none; }
-      .merch-grid button:focus-visible img { outline:4px solid #65b7a7; }
-      .merch-grid button span { position:absolute; left:0; bottom:0; padding:.35em .7em; background:rgba(31,58,82,.85); font-weight:700; }
+      .merch-grid :is(button, a) { display:block; width:100%; height:100%; padding:0; border:0; background:none; cursor:zoom-in; text-align:left; font:inherit; color:#fff; position:relative; }
+      .merch-grid :is(button, a) img { display:block; width:100%; height:100%; aspect-ratio:4/3; object-fit:cover; border:0; background:none; box-sizing:border-box; max-height:none; box-shadow:0 6px 18px rgba(0,0,0,.4); transition:transform .15s; }
+      .merch-grid :is(button, a):hover img { outline:none; }
+      .merch-grid :is(button, a):focus-visible img { outline:4px solid #65b7a7; }
+      .merch-grid :is(button, a) span { position:absolute; left:0; bottom:0; padding:.35em .7em; background:rgba(31,58,82,.85); font-weight:700; }
       .comms-grid { grid-auto-flow:dense; }
       .comms-grid .video-card { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); column-gap:32px; row-gap:0; align-items:start; }
       .video-card .video-frame { position:relative; aspect-ratio:16/9; background:#000; border:6px solid #396890; box-sizing:border-box; }
@@ -168,14 +169,14 @@
       .figure-close { position:absolute; top:10px; right:10px; width:40px; height:40px; border:0; border-radius:50%; background:rgba(18,27,38,.75); color:#fff; font-size:26px; line-height:38px; cursor:pointer; padding:0; z-index:2; }
       .figure-close:hover, .figure-close:focus-visible { background:#65b7a7; }
       .merch-grid h2.grid-title { text-align:center; }
-      .merch-grid button img { transition:transform .25s ease, box-shadow .25s ease, outline-color .25s; box-shadow:0 10px 24px rgba(0,0,0,.45); transform:translateY(0); }
-      .merch-grid button { transition:transform .25s ease; }
-      .merch-grid button:hover, .merch-grid button:focus-visible { transform:translateY(-6px) scale(1.04); z-index:2; }
-      .merch-grid button:hover img, .merch-grid button:focus-visible img { transform:none; box-shadow:0 18px 36px rgba(0,0,0,.55); }
+      .merch-grid :is(button, a) img { transition:transform .25s ease, box-shadow .25s ease, outline-color .25s; box-shadow:0 10px 24px rgba(0,0,0,.45); transform:translateY(0); }
+      .merch-grid :is(button, a) { transition:transform .25s ease; }
+      .merch-grid :is(button, a):hover, .merch-grid :is(button, a):focus-visible { transform:translateY(-6px) scale(1.04); z-index:2; }
+      .merch-grid :is(button, a):hover img, .merch-grid :is(button, a):focus-visible img { transform:none; box-shadow:0 18px 36px rgba(0,0,0,.55); }
       .merch-compare figure { transition:transform .25s ease; }
       .merch-compare .old img, .merch-compare .new img:not(.new-logo) { box-shadow:0 10px 24px rgba(0,0,0,.45); }
       .merch-compare figure:hover { transform:translateY(-6px) scale(1.04); }
-      @media (prefers-reduced-motion: reduce) { .merch-compare .arrow { animation:none; } .merch-grid button img, .merch-compare figure { transition:none; } }
+      @media (prefers-reduced-motion: reduce) { .merch-compare .arrow { animation:none; } .merch-grid :is(button, a) img, .merch-compare figure { transition:none; } }
       .merch-grid .grid-sub { display:table; margin:0 auto 1.1em; padding:.12em .55em .18em; background:#396890; color:#fff; font-family:'Oswald',sans-serif; font-size:1.9em; font-weight:500; line-height:1.15; transform:rotate(-2deg); box-shadow:6px 6px 0 #ffa800; animation:subIn .6s cubic-bezier(.3,1.5,.5,1) both .15s; }
       .merch-grid .grid-sub[hidden] { display:none; }
       .merch-grid .grid-sub .hl, .merch-compare figcaption .hl { color:#ffa800; font-family:inherit !important; font-weight:inherit !important; font-size:inherit !important; }
@@ -190,6 +191,8 @@
       .merch-grid h2.grid-title .hl { color:#ffa800; font-family:inherit !important; font-weight:inherit !important; font-size:inherit !important; }
       @media (min-width:701px){ .merch-grid h2.grid-title { font-size:clamp(2.6em, 5vw, 5.2em); margin-bottom:1.35em; } }
       @media (max-width:700px){ .merch-grid h2.grid-title { font-size:1.7em; } }
+      /* long banners: leave room for the close button, which lines up with the images' right edge */
+      @media (min-width:801px){ .merch-grid[data-g="instagram"] h2.grid-title { font-size:min(5.2em, calc((100vw - 316px) / 16.5)); } .merch-grid[data-g="kristel"] h2.grid-title { font-size:min(5.2em, calc((89vw - 268px) / 14.3)); } }
       @media (prefers-reduced-motion: reduce) { .merch-grid h2.grid-title { animation:none !important; } }
       .merch-compare.no-old figcaption { display:none; }
       .lightbox, .lightbox * { -webkit-user-select:none; user-select:none; -webkit-user-drag:none; }
@@ -215,25 +218,20 @@
       .merch-compare .cmp-vibe h3 { display:inline-block; margin:0 0 .35em; padding:.05em .45em .1em; background:#396890; color:#fff; font-family:'Oswald',sans-serif; font-weight:500; font-size:1.05em; }
       .merch-compare .cmp-vibe p { margin:0; line-height:1.5; max-width:none; color:#e9eef3; }
       .merch-compare .cmp-item { margin-bottom:10px; }
-      /* BCAT popup: logo + story on the left, merch on the right */
-      @media (min-width:901px){
-        .merch-grid[data-g="bcat"] { grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr); column-gap:34px; align-items:start; }
-        .lightbox.grid .merch-grid[data-g="bcat"] { display:grid; }
-        .merch-grid[data-g="bcat"] > h2, .merch-grid[data-g="bcat"] > .grid-sub { grid-column:1 / -1; }
-        .merch-grid[data-g="bcat"] > .merch-compare { grid-column:1; position:sticky; top:0; }
-        .merch-grid[data-g="bcat"] > ul { grid-column:2; grid-template-columns:repeat(3,1fr); padding-top:0; }
-        .merch-grid[data-g="bcat"] > .merch-compare { position:static; align-self:stretch; display:flex; flex-direction:column; }
-        .merch-grid[data-g="bcat"] > .merch-compare .inline-story { flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:26px 28px; }
-        .merch-grid[data-g="bcat"] > .merch-compare .inline-story > div { margin-bottom:0; }
-      }
-      .merch-grid[data-g="bcat"] button img { aspect-ratio:4/5; }
-      .merch-grid[data-g="bcat"] .merch-compare img { height:min(22vh,200px); }
-      .merch-compare .inline-story { display:block; width:auto; margin:14px 0 0; padding:16px 20px; background:#1d2a3a; border-top:5px solid #ffa800; text-align:left; -webkit-user-select:text; user-select:text; }
-      .merch-compare .inline-story * { -webkit-user-select:text; user-select:text; }
-      .merch-compare .inline-story > div { opacity:1; transform:none; margin-bottom:12px; }
-      .merch-compare .inline-story > div:last-child { margin-bottom:0; }
-      .merch-compare .inline-story .st-vibe { padding-bottom:12px; }
-      .merch-compare .inline-story p { font-size:.95em; line-height:1.5; }
+      /* BCAT popup, top to bottom: title, logo, merch photos, story */
+      .merch-grid[data-g="bcat"] { --g:clamp(36px,6vh,68px); } /* same clear space above the cat's ears and below the letters */
+      .merch-grid[data-g="bcat"] h2.grid-title { margin-bottom:var(--g); }
+      .merch-grid[data-g="bcat"] > .merch-compare { gap:0; margin:0 0 calc(var(--g) - 13px); }
+      @media (min-width:701px){ .merch-grid[data-g="bcat"] ul { grid-template-columns:repeat(3,1fr); } }
+      @media (min-width:1101px){ .merch-grid[data-g="bcat"] ul { grid-template-columns:repeat(6,1fr); } .merch-grid > .inline-story { grid-template-columns:repeat(3,1fr); gap:0 34px; padding:22px 28px 24px; } }
+      .merch-grid[data-g="bcat"] :is(button, a) img { aspect-ratio:4/5; }
+      .merch-grid[data-g="bcat"] .merch-compare img { height:clamp(180px,26vh,320px); max-width:80vw; }
+      @media (max-width:700px){ .merch-grid[data-g="bcat"] .merch-compare img { height:180px; } }
+      .merch-grid > .inline-story { width:auto; margin:14px 10px 10px; padding:16px 20px; background:#1d2a3a; border-top:5px solid #ffa800; text-align:left; -webkit-user-select:text; user-select:text; }
+      .merch-grid > .inline-story * { -webkit-user-select:text; user-select:text; }
+      .merch-grid > .inline-story > div { opacity:1; transform:none; }
+      @media (min-width:1101px){ .merch-grid > .inline-story .st-vibe { grid-column:auto; padding-bottom:0; border-bottom:0; } }
+      .merch-grid > .inline-story p { font-size:.95em; line-height:1.5; }
       /* logo story focus box */
       .merch-compare .cmp-item { cursor:pointer; padding:10px 18px 8px; transition:background .2s, opacity .3s, filter .3s, transform .2s; }
       .merch-compare .cmp-item:hover, .merch-compare .cmp-item:focus-visible { background:none; transform:none; }
@@ -254,6 +252,7 @@
       .story-panel * { -webkit-user-select:text; user-select:text; }
       .story-close { position:absolute; top:8px; right:10px; width:44px; height:44px; padding:0; margin:0; border:0; background:none; color:#fff; font-size:2em; line-height:1; cursor:pointer; }
       .story-close:hover, .story-close:focus-visible { background:#65b7a7; }
+      @media (min-width:801px){ .story-close { top:28px; right:34px; } } /* level with the name banner, on the text's right edge */
       .story-name { display:table; margin:4px auto 38px; padding:.08em .5em .12em; background:#396890; color:#fff; font-family:'Oswald',sans-serif; font-weight:500; font-size:1.7em; transform:rotate(-2deg); box-shadow:6px 6px 0 #ffa800; }
       .story-logos { margin:0 0 30px; }
       .story-logos .cmp-row { opacity:0; }
@@ -427,35 +426,35 @@
 
     <div class="comms-grid" aria-live="polite">
       <div class="col span_1_of_3" data-type="graphics">
-        <a href="images/comms/kristel-lawn-sign.png" data-gallery="kristel"><img loading="lazy" src="images/web/card-kristel-brand-560.webp" srcset="images/web/card-kristel-brand-560.webp 560w, images/web/card-kristel-brand-900.webp 900w, images/web/card-kristel-brand-1200.webp 1200w" sizes="(min-width: 801px) 310px, 94vw" width="1200" height="900" alt="Kristel Porter campaign branding: website, lawn sign, and sticker" class="poster" decoding="async"></a>
+        <a href="images/comms/kristel-lawn-sign.png" data-gallery="kristel"><img loading="lazy" src="images/web/card-kristel-brand-hq-620.webp" srcset="images/web/card-kristel-brand-hq-464.webp 464w, images/web/card-kristel-brand-hq-620.webp 620w, images/web/card-kristel-brand-hq-800.webp 800w, images/web/card-kristel-brand-hq-1200.webp 1200w" sizes="(min-width: 801px) 311px, 94vw" width="1200" height="900" alt="Kristel Porter campaign branding: website, lawn sign, and sticker" class="poster" decoding="async"></a>
         <h2>Campaign Branding | Kristel Porter for City Council</h2>
                 <p class="demo">I was Senior Digital Communications Consultant for Kristel Porter's 2021 Ward 5 City Council campaign. I designed the logo, lawn signs, and sticker in Adobe Illustrator. Bold red lettering and a leaf mark became the campaign's look. The sticker carried the "Unapologetically Northside" message and a QR code to the website. Signs, sticker, website, and video all wore one brand.</p>
                 <a class="button demo" href="images/comms/kristel-lawn-sign.png" data-gallery="kristel"> See the brand </a>
       </div>
 
       <div class="col span_1_of_3" data-type="graphics">
-        <a href="images/comms/ig-1.jpg" data-gallery="instagram"><img loading="lazy" src="images/web/card-instagram-560.webp" srcset="images/web/card-instagram-560.webp 560w, images/web/card-instagram-900.webp 900w, images/web/card-instagram-1200.webp 1200w" sizes="(min-width: 801px) 310px, 62vw" width="1200" height="900" alt="Six Instagram posts from the Northsiders for Kristel campaign" class="poster" decoding="async"></a>
+        <a href="images/comms/ig-1.jpg" data-gallery="instagram"><img loading="lazy" src="images/web/card-instagram-hq-620.webp" srcset="images/web/card-instagram-hq-464.webp 464w, images/web/card-instagram-hq-620.webp 620w, images/web/card-instagram-hq-800.webp 800w" sizes="(min-width: 801px) 311px, 48vw" width="1200" height="900" alt="Six Instagram posts from the Northsiders for Kristel campaign" class="poster" decoding="async"></a>
         <h2>Instagram Posts | Northsiders for Kristel</h2>
                 <p class="demo">I shaped the campaign's Instagram strategy. The feed mixed donation asks, event invites, volunteer thank-yous, and press. Every post wore the same red and gold, so each one read as Kristel at a glance. QR codes sent people straight to donate or request a yard sign.</p>
                 <a class="button demo" href="images/comms/ig-1.jpg" data-gallery="instagram"> See the posts </a>
       </div>
 
       <div class="col span_1_of_3" data-type="graphics">
-        <a href="images/comms/bcat16-logo.png" data-gallery="bcat"><img loading="lazy" src="images/web/card-bcat-600.webp" width="600" height="450" alt="BCAT 16 logo: a cat whose body forms the letters BCAT 16" class="poster"></a>
+        <a href="images/comms/bcat16-logo.png" data-gallery="bcat"><img loading="lazy" src="images/web/card-bcat-hq-620.webp" srcset="images/web/card-bcat-hq-464.webp 464w, images/web/card-bcat-hq-620.webp 620w, images/web/card-bcat-hq-800.webp 800w" sizes="(min-width: 801px) 311px, 48vw" width="1200" height="900" alt="BCAT 16 logo: a cat whose body forms the letters BCAT 16" class="poster"></a>
         <h2>Community TV Rebrand | BCAT 16</h2>
                 <p class="demo">At BCAT 16, Bloomington's community access TV station, I refreshed the brand. New logo. New motto: "Made Together. Watched Locally." The logo is a cat whose body spells BCAT 16. Friendly and memorable. I also ran promotional events that brought people into the station. Membership grew 20%. Member participation grew 35%. A clear brand and good events build real community.</p>
                 <a class="button demo" href="images/comms/bcat16-logo.png" data-gallery="bcat"> See the logo and merch </a>
       </div>
 
       <div class="col span_1_of_3" data-type="graphics">
-        <a href="images/comms/card-logos-v2.jpg" data-gallery="logos"><img loading="lazy" src="images/web/card-logos-v2-560.webp" srcset="images/web/card-logos-v2-560.webp 560w, images/web/card-logos-v2-900.webp 900w, images/web/card-logos-v2-1200.webp 1200w" sizes="(min-width: 801px) 310px, 62vw" width="1200" height="900" alt="Logo redesigns, before and after: Kristel Porter, BCAT 16, and the Minnesota Department of Corrections" class="poster"></a>
+        <a href="images/comms/card-logos-v2.jpg" data-gallery="logos"><img loading="lazy" src="images/web/card-logos-hq-620.webp" srcset="images/web/card-logos-hq-464.webp 464w, images/web/card-logos-hq-620.webp 620w, images/web/card-logos-hq-800.webp 800w" sizes="(min-width: 801px) 311px, 48vw" width="1200" height="900" alt="Logo redesigns, before and after: Kristel Porter, BCAT 16, and the Minnesota Department of Corrections" class="poster"></a>
         <h2>Logo Design | Before &amp; After</h2>
                 <p class="demo">Three rebrands, side by side. Kristel Porter's crowded crest became a clean wordmark with a leaf, bold enough to read from a passing car. BCAT's old cat became a single-line cat whose body spells BCAT 16. The Minnesota Department of Corrections' thin script and curved letters became a bold DOC mark beside a gold Minnesota. Each new logo is simpler and holds up small on a sticker or big on a sign.</p>
                 <a class="button demo" href="images/comms/card-logos-v2.jpg" data-gallery="logos"> See before and after </a>
       </div>
 
       <div class="col span_1_of_3 span-all span-two" data-type="graphics">
-        <a href="demos/kristel-site/index.html"><img loading="lazy" src="images/web/card-kristel-site-wide-560.webp" srcset="images/web/card-kristel-site-wide-560.webp 560w, images/web/card-kristel-site-wide-900.webp 900w, images/web/card-kristel-site-wide-1200.webp 1200w" sizes="(min-width: 801px) 710px, 62vw" width="1200" height="900" alt="The Kristel Porter campaign website, Unapologetically Northside, shown in a desktop browser and on a phone" class="poster" decoding="async"></a>
+        <a href="demos/kristel-site/index.html"><img loading="lazy" src="images/web/card-kristel-site-hq-1420.webp" srcset="images/web/card-kristel-site-hq-564.webp 564w, images/web/card-kristel-site-hq-1064.webp 1064w, images/web/card-kristel-site-hq-1420.webp 1420w, images/web/card-kristel-site-hq-1780.webp 1780w" sizes="(min-width: 801px) 712px, 48vw" width="1200" height="900" alt="The Kristel Porter campaign website, Unapologetically Northside, shown in a desktop browser and on a phone" class="poster" decoding="async"></a>
         <h2>Campaign Website | Northsiders for Kristel</h2>
                 <p class="demo"><strong>My role:</strong> Senior Digital Communications Consultant for Kristel Porter's 2021 Ward 5 City Council campaign. <strong>What I did:</strong> I led the Wix redesign into a modern, mobile-friendly site. I upgraded its branding and organization, designed the new logo, brought professional consistency to every page, and put the highest-impact pages and buttons first. The home page leads with "Unapologetically Northside" and three clear asks: Join Us, Donate, and Get a Lawn Sign. Every QR code on a sticker or post landed somewhere that worked on a phone. I also advised the campaign on messaging and on Facebook and Instagram strategy. <strong>The result:</strong> Kristel finished 78 votes short of unseating an incumbent with far more name recognition and money.</p>
                 <a class="button demo" href="demos/kristel-site/index.html"> Visit the site </a>
@@ -684,18 +683,18 @@
      ,
         logos: [],
         kristel: [
-          { src: 'images/comms/kristel-website.jpg', alt: 'The Kristel Porter campaign website home page', title: 'Website' },
+          { src: 'images/comms/kristel-website.jpg', alt: 'The Kristel Porter campaign website home page', title: 'Website', go: 'demos/kristel-site/index.html', goNote: 'Opens the campaign site', sameTab: true },
           { src: 'images/comms/kristel-lawn-sign.png', alt: 'Kristel Porter for Ward 5 City Council lawn sign', title: 'Lawn sign' },
           { src: 'images/comms/kristel-sticker.png', alt: 'Round Kristel Porter campaign sticker reading Unapologetically Northside, with a QR code', title: 'Sticker' }
         ],
         instagram: [
-          { src: 'images/comms/ig-1.jpg', alt: 'Northsiders for Kristel post: Kick in $5, with a QR code to donate', title: 'Kick in $5' },
-          { src: 'images/comms/ig-2.jpg', alt: 'Volunteers with a Vote Kristel Porter Ward 5 City Council sign', title: 'Volunteers' },
-          { src: 'images/comms/ig-3.jpg', alt: 'Event invite: meet Kristel Porter, Thursday, October 14th at Utepils Brewing', title: 'Meet Kristel invite' },
-          { src: 'images/comms/ig-4.jpg', alt: 'Kristel Porter in a campaign T-shirt beside a lawn sign, with a child', title: 'On the trail' },
-          { src: 'images/comms/ig-5.jpg', alt: 'Supporters holding Kristel Porter signs overhead, seen from below', title: 'Sign crew' },
-          { src: 'images/comms/ig-6.jpg', alt: 'Star Tribune endorsement headline naming Kristel Porter for the Fifth Ward', title: 'Star Tribune endorsement', link: 'https://www.startribune.com/for-needed-change-on-the-north-side-latrisha-vetaw-in-fourth-ward-and-kristel-porter-in-fifth/600105986', linkText: 'Read the Star Tribune article' },
-          { src: 'images/comms/ig-7.jpg', alt: 'Thank-you post for doorknockers, with a QR code to request a yard sign', title: 'Doorknocker thank-you' }
+          { src: 'images/comms/ig-1.jpg', alt: 'Northsiders for Kristel post: Kick in $5, with a QR code to donate', title: 'Kick in $5', go: 'https://www.instagram.com/p/CVbVqm6FT13/', goNote: 'Opens the Instagram post in a new tab' },
+          { src: 'images/comms/ig-2.jpg', alt: 'Volunteers with a Vote Kristel Porter Ward 5 City Council sign', title: 'Volunteers', go: 'https://www.instagram.com/p/CVx2HJ_l1Cd/', goNote: 'Opens the Instagram post in a new tab' },
+          { src: 'images/comms/ig-3.jpg', alt: 'Event invite: meet Kristel Porter, Thursday, October 14th at Utepils Brewing', title: 'Meet Kristel invite', go: 'https://www.instagram.com/p/CVBUNtwFFl6/', goNote: 'Opens the Instagram post in a new tab' },
+          { src: 'images/comms/ig-4.jpg', alt: 'Kristel Porter in a campaign T-shirt beside a lawn sign, with a child', title: 'On the trail', go: 'https://www.instagram.com/p/CTspFr8lYje/', goNote: 'Opens the Instagram post in a new tab' },
+          { src: 'images/comms/ig-5.jpg', alt: 'Supporters holding Kristel Porter signs overhead, seen from below', title: 'Sign crew', go: 'https://www.instagram.com/p/CR9KGLPr0nN/', goNote: 'Opens the Instagram post in a new tab' },
+          { src: 'images/comms/ig-6.jpg', alt: 'Star Tribune endorsement headline naming Kristel Porter for the Fifth Ward', title: 'Star Tribune endorsement', go: 'https://www.startribune.com/for-needed-change-on-the-north-side-latrisha-vetaw-in-fourth-ward-and-kristel-porter-in-fifth/600105986', goNote: 'Opens the Star Tribune article in a new tab' },
+          { src: 'images/comms/ig-7.jpg', alt: 'Thank-you post for doorknockers, with a QR code to request a yard sign', title: 'Doorknocker thank-you', go: 'https://www.instagram.com/p/CVMIFZMs4mv/', goNote: 'Opens the Instagram post in a new tab' }
         ]
       };
       // Pick 6 at random once per page load. Photos that share an `alike` tag never show together.
@@ -707,26 +706,28 @@
       var titles = { bcat: 'BCAT 16: Logo and Merch', instagram: 'Northsiders for Kristel: |Instagram posts', kristel: 'Kristel Porter: campaign branding', logos: 'Logo Design' };
       var subs = { logos: 'Before &amp; After<small>Hover over a logo pair to see its story</small>' };
       var compares = {
-        bcat: [{ old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/comms/bcat16-logo.png', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: BCAT 16', light: true, inlineStory: true }],
+        bcat: [{ old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/web/bcat16-logo-1200.webp', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: BCAT 16', light: true, inlineStory: true }],
         logos: [{ old: 'images/comms/kristel-old-logo.png', oldAlt: 'The old Kristel Porter logo: a crest with Ward 5, Kristel Porter on a banner, and Minneapolis', src: 'images/comms/kristel-lawn-sign.png', alt: 'The new Kristel Porter logo on the Ward 5 City Council lawn sign', cap: 'After: Kristel Porter', story: {"vibe": "The old crest gave off cop-badge vibes: a shield shape, a stiff banner, and an official, guarded feel. The new mark is open, warm, and green at heart, with a leaf that speaks to the environment and the community she wanted to serve.", "challenge": "Kristel ran on community and the environment, but the crest said “law and order.” Voters met it on lawn signs and stickers, so the logo was often the first and only impression. A badge look sent the wrong message before anyone heard hers, and its small type blurred from a moving car.", "solution": "I rebuilt the brand around her name in a strong, friendly serif and a deep campaign red, topped with a simple leaf. The leaf carries the environmental and community message in one glance. The mark scales from a lawn sign to an Instagram post, so the website, stickers, and social posts all look like one campaign. That clear, consistent look helped her come across as ready to lead, and the campaign earned the Star Tribune’s endorsement."} }, { old: 'images/comms/bcat-old-logo.png', oldAlt: 'The old BCAT logo, a black cat beside the letters BCAT', src: 'images/comms/bcat16-logo.png', alt: 'The new BCAT 16 logo: a cat whose body forms the letters BCAT 16', cap: 'After: BCAT 16', light: true, story: {"vibe": "The old logo was a spooky black cat with glowing eyes, more Halloween than hometown TV. The new cat is a friendly neighborhood cat: a clean white outline with a relaxed pose whose body forms the letters, and the 16 ties it to the channel.", "challenge": "Bloomington Community Access TV wanted neighbors to walk in, volunteer, and make shows. A spooky cat kept people at arm’s length and made the station feel odd instead of open. The heavy black shape was also hard to reproduce in one color, and the logo never named the channel.", "solution": "I redrew the cat as one clean, friendly line that becomes “BCAT 16,” built to work in a single color on air, on mic flags, and on merch. I paired it with a new motto: “Made Together. Watched Locally.” The station now felt welcoming and as professional as its programming. Membership grew 20%, and member participation rose 35%."} }, { old: 'images/comms/doc-old-logo.png', oldAlt: 'The old Minnesota Department of Corrections logo: blue script text beside curved D O C letters', src: 'images/comms/doc-seal-logo.png', alt: 'The new Minnesota Department of Corrections logo: a round blue and gold seal with the state shape and the word Corrections across the middle', cap: 'After: Minnesota DOC', light: true, story: {"vibe": "The original logo looked like a pair of handcuffs: curved letters linked around the O like cuffs locked shut. The bold DOC block that followed was strong but cold, like a generic badge. The new seal feels official, steady, and rooted in Minnesota.", "challenge": "The department’s mission is rehabilitation: helping people return to their communities and not to crime and prison. A logo that looked like handcuffs said the opposite. It framed the agency as punishment only, and that undercut trust with staff, partners, families, and the people in its care.", "solution": "I built the new logo on the Great Seal of the State of Minnesota, with the state shape in gold and CORRECTIONS on a bold band. It shows a public agency that serves all Minnesotans, not a pair of cuffs. It reads as official right away, supports the message of rehabilitation and reducing recidivism, and holds up on uniforms, documents, and signage."}, mid: 'images/comms/doc-mid-logo.png', midAlt: 'The second Minnesota Department of Corrections logo: bold DOC letters beside a gold Minnesota shape' }]
       };
       var cmp = grid.querySelector('.merch-compare'), gridTitle = grid.querySelector('.grid-title');
       var lastFocus = null, gridFocus = null, items = null, idx = 0, buttons = [];
       var prevBtn = box.querySelector('.lightbox-nav.prev'), nextBtn = box.querySelector('.lightbox-nav.next');
       function openBox() { lastFocus = document.activeElement; box.classList.add('open'); document.body.style.overflow = 'hidden'; }
+      // Items with `go` are links: the photo opens that address and is never enlarged
+      function zoomable() { return items.filter(function (x) { return !x.go; }); }
       function single(it) {
         img.src = it.src; img.alt = it.alt;
-        cap.textContent = it.title + (items && box.classList.contains('has-grid') ? '  (' + (idx + 1) + ' of ' + items.length + ')' : '');
-        if (it.link) { var la = document.createElement('a'); la.href = it.link; la.target = '_blank'; la.rel = 'noopener'; la.className = 'cap-link'; la.textContent = it.linkText || 'Read more'; la.addEventListener('click', function (e) { e.stopPropagation(); }); cap.appendChild(document.createTextNode(' ')); cap.appendChild(la); }
+        cap.textContent = it.title + (items && box.classList.contains('has-grid') ? '  (' + (zoomable().indexOf(it) + 1) + ' of ' + zoomable().length + ')' : '');
         box.classList.remove('grid');
       }
-      function step(d) { if (!items) return; idx = (idx + d + items.length) % items.length; gridFocus = buttons[idx]; single(items[idx]); }
+      function step(d) { if (!items) return; do { idx = (idx + d + items.length) % items.length; } while (items[idx].go); gridFocus = buttons[idx]; single(items[idx]); }
       function toGrid() { box.classList.add('grid'); img.src = ''; if (gridFocus) gridFocus.focus(); }
       function inSingleFromGrid() { return box.classList.contains('has-grid') && !box.classList.contains('grid'); }
       function openGrid(set, key) {
         grid.setAttribute('data-g', key || ''); if (titles[key]) { var tw, tl; if (titles[key].indexOf('|') > -1) { tw = [titles[key].split('|')[0].trim()]; tl = titles[key].split('|')[1]; } else { tw = titles[key].split(' '); tl = tw.pop(); } gridTitle.textContent = tw.join(' ') + ' '; if (true) { var th = document.createElement('span'); th.className = 'hl'; th.textContent = tl; gridTitle.appendChild(th); } else gridTitle.textContent = titles[key]; }
         var sub = grid.querySelector('.grid-sub'); if (!sub) { sub = document.createElement('p'); sub.className = 'grid-sub'; gridTitle.insertAdjacentElement('afterend', sub); }
         sub.innerHTML = subs[key] || ''; sub.hidden = !subs[key];
+        var oldStory = grid.querySelector('.inline-story'); if (oldStory) oldStory.remove();
         var c = compares[key]; cmp.hidden = !c; cmp.innerHTML = ''; cmp.classList.toggle('no-old', key === 'bcat');
         (c || []).forEach(function (r) {
           var row = document.createElement('div'); row.className = 'cmp-row';
@@ -739,17 +740,24 @@
           cmp.appendChild(item);
           if (r.inlineStory) { var bs = (compares.logos[1] || {}).story; if (bs) { var sd = document.createElement('div'); sd.className = 'story-text inline-story';
             [['Design Considerations', bs.vibe, 'vibe'], ['Challenge', bs.challenge, 'ch'], ['Solution', bs.solution, 'sol']].forEach(function (cs) { var d = document.createElement('div'), h = document.createElement('h4'), pp = document.createElement('p'); d.className = 'st-' + cs[2]; h.textContent = cs[0]; pp.textContent = cs[1]; d.appendChild(h); d.appendChild(pp); sd.appendChild(d); });
-            cmp.appendChild(sd); } }
+            grid.appendChild(sd); } } // below the photos
         });
         items = set; buttons = []; list.innerHTML = '';
         set.forEach(function (it, i) {
-          var li = document.createElement('li'); if (it.wide) li.className = 'wide'; var b = document.createElement('button'), im = document.createElement('img'), sp = document.createElement('span');
-          b.type = 'button'; im.src = it.thumb || it.src; im.alt = it.alt; sp.textContent = it.title;
+          var li = document.createElement('li'); if (it.wide) li.className = 'wide'; var b = document.createElement(it.go ? 'a' : 'button'), im = document.createElement('img'), sp = document.createElement('span');
+          im.src = it.thumb || it.src; im.alt = it.alt; sp.textContent = it.title;
           b.appendChild(im); b.appendChild(sp); li.appendChild(b); list.appendChild(li);
           buttons.push(b);
+          if (it.go) {
+            b.href = it.go; b.setAttribute('aria-label', it.title + '. ' + it.alt + '. ' + it.goNote);
+            if (!it.sameTab) { b.target = '_blank'; b.rel = 'noopener'; }
+            var ar = document.createElement('b'); ar.setAttribute('aria-hidden', 'true'); ar.textContent = it.sameTab ? '\u00a0\u2192' : '\u00a0\u2197\uFE0E'; sp.appendChild(ar);
+            return;
+          }
+          b.type = 'button';
           b.addEventListener('click', function (e) { e.stopPropagation(); gridFocus = b; idx = i; single(it); closeBtn.focus(); });
         });
-        box.classList.add('grid', 'has-grid'); openBox(); closeBtn.focus();
+        box.classList.add('grid', 'has-grid'); openBox(); grid.scrollTop = 0; closeBtn.focus();
       }
       var storyBox = document.createElement('div'); storyBox.className = 'story-box'; storyBox.hidden = true;
       storyBox.innerHTML = '<div class="story-panel" role="dialog" aria-modal="true" aria-label="Logo story"><button type="button" class="story-close" aria-label="Close story">&times;</button><h3 class="story-name"></h3><div class="story-logos merch-compare"></div><div class="story-text"></div></div>';
@@ -949,6 +957,7 @@
         if (!e.target.closest) return;
         var col = e.target.closest('.col'), a = e.target.closest(SEL);
         var g = (a && a.closest('.work-group')) || (col && col.querySelector(SEL) && col.closest('.work-group'));
+        if (!g && a && a.closest('.lightbox')) g = document.getElementById('communications'); // the Website photo in the branding gallery
         if (g) { try { sessionStorage.setItem('kpFrom', g.id); } catch (err) {} }
       }, true);
       var ret; try { ret = sessionStorage.getItem('kpReturn'); sessionStorage.removeItem('kpReturn'); } catch (err) {}
