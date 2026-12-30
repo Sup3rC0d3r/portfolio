@@ -53,16 +53,23 @@
     .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:1.6%; }
     .stat { position:relative; overflow:hidden; background:#fff; border-top:6px solid #396890; padding:1.1em 1.3em 1.5em; box-shadow:0 4px 14px rgba(31,58,82,.10); transition:transform .25s ease, box-shadow .25s ease; }
     .stat:hover { transform:translateY(-4px); box-shadow:0 12px 28px rgba(31,58,82,.18); }
-    .stat b { display:block; font-family:'Oswald',sans-serif; font-weight:700; font-size:3.6em; line-height:1; color:#396890; margin-bottom:.15em; font-variant-numeric:tabular-nums; transform-origin:left center; }
+    .stat b { display:block; font-family:'Oswald',sans-serif; font-weight:700; font-size:3.2em; font-size:min(3.2em, 15.4cqi); line-height:1; color:#396890; font-variant-numeric:tabular-nums; transform-origin:left center; }
     .stat b .sfx { font:inherit !important; line-height:inherit !important; color:#ffa800; }
+    /* Number on the left, its phrase beside it in two lines, the sentences underneath. Sizes follow the card width so the phrase stays on two lines. */
+    .stat { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; align-content:start; column-gap:.8em; container-type:inline-size; }
+    .stat b { white-space:nowrap; }
+    .stat b::before { content:attr(data-full); display:block; height:0; visibility:hidden; } /* holds the final width while the number counts up */
+    .stat .stat-label { font-family:'Oswald',sans-serif; font-weight:500; font-size:1.2em; font-size:min(1.2em, 5.8cqi); line-height:1.25; color:#396890; }
+    .stat p { grid-column:1 / -1; margin:.75em 0 0; max-width:none; }
     .stat::after { content:""; position:absolute; left:0; bottom:0; height:6px; width:100%; background:#ffa800; transform:scaleX(0); transform-origin:left; transition:transform 1.8s cubic-bezier(.2,.7,.2,1); }
     .stat.counted::after { transform:scaleX(1); }
     .stat.counted b { animation:statPop .5s cubic-bezier(.3,1.6,.5,1) 1.45s; }
-    @keyframes statPop { 45% { transform:scale(1.18); } }
+    @keyframes statPop { 45% { transform:scale(1.08); } }
     .connect-end { text-align:center; background:#fff; margin:1.6%; padding:34px 24px 40px; }
     .connect-end p { font-family:'Oswald',sans-serif; font-size:1.9em; color:#1f3a52; margin:0 auto .6em; max-width:none; }
     .connect-end p .hl { color:#ffa800; font:inherit; }
-    @media only screen and (max-width:900px) { .connect-wrap { grid-template-columns:1fr; padding:28px 22px; } .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media only screen and (max-width:1000px) { .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media only screen and (max-width:900px) { .connect-wrap { grid-template-columns:1fr; padding:28px 22px; } }
     @media only screen and (max-width:650px) { .connect-pitch h2 { font-size:2em; } .stats { grid-template-columns:1fr; } .big-li { font-size:1.15em; } }
     @media (prefers-reduced-motion: reduce) { .stat, .stat::after, .li-card { transition:none; } .stat.counted b { animation:none; } }
   </style>
@@ -114,12 +121,12 @@
 
     <h2 class="stats-title">By the <span class="hl">numbers</span></h2>
     <div class="stats">
-      <div class="stat"><b data-count="25" data-suffix="+">25+</b>years designing and building digital media experiences across platforms, mediums, and channels for healthcare, manufacturing, nonprofits, government, and campaigns</div>
-      <div class="stat"><b data-count="150" data-suffix="+">150+</b>digital learning and communication experiences created for healthcare, manufacturing, education, nonprofits, and government</div>
-      <div class="stat"><b data-count="4178">4,178</b>professional caregivers trained on a new statewide orientation within 12 months, and the caregivers who took it responded with overwhelmingly positive feedback</div>
-      <div class="stat"><b data-count="35" data-prefix="+" data-suffix="%">+35%</b>more member participation at BCAT 16 after the rebrand I led, along with 20% growth in membership</div>
-      <div class="stat"><b data-count="125">125</b>people at the Sunday Assembly (Minneapolis) launch I promoted as media director and event coordinator for the local chapter</div>
-      <div class="stat"><b data-count="50" data-suffix="K">50K</b>my first trail ultramarathon in 2026. That&#39;s more than 31 miles in the woods. I finish what I start.</div>
+      <div class="stat"><b data-full="25+" data-count="25" data-suffix="+">25+</b> <span class="stat-label">years in<br>digital media.</span><p>I design and build experiences across platforms, mediums, and channels for healthcare, manufacturing, nonprofits, government, and campaigns.</p></div>
+      <div class="stat"><b data-full="180+" data-count="180" data-suffix="+">180+</b> <span class="stat-label">videos, courses,<br>and campaigns.</span><p>I help people learn and deliver messages that move. I've designed solutions in healthcare, manufacturing, education, nonprofits, and government.</p></div>
+      <div class="stat"><b data-full="4,178" data-count="4178">4,178</b> <span class="stat-label">caregivers trained<br>within 12 months.</span><p>These professional caregivers took a new statewide orientation, and they responded with overwhelmingly positive feedback.</p></div>
+      <div class="stat"><b data-full="20%" data-count="20" data-suffix="%">20%</b> <span class="stat-label">growth in<br>paid memberships.</span><p>The BCAT 16 rebrand I led drove that growth. It also raised participation 35%, with more people taking classes and renting space and equipment.</p></div>
+      <div class="stat"><b data-full="125" data-count="125">125</b> <span class="stat-label">people at<br>the launch.</span><p>I promoted Sunday Assembly's Minneapolis launch as media director and event coordinator for the local chapter.</p></div>
+      <div class="stat"><b data-full="50K" data-count="50" data-suffix="K">50K</b> <span class="stat-label">my first trail<br>ultramarathon.</span><p>I ran those 50 kilometers in 2026. That's more than 31 miles in the woods. I finish what I start.</p></div>
     </div>
 
     <div class="connect-end">
@@ -140,7 +147,8 @@
         var end = +el.getAttribute('data-count'), dur = 1800, t0 = null;
         el.parentNode.classList.add('counted');
         if (reduce) { render(el, end); return; }
-        function tick(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / dur, 1); render(el, end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); }
+        el.style.width = el.getBoundingClientRect().width + 'px'; // keeps the phrase still while the digits change
+        function tick(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / dur, 1); render(el, end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); else el.style.width = ''; }
         requestAnimationFrame(tick);
       }
       stats.forEach(function (el) { render(el, +el.getAttribute('data-count')); });

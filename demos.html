@@ -21,15 +21,21 @@
     <style>
       .stats, .feature { clear: both; margin: 1.6%; box-sizing: border-box; }
       .stats { display: flex; flex-wrap: wrap; gap: 16px; }
-      .stat { flex: 1 1 200px; position: relative; overflow: hidden; background: #fff; border-top: 6px solid #396890; padding: 1.1em 1.3em 1.5em; box-shadow: 0 4px 14px rgba(31,58,82,.10); transition: transform .25s ease, box-shadow .25s ease; }
+      .stat { flex: 1 1 300px; position: relative; overflow: hidden; background: #fff; border-top: 6px solid #396890; padding: 1.1em 1.3em 1.5em; box-shadow: 0 4px 14px rgba(31,58,82,.10); transition: transform .25s ease, box-shadow .25s ease; }
       .stat:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(31,58,82,.18); }
-      .stat b { display: block; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 3.6em; line-height: 1; letter-spacing: -.01em; color: #396890; margin-bottom: .15em; font-variant-numeric: tabular-nums; }
+      .stat b { display: block; font-family: 'Oswald', sans-serif; font-weight: 700; font-size:3.2em; font-size:min(3.2em, 15.4cqi); line-height: 1; letter-spacing: -.01em; color: #396890; font-variant-numeric: tabular-nums; }
       .stat b .sfx { font: inherit !important; line-height: inherit !important; color: #ffa800; }
+      /* Number on the left, its phrase beside it in two lines, the sentences underneath. Sizes follow the card width so the phrase stays on two lines. */
+      .stat { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; align-content:start; column-gap:.8em; container-type:inline-size; }
+      .stat b { white-space:nowrap; }
+      .stat b::before { content:attr(data-full); display:block; height:0; visibility:hidden; } /* holds the final width while the number counts up */
+      .stat .stat-label { font-family:'Oswald',sans-serif; font-weight:500; font-size:1.2em; font-size:min(1.2em, 5.8cqi); line-height:1.25; color:#396890; }
+      .stat p { grid-column:1 / -1; margin:.75em 0 0; max-width:none; }
       .stat::after { content: ""; position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: #ffa800; transform: scaleX(0); transform-origin: left; transition: transform 1.8s cubic-bezier(.2,.7,.2,1); }
       .stat.counted::after { transform: scaleX(1); }
       .stat b { transform-origin: left center; }
       .stat.counted b { animation: statPop .5s cubic-bezier(.3,1.6,.5,1) 1.45s; }
-      @keyframes statPop { 45% { transform: scale(1.18); } }
+      @keyframes statPop { 45% { transform: scale(1.08); } }
       @media (prefers-reduced-motion: reduce) { .stat, .stat::after { transition: none; } .stat.counted b { animation: none; } }
       .feature { background: #fff; padding: 1.5em 2em 2em; }
 
@@ -310,9 +316,9 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><b data-count="15" data-suffix="+">15+</b>years designing and building interactive learning</div>
-      <div class="stat"><b data-count="100" data-suffix="+">100+</b>in-person and online learning solutions for healthcare, manufacturing, nonprofits, and government</div>
-      <div class="stat"><b data-count="4178">4,178</b>professional caregivers trained on a new statewide orientation within 12 months</div>
+      <div class="stat"><b data-full="20+" data-count="20" data-suffix="+">20+</b> <span class="stat-label">years designing and building<br>interactive learning.</span><p>I started out filming distance education courses for the University of Northwestern in St. Paul and developing curriculum at a summer camp. Today I build interactive courses, videos, and simulations for healthcare, manufacturing, nonprofits, and government.</p></div>
+      <div class="stat"><b data-full="150+" data-count="150" data-suffix="+">150+</b> <span class="stat-label">learning solutions,<br>in person and online.</span><p>I've built eLearning courses, training videos, software simulations, presentations, and guidebooks. People learn by doing, with stories they remember and feedback they can use.</p></div>
+      <div class="stat"><b data-full="4,178" data-count="4178">4,178</b> <span class="stat-label">caregivers trained<br>within 12 months.</span><p>I led the design of a new statewide orientation for professional caregivers, with a live class and a 75-page guidebook. They responded with overwhelmingly positive feedback.</p></div>
     </div>
 
 <div class="section group">
@@ -406,9 +412,9 @@
 
     <!-- Results -->
     <div class="stats">
-      <div class="stat"><b data-count="20" data-prefix="+" data-suffix="%">+20%</b>growth in BCAT 16 membership after the rebrand and the revamped IRL experience I led and promoted as communications director. A simple, memorable cat that spells BCAT 16 gave the station a look people wanted to wear and share, and an IRL vibe that made them want to belong</div>
-      <div class="stat"><b data-count="35" data-prefix="+" data-suffix="%">+35%</b>more member participation at BCAT 16. As the new brand showed up on merch, on screen, and around the station, more members stepped in to take classes and make their own shows</div>
-      <div class="stat"><b data-count="78">78</b>votes away from victory. Kristel Porter's campaign brand propelled her to a close second-place finish against an incumbent with far more name recognition and money</div>
+      <div class="stat"><b data-full="20%" data-count="20" data-suffix="%">20%</b> <span class="stat-label">growth in<br>paid memberships.</span><p>The BCAT 16 rebrand and revamped IRL experience I led and promoted as communications director drove that growth. A simple, memorable cat that spells BCAT 16 gave the station a look people wanted to wear and share, and an IRL vibe that made them want to belong.</p></div>
+      <div class="stat"><b data-full="35%" data-count="35" data-suffix="%">35%</b> <span class="stat-label">higher<br>participation rates.</span><p>BCAT 16's new brand and events got more people signing up for classes and renting space and equipment.</p></div>
+      <div class="stat"><b data-full="78" data-count="78">78</b> <span class="stat-label">votes away<br>from victory.</span><p>Kristel Porter's campaign brand propelled her to a close second-place finish against an incumbent with far more name recognition and money.</p></div>
     </div>
 
     <!-- Type picker -->
@@ -523,7 +529,7 @@
     </div>
 
     <div class="stats stats-one">
-      <div class="stat"><b data-count="100" data-suffix="%">100%</b>hand-coded from the ground up. I built this portfolio line by line in HTML, CSS, and JavaScript, with no templates and no site builder. Then I brought in AI as a creative partner to make it more interactive, while the vision and the voice stayed my own.</div>
+      <div class="stat"><b data-full="100%" data-count="100" data-suffix="%">100%</b> <span class="stat-label">hand-coded from<br>the ground up.</span><p>I built this portfolio line by line in HTML, CSS, and JavaScript, with no templates and no site builder. Then I brought in AI as a creative partner to make it more interactive, while the vision and the voice stayed my own.</p></div>
     </div>
 
     <div class="comms-grid web-grid">
@@ -937,7 +943,8 @@
         var end = +el.getAttribute('data-count'), dur = 1800, t0 = null;
         el.parentNode.classList.add('counted');
         if (reduce) { render(el, end); return; }
-        function tick(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / dur, 1); render(el, end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); }
+        el.style.width = el.getBoundingClientRect().width + 'px'; // keeps the phrase still while the digits change
+        function tick(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / dur, 1); render(el, end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); else el.style.width = ''; }
         requestAnimationFrame(tick);
       }
       stats.forEach(function (el) { render(el, +el.getAttribute('data-count')); });
