@@ -16,7 +16,7 @@
   var ORDER = ['communications', 'videos', 'writing', 'web', 'learning'];
   function rank(href) { return ORDER.indexOf((href || '').split('#')[1]); }
 
-  // Put the demos.html#... links (or menu items) inside a list into that order, in place
+  // Put the examples.html#... links (or menu items) inside a list into that order, in place
   function reorder(links) {
     links = [].slice.call(links).filter(function (a) { return rank(a.getAttribute('href')) > -1; });
     if (links.length < 2) return;
@@ -30,7 +30,7 @@
   window.siteAudience = { reorder: reorder };
 
   // The work page opens on Branding & Visual Design instead of Learning Experiences
-  if (/\/demos\.html$/.test(location.pathname) && !location.hash) {
+  if (/\/examples\.html$/.test(location.pathname) && !location.hash) {
     history.replaceState(null, '', location.pathname + location.search + '#communications');
   }
 
@@ -69,8 +69,8 @@
   function home() {
     if (!document.body.classList.contains('home-page')) return;
     var cols = {};
-    all('.two-up > .col', function (c) { cols[c.querySelector('a.button').getAttribute('href').replace(/^demos\.html#/, '')] = c; });
-    var who = cols['about.html'], what = cols['resume.html'], brand = cols.communications,
+    all('.two-up > .col', function (c) { cols[c.querySelector('a.button').getAttribute('href').replace(/^examples\.html#/, '')] = c; });
+    var who = cols['about.html'], what = cols['skills.html'], brand = cols.communications,
       video = cols.videos, web = cols.web, learning = cols.learning;
     if (!who || !what || !brand || !video || !web || !learning) return;
 
@@ -81,9 +81,9 @@
     var writing = document.createElement('div');
     writing.className = 'col span_1_of_2';
     writing.innerHTML = '<h1>Writing &amp; <span class="hl">Copy.</span></h1>' +
-      '<a href="demos.html#writing"><img src="images/web/card-press-900.webp" srcset="images/web/card-press-560.webp 560w, images/web/card-press-900.webp 900w, images/web/card-press-1200.webp 1200w" sizes="(min-width: 1220px) 595px, 50vw" width="1200" height="900" alt="Press release for the Sunday Assembly launch" class="mainPhoto" loading="lazy" decoding="async"></a>' +
+      '<a href="examples.html#writing"><img src="images/web/card-press-900.webp" srcset="images/web/card-press-560.webp 560w, images/web/card-press-900.webp 900w, images/web/card-press-1200.webp 1200w" sizes="(min-width: 1220px) 595px, 50vw" width="1200" height="900" alt="Press release for the Sunday Assembly launch" class="mainPhoto" loading="lazy" decoding="async"></a>' +
       '<p>Press releases, scripts, and campaign copy. I find the story, say it plainly, and write for the people who will read it, hear it, or share it.</p>' +
-      '<a class="button" href="demos.html#writing"> See my writing </a>';
+      '<a class="button" href="examples.html#writing"> See my writing </a>';
 
     var row1 = brand.parentNode, row2 = video.parentNode, row3 = row1.cloneNode(false);
     row1.appendChild(brand); row1.appendChild(video);
@@ -92,10 +92,10 @@
     row2.parentNode.insertBefore(row3, row2.nextSibling);
 
     // Phones: the picture tiles, with the first one across the full row
-    var tiles = document.querySelectorAll('.m-home .m-tile[href^="demos.html#"]');
+    var tiles = document.querySelectorAll('.m-home .m-tile[href^="examples.html#"]');
     reorder(tiles);
     if (window.matchMedia('(max-width: 650px)').matches) all('.m-home .m-tile[href$="#communications"] img', function (i) { i.loading = 'eager'; });
-    all('.m-home .m-tile[href^="demos.html#"]', function (t) { t.classList.toggle('wide', /#communications$/.test(t.getAttribute('href'))); });
+    all('.m-home .m-tile[href^="examples.html#"]', function (t) { t.classList.toggle('wide', /#communications$/.test(t.getAttribute('href'))); });
   }
 
   // What I Do: Instructional Designer moves below the communications sections
@@ -119,7 +119,7 @@
     try {
       document.title = swapTitle(document.title);
       all('#siteHeader .sub, .footer-brand p, .side-role, .m-role, .li-head', function (el) { el.innerHTML = swapTitle(el.innerHTML); });
-      all('main a[href="demos.html"]', function (a) { a.setAttribute('href', 'demos.html#communications'); });
+      all('main a[href="examples.html"]', function (a) { a.setAttribute('href', 'examples.html#communications'); });
       all('.m-role', function (el) { if (/^Courses, video/.test(el.textContent)) el.textContent = 'Video, branding, websites, campaigns, and courses'; });
       home();
       whatIDo();

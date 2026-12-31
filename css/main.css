@@ -700,7 +700,7 @@ header img#logo { width:4.6em; }
   .comms-grid > .col.span-all.span-two > .button { margin-top:auto; align-self:stretch; }
 }
 
-/* ===== Main menu: five items, with a "My Work" picture menu ===== */
+/* ===== Main menu: five items, with a "Work Examples" picture menu ===== */
 #menu .mi { display:inline-block; vertical-align:-3px; width:16px; height:16px; margin:0 6px 0 0; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 .work-btn { font:inherit; color:#fff; background:none; border:0; cursor:pointer; display:flex; align-items:center; gap:8px; }
 .work-btn .caret { width:7px; height:7px; border-right:2px solid #ffa800; border-bottom:2px solid #ffa800; transform:rotate(45deg) translateY(-3px); transition:transform .2s ease; }
@@ -945,11 +945,11 @@ header img#logo { width:5.8em; }
 .sm-ext { display:none; }
 @media only screen and (max-width:800px) {
   .sm-ext { display:inline; }
-  .see-more .sm-tile:not([href^="demos.html"]) { display:none !important; }
+  .see-more .sm-tile:not([href^="examples.html"]) { display:none !important; }
 }
 @media only screen and (max-width:800px) {
   .sm-ext { font:inherit; }
-  .see-more .sm-tile[href="demos.html#learning"] { grid-column:1 / -1; aspect-ratio:2 / 1; }
+  .see-more .sm-tile[href="examples.html#learning"] { grid-column:1 / -1; aspect-ratio:2 / 1; }
 }
 .see-more-btn .sm-txt, .see-more-btn .sm-ext { font-family:'Oswald',sans-serif; }
 /* By the Numbers: its own menu item and page on phones; stat rows elsewhere hide on phones */

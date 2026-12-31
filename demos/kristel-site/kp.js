@@ -98,7 +98,7 @@
   // back to the portfolio: return to the section the visitor came from, with the website card in view
   var back = document.querySelector('.back-pf');
   if (back) {
-    try { var from = sessionStorage.getItem('kpFrom'); if (from) back.setAttribute('href', '../../demos.html#' + from); } catch (e) {}
+    try { var from = sessionStorage.getItem('kpFrom'); if (from) back.setAttribute('href', '../../examples.html#' + from); } catch (e) {}
     back.addEventListener('click', function () { try { sessionStorage.setItem('kpReturn', sessionStorage.getItem('kpFrom') || 'web'); } catch (e) {} });
   }
   // back to top, once the page has been scrolled a screen or so

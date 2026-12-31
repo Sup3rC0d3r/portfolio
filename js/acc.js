@@ -41,7 +41,7 @@
   }
 
   var page = location.pathname.split('/').pop();
-  if (/^(about|resume)\.html$/.test(page)) {
+  if (/^(about|skills)\.html$/.test(page)) {
     var $col = $('.about-copy').length ? $('.about-copy') : $('main .col.span_2_of_3').first();
     $col.addClass('acc-wrap'); $('body').addClass('acc-page');
     $col.children('h2').each(function () { make($(this), $(this).nextUntil('h2')); });
@@ -70,7 +70,7 @@
   }
   // Work page cards (phones): the card stays as is, but its description folds into
   // a "Learn more" dropdown at the bottom of the card (his call).
-  if (page === 'demos.html' && window.innerWidth <= 800) {
+  if (page === 'examples.html' && window.innerWidth <= 800) {
     $('.work-group .col p.demo').each(function (k) {
       var $p = $(this), $box = $p.parent(), id = 'lm-' + k;
       var $lm = $('<div class="learn-more"><button type="button" class="lm-btn" aria-expanded="false" aria-controls="' + id + '">Learn more<span class="lm-caret" aria-hidden="true"></span></button><div class="lm-body" id="' + id + '"></div></div>');
@@ -208,7 +208,7 @@ $(document).on('click', '.fun-label', function () {
   setTimeout(function () { if (window.sunRun) window.sunRun(); }, wait + 650);
 });
 
-// Footer "Learn more" (demos.html?card=site#web): bring up the This Portfolio Site card.
+// Footer "Learn more" (examples.html?card=site#web): bring up the This Portfolio Site card.
 (function () {
   if (!/[?&]card=site\b/.test(location.search)) return;
   setTimeout(function () {
@@ -226,7 +226,7 @@ $(document).on('click', '.fun-label', function () {
 (function () {
   var SIZE = 44, GAP = 12, EDGE = 12;
   // How far the middle of a banner's right end (blue plus gold shadow) sits from the banner's own middle once it is tilted.
-  // Matches rotate(-2deg) and the box-shadow offset in demos.html; the animated transform can't be read while it plays.
+  // Matches rotate(-2deg) and the box-shadow offset in examples.html; the animated transform can't be read while it plays.
   function endOffset(banner, shadow) { var a = 2 * Math.PI / 180; return shadow / 2 * Math.cos(a) - (banner.offsetWidth / 2 + shadow) * Math.sin(a); }
   function shown(el) { return el.getClientRects().length > 0; }
   // width of the picture as seen: object-fit:contain leaves empty bands inside the image box
