@@ -9,6 +9,13 @@ Options -Indexes
 
   # The old blog post is retired. A copy is kept in archive/. Old links go to the homepage.
   RedirectMatch 302 ^/blog\.html$ /
+
+  # Pages renamed Dec 30, 2026. Old links keep working, with anything after ? or # kept.
+  RedirectMatch 301 ^/demos\.html$ /examples.html
+  RedirectMatch 301 ^/resume\.html$ /skills.html
+
+  # Short addresses that are easy to say or type, such as wemakelearning.com/examples
+  RedirectMatch 302 ^/(about|connect|examples|numbers|skills)/?$ /$1.html
 </IfModule>
 
 # Link previews for mccroreymedia.com, which forwards to /?from=media.
