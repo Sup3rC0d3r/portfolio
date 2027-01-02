@@ -9,7 +9,7 @@
 })();
 
 // the ?v= number skips a menu the browser saved earlier
-$("nav").load("nav.html?v=20261230a", function () {
+$("nav").load("nav.html?v=20270102a", function () {
   var $nav = $(this), $menu = $nav.find('#menu');
   if (window.siteAudience) siteAudience.reorder($menu.find('.wt'));   // visitors from mccroreymedia.com (audience.js)
   // small line icons for each menu item
@@ -81,9 +81,9 @@ $(function () {
     ['index.html', 'Start', 'Here', 'images/logo-ridge.svg', ' sm-logo'],
     ['about.html', 'Who', 'I Am', 'images/web/profile-2025-560.webp'],
     ['skills.html', 'What I', 'Do', 'images/web/idea-media-560.webp'],
-    ['examples.html#learning', 'Learning', 'Experiences', 'images/web/HUD-800.webp'],
+    ['examples.html#learning', 'Learning', 'Experiences', 'images/web/YamahaPoster-800.webp', '', 'background:#000'],
     ['examples.html#communications', 'Branding &amp; Visual', 'Design', 'images/web/card-kristel-brand-560.webp'],
-    ['examples.html#videos', 'Video', 'Production', 'images/web/northside-poster-560.webp'],
+    ['examples.html#videos', 'Video', 'Production', 'images/web/Intro-800.webp', '', 'background:#fff'],
     ['examples.html#web', 'Web', 'Design', 'images/web/card-website-560.webp'],
     ['examples.html#writing', 'Writing &amp;', 'Copy', 'images/web/card-press-560.webp']
   ];
@@ -92,7 +92,7 @@ $(function () {
     '<div class="see-more-panel" id="seeMorePanel" hidden><div class="sm-grid">';
   items.forEach(function (it) {
     if (it[0] === cur || (it[0] === 'index.html' && here === 'index.html')) return;
-    html += '<a class="sm-tile' + (it[4] || '') + '" href="' + it[0] + '"><img src="' + it[3] + '" alt="" loading="lazy"><span>' + it[1] + ' <b>' + it[2] + '</b></span></a>';
+    html += '<a class="sm-tile' + (it[4] || '') + '" href="' + it[0] + '"><img src="' + it[3] + '" alt="" loading="lazy"' + (it[5] ? ' style="object-fit:contain;object-position:top;' + it[5] + '"' : '') + '><span>' + it[1] + ' <b>' + it[2] + '</b></span></a>';
   });
   html += '<a class="sm-tile sm-li" href="connect.html"><span>Connect <b>With Me</b></span></a></div></div></div>';
   var $sm = $(html).insertBefore($foot), $b = $sm.find('.see-more-btn'), $p = $sm.find('.see-more-panel');
